@@ -32,7 +32,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenPrivacy }) => 
   return (
     <aside
       aria-label="הודעת פרטיות ועוגיות"
-      className="fixed bottom-4 right-4 left-20 md:left-auto md:bottom-6 md:right-6 md:max-w-sm z-40 editorial-depth-card text-[#111110] p-5"
+      className="fixed bottom-20 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 sm:max-w-sm z-40 editorial-depth-card text-[#111110] p-5"
       dir="rtl"
     >
       <div className="space-y-4 text-right">

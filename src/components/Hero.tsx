@@ -128,10 +128,10 @@ export const Hero: React.FC<HeroProps> = ({
       {/* Interactive Three.js WebGL Optical Diffusion & Film Grain Layer */}
       <HeroWebGLOverlay />
 
-      {/* Measured Uniform Cinema Scrim for Reliable Readability */}
+      {/* Graded Multi-Stop Cinema Scrim for Guaranteed WCAG Text Contrast Over Bright Video */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[3] bg-[#121110]/36"
+        className="pointer-events-none absolute inset-0 z-[3] bg-gradient-to-t from-[#121110]/90 via-[#121110]/52 to-[#121110]/42"
       />
 
       {/* Understated 12-Column Editorial Framing Over Full-Screen Video */}
@@ -140,7 +140,7 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="flex items-center justify-end">
           {playableReels.length > 1 && (
             <div
-              className="flex items-center gap-4 px-4 py-2 bg-[#121110]/45 backdrop-blur-sm border border-[#FCFBF8]/18 text-[11px] font-mono text-[#FCFBF8]/80 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.4)]"
+              className="flex items-center gap-4 px-4 py-2 bg-[#121110]/65 backdrop-blur-md border border-[#FCFBF8]/24 text-[11px] font-mono text-[#FCFBF8] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.5)]"
               dir="ltr"
             >
               {playableReels.map((reel, idx) => (
@@ -150,8 +150,8 @@ export const Hero: React.FC<HeroProps> = ({
                   onClick={() => setReelIndex(idx)}
                   className={`pb-0.5 border-b-2 transition-all duration-200 cursor-pointer tabular-nums ${
                     idx === safeIndex
-                      ? 'border-[#5E4534] text-[#FCFBF8] opacity-100 font-medium'
-                      : 'border-transparent opacity-60 hover:opacity-100'
+                      ? 'border-[#5E4534] text-[#FCFBF8] opacity-100 font-semibold'
+                      : 'border-transparent text-[#FCFBF8]/70 hover:opacity-100'
                   }`}
                 >
                   {String(idx + 1).padStart(2, '0')}
@@ -162,7 +162,7 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* Bottom 12-Column Editorial Title & Minimal Text Actions */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end border-t border-[#FCFBF8]/28 pt-6 sm:pt-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end border-t border-[#FCFBF8]/32 pt-6 sm:pt-8">
           <motion.div
             key={leadReel?.id || 'hero-title'}
             initial={{ opacity: 0, y: 12 }}
@@ -170,11 +170,11 @@ export const Hero: React.FC<HeroProps> = ({
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-8 space-y-4 text-right"
           >
-            <p className="text-xs font-normal tracking-[0.16em] text-[#E8E2D8]">
+            <p className="text-xs font-medium tracking-[0.18em] text-[#FCFBF8]/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
               {leadReel ? `${leadReel.title} · ${leadReel.client}` : formatInlineStudioName(studioProfile.studioName)}
             </p>
 
-            <h1 className="font-serif-editorial type-display-hero font-normal text-[#FCFBF8] text-balance drop-shadow-[0_2px_16px_rgba(0,0,0,0.35)]">
+            <h1 className="font-serif-editorial type-display-hero font-normal text-[#FCFBF8] text-balance drop-shadow-[0_2px_22px_rgba(0,0,0,0.7)]">
               {studioProfile.slogan}
             </h1>
 
@@ -182,7 +182,7 @@ export const Hero: React.FC<HeroProps> = ({
               <button
                 type="button"
                 onClick={onExploreGallery}
-                className="group editorial-link-action-light text-sm font-medium text-[#FCFBF8] cursor-pointer"
+                className="group editorial-link-action-light text-sm font-medium text-[#FCFBF8] drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] cursor-pointer"
               >
                 <span>ארכיון היצירות</span>
                 <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-1" />
@@ -191,7 +191,7 @@ export const Hero: React.FC<HeroProps> = ({
               <button
                 type="button"
                 onClick={onOpenBooking}
-                className="editorial-link-action-light text-sm font-normal text-[#E8E2D8] hover:text-[#FCFBF8] cursor-pointer"
+                className="editorial-link-action-light text-sm font-medium text-[#FCFBF8]/90 hover:text-[#FCFBF8] drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)] cursor-pointer"
               >
                 <span>הזמנת הפקה</span>
               </button>
@@ -199,7 +199,7 @@ export const Hero: React.FC<HeroProps> = ({
           </motion.div>
 
           {/* Discreet Utility Controls */}
-          <div className="lg:col-span-4 flex items-center justify-between lg:justify-end gap-7 text-[#E8E2D8] shrink-0">
+          <div className="lg:col-span-4 flex items-center justify-between lg:justify-end gap-7 text-[#FCFBF8]/95 drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)] shrink-0">
             {heroVideoUrl && (
               <button
                 type="button"

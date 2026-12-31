@@ -299,17 +299,23 @@
   opacity: 0.78;
 }
 
-/* Scoped accessibility filters (never on html/body, which breaks position: fixed) */
+/* Scoped accessibility modes: variable overrides guarantee maximum text visibility without stacking bugs */
+html.a11y-contrast {
+  --ink: #000000;
+  --ink-secondary: #0A0A09;
+  --ink-muted: #22201D;
+  --hairline: #AFA698;
+  --accent: #443124;
+}
+
+html.a11y-contrast * {
+  border-color: rgba(0, 0, 0, 0.22) !important;
+}
+
 html.a11y-grayscale header,
 html.a11y-grayscale main,
 html.a11y-grayscale footer {
   filter: grayscale(100%);
-}
-
-html.a11y-contrast header,
-html.a11y-contrast main,
-html.a11y-contrast footer {
-  filter: contrast(1.18);
 }
 
 /* Harmonized 12-Column Architectural Container */

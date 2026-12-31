@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         overlayHero ? 'fixed inset-x-0 top-0' : 'sticky top-0'
       } z-40 h-20 transition-all duration-300 ${
         isLightOverVideo
-          ? 'bg-transparent border-b border-[#FCFBF8]/18'
+          ? 'bg-gradient-to-b from-[#121110]/80 via-[#121110]/40 to-transparent border-b border-[#FCFBF8]/20'
           : 'bg-[#F5F2EC]/94 backdrop-blur-md border-b border-[#D9D2C6] editorial-depth-bar'
       }`}
       dir="rtl"
@@ -72,8 +72,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 `py-1 border-b-2 transition-all duration-200 whitespace-nowrap shrink-0 ${
                   isLightOverVideo
                     ? isActive
-                      ? 'border-[#FCFBF8] text-[#FCFBF8]'
-                      : 'border-transparent text-[#E8E2D8] hover:text-[#FCFBF8] hover:border-[#FCFBF8]/55'
+                      ? 'border-[#FCFBF8] text-[#FCFBF8] font-semibold drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]'
+                      : 'border-transparent text-[#FCFBF8]/85 hover:text-[#FCFBF8] hover:border-[#FCFBF8]/60 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]'
                     : isActive
                       ? 'border-[#5E4534] text-[#111110]'
                       : 'border-transparent text-[#5A544C] hover:text-[#111110] hover:border-[#5E4534]/50'
@@ -92,7 +92,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onOpenBooking}
             className={`group text-[13px] font-medium tracking-wide whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current ${
               isLightOverVideo
-                ? 'editorial-link-action-light text-[#FCFBF8]'
+                ? 'editorial-link-action-light text-[#FCFBF8] drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]'
                 : 'editorial-link-action text-[#111110]'
             }`}
           >

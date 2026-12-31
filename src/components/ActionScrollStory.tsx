@@ -165,12 +165,12 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-[#121110]/45" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#121110]/88 via-[#121110]/55 to-[#121110]/42" />
             </motion.div>
           ))}
 
           {/* Top Stage Info Row */}
-          <div className="relative z-20 cinema-container pt-8 flex items-center justify-between text-xs text-[#E8E2D8]">
+          <div className="relative z-20 cinema-container pt-8 flex items-center justify-between text-xs font-medium text-[#FCFBF8]/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
             <span className="tracking-[0.2em] uppercase">רצף סצנות</span>
             <span className="font-mono tabular-nums" dir="ltr">
               {ACTION_ACTS[activeActIdx].num} / 03
@@ -190,16 +190,16 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                   style={{ opacity }}
                   className="absolute inset-x-0 top-1/2 -translate-y-1/2 space-y-4"
                 >
-                  <p className="text-xs text-[#E8E2D8] tracking-[0.14em]">
+                  <p className="text-xs font-semibold text-[#FCFBF8] tracking-[0.16em] drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]">
                     {act.label}
                   </p>
-                  <h2 className="font-serif-editorial type-display-hero font-normal text-[#FCFBF8] text-balance drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)]">
+                  <h2 className="font-serif-editorial type-display-hero font-normal text-[#FCFBF8] text-balance drop-shadow-[0_2px_18px_rgba(0,0,0,0.7)]">
                     {act.title}
                   </h2>
-                  <p className="text-sm sm:text-base text-[#E8E2D8] leading-relaxed max-w-xl">
+                  <p className="text-sm sm:text-base text-[#FCFBF8]/95 leading-relaxed max-w-xl drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
                     {act.caption}
                   </p>
-                  <p className="font-mono text-[11px] text-[#DED7CC] tracking-wide pt-1" dir="ltr">
+                  <p className="font-mono text-xs text-[#FCFBF8]/90 tracking-wider pt-1 drop-shadow-[0_1px_3px_rgba(0,0,0,0.8)]" dir="ltr">
                     {act.meta}
                   </p>
                 </motion.div>

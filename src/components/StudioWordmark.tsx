@@ -49,8 +49,8 @@ export const StudioWordmark: React.FC<StudioWordmarkProps> = ({
   const [primary, ...rest] = lines;
   const hasLatin = /[A-Za-z]/.test(name);
 
-  const primaryColor = tone === 'light' ? 'text-[#FCFBF8]' : 'text-[#111110]';
-  const secondaryColor = tone === 'light' ? 'text-[#E8E2D8]/90' : 'text-[#5A544C]';
+  const primaryColor = tone === 'light' ? 'text-[#FCFBF8] drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]' : 'text-[#111110]';
+  const secondaryColor = tone === 'light' ? 'text-[#FCFBF8]/95 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)]' : 'text-[#34312D]';
 
   const primaryDefaults: Record<NonNullable<StudioWordmarkProps['size']>, string> = {
     splash: `font-serif-editorial text-4xl sm:text-5xl md:text-6xl font-medium tracking-[0.08em] leading-[1.08] ${primaryColor}`,
@@ -61,9 +61,9 @@ export const StudioWordmark: React.FC<StudioWordmarkProps> = ({
 
   const secondaryDefaults: Record<NonNullable<StudioWordmarkProps['size']>, string> = {
     splash: `font-serif-editorial text-sm sm:text-base font-normal tracking-[0.28em] uppercase leading-tight mt-2.5 ${secondaryColor}`,
-    navbar: `text-[9px] sm:text-[10px] font-medium tracking-[0.24em] uppercase leading-none mt-1 transition-colors duration-300 ${secondaryColor}`,
-    footer: `text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase leading-tight mt-1.5 ${secondaryColor}`,
-    crm: `text-[9px] font-medium tracking-[0.18em] uppercase leading-none mt-1 ${secondaryColor}`,
+    navbar: `text-[10.5px] sm:text-[11.5px] font-medium tracking-[0.22em] uppercase leading-none mt-1 transition-colors duration-300 ${secondaryColor}`,
+    footer: `text-[11px] sm:text-[12px] font-medium tracking-[0.22em] uppercase leading-tight mt-1.5 ${secondaryColor}`,
+    crm: `text-[10.5px] font-medium tracking-[0.18em] uppercase leading-none mt-1 ${secondaryColor}`,
   };
 
   const wrapRule = size === 'splash' ? 'max-w-full' : 'whitespace-nowrap';

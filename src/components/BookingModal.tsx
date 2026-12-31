@@ -160,25 +160,25 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-[11px] font-medium text-[#5A544C] tracking-wider">שם מלא *</label>
+                  <label className="text-xs font-medium text-[#34312D]">שם מלא *</label>
                   <input
                     type="text"
                     required
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="שם מלא"
-                    className="w-full editorial-input px-4 py-3 text-sm placeholder-[#5A544C]/65 text-right"
+                    className="w-full editorial-input px-4 py-3 text-sm placeholder-[#6E675D] text-right"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[11px] font-medium text-[#5A544C] tracking-wider">כתובת אימייל *</label>
+                  <label className="text-xs font-medium text-[#34312D]">כתובת אימייל *</label>
                   <input
                     type="email"
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="name@company.com"
-                    className="w-full editorial-input px-4 py-3 text-sm placeholder-[#5A544C]/65 text-left"
+                    className="w-full editorial-input px-4 py-3 text-sm placeholder-[#6E675D] text-left"
                     dir="ltr"
                   />
                 </div>
@@ -186,23 +186,23 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-[11px] font-medium text-[#5A544C] tracking-wider">בית אופנה / ארגון</label>
+                  <label className="text-xs font-medium text-[#34312D]">בית אופנה / ארגון</label>
                   <input
                     type="text"
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="שם המותג או החברה"
-                    className="w-full editorial-input px-4 py-3 text-sm placeholder-[#5A544C]/65 text-right"
+                    className="w-full editorial-input px-4 py-3 text-sm placeholder-[#6E675D] text-right"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[11px] font-medium text-[#5A544C] tracking-wider">טלפון</label>
+                  <label className="text-xs font-medium text-[#34312D]">טלפון</label>
                   <input
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="050-0000000"
-                    className="w-full editorial-input px-4 py-3 text-sm placeholder-[#5A544C]/65 text-left"
+                    className="w-full editorial-input px-4 py-3 text-sm placeholder-[#6E675D] text-left"
                     dir="ltr"
                   />
                 </div>
@@ -210,7 +210,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-[11px] font-medium text-[#5A544C] tracking-wider">סוג הפרויקט</label>
+                  <label className="text-xs font-medium text-[#34312D]">סוג הפרויקט</label>
                   <select
                     value={formData.projectType}
                     onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
@@ -225,7 +225,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[11px] font-medium text-[#5A544C] tracking-wider">תקציב משוער</label>
+                  <label className="text-xs font-medium text-[#34312D]">תקציב משוער</label>
                   <select
                     value={formData.budget}
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
@@ -240,14 +240,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
               </div>
 
               <div className="space-y-2">
-                <label className="text-[11px] font-medium text-[#5A544C] tracking-wider">פרטי הפרויקט *</label>
+                <label className="text-xs font-medium text-[#34312D]">פרטי הפרויקט *</label>
                 <textarea
                   rows={4}
                   required
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="ספרו לנו בקצרה על החזון האמנותי ולוחות הזמנים..."
-                  className="w-full editorial-input p-4 text-sm placeholder-[#5A544C]/65 resize-none text-right"
+                  className="w-full editorial-input p-4 text-sm placeholder-[#6E675D] resize-none text-right"
                 />
               </div>
 
