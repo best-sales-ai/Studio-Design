@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calendar, Menu, X } from 'lucide-react';
+import { ArrowLeft, Menu, X } from 'lucide-react';
 import { StudioProfile } from '../types';
 
 interface NavbarProps {
@@ -15,10 +15,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className="sticky top-0 z-40 bg-[#050505]/95 border-b border-white/10 transition-colors duration-200"
+      className="sticky top-0 z-40 bg-[#050505]/95 border-b border-white/10"
       dir="rtl"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-4 flex items-center justify-between gap-8">
+      <div className="cinema-container h-[72px] flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#top"
@@ -26,45 +26,57 @@ export const Navbar: React.FC<NavbarProps> = ({
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="flex items-center gap-2.5 whitespace-nowrap shrink-0"
+          className="flex items-center gap-3 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
         >
           {studioProfile.logoUrl && (
             <img
               src={studioProfile.logoUrl}
               alt={studioProfile.studioName}
               referrerPolicy="no-referrer"
-              className="w-8 h-8 rounded-lg object-cover border border-[#D4AF37]/40"
+              className="w-7 h-7 object-cover border border-[#D4AF37]/50"
             />
           )}
-          <span className="font-heading text-xl font-bold tracking-wider text-white whitespace-nowrap shrink-0">
+          <span className="font-serif-editorial text-2xl font-bold tracking-[0.06em] text-white group-hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0">
             {studioProfile.studioName}
           </span>
         </a>
 
-        {/* Zone 2: Clean single-line text nav links */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-neutral-300">
-          <a href="#showreel" className="hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0">
+        {/* Zone 2: Clean single-line typography navigation */}
+        <nav className="hidden md:flex items-center gap-10 text-[13px] font-medium text-neutral-300">
+          <a
+            href="#acts"
+            className="relative py-1 hover:text-white transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-[1px] after:bg-[#D4AF37] hover:after:w-full after:transition-all after:duration-200"
+          >
+            רצף סצנות
+          </a>
+          <a
+            href="#showreel"
+            className="relative py-1 hover:text-white transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-[1px] after:bg-[#D4AF37] hover:after:w-full after:transition-all after:duration-200"
+          >
             שואוריל
           </a>
-          <a href="#ai-lab" className="hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0">
-            מעבדת AI
+          <a
+            href="#gallery"
+            className="relative py-1 hover:text-white transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-[1px] after:bg-[#D4AF37] hover:after:w-full after:transition-all after:duration-200"
+          >
+            ארכיון סרטים
           </a>
-          <a href="#gallery" className="hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0">
-            גלריה
-          </a>
-          <a href="#studio" className="hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0">
-            הסטודיו
+          <a
+            href="#services"
+            className="relative py-1 hover:text-white transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-[1px] after:bg-[#D4AF37] hover:after:w-full after:transition-all after:duration-200"
+          >
+            יכולות
           </a>
         </nav>
 
-        {/* Zone 3: 1 Primary Action */}
+        {/* Zone 3: Single sharp architectural primary action */}
         <div className="hidden md:flex items-center shrink-0">
           <button
             onClick={onOpenBooking}
-            className="flex items-center gap-2 bg-[#D4AF37] hover:bg-[#e1c158] text-black font-bold px-5 py-2.5 rounded-xl transition-colors text-xs sm:text-sm whitespace-nowrap shrink-0 cursor-pointer"
+            className="flex items-center gap-2.5 bg-[#D4AF37] hover:bg-[#e5c455] text-[#050505] font-bold px-6 py-2.5 transition-colors duration-150 text-[13px] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
           >
-            <Calendar className="w-4 h-4" />
             <span>הזמן הפקה</span>
+            <ArrowLeft className="w-3.5 h-3.5" />
           </button>
         </div>
 
@@ -73,7 +85,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="תפריט ניווט"
-            className="p-2.5 rounded-xl bg-white/5 text-white border border-white/10"
+            className="w-11 h-11 flex items-center justify-center text-white border border-white/15 hover:border-[#D4AF37] transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -82,25 +94,23 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#050505] border-b border-white/10 px-6 py-6 space-y-4">
-          <nav className="flex flex-col space-y-3 text-base font-medium text-neutral-300">
-            <a href="#showreel" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#D4AF37]">שואוריל</a>
-            <a href="#ai-lab" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#D4AF37]">מעבדת AI</a>
-            <a href="#gallery" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#D4AF37]">גלריה</a>
-            <a href="#studio" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#D4AF37]">הסטודיו</a>
-            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#D4AF37]">שירותים</a>
+        <div className="md:hidden bg-[#050505] border-t border-white/10 px-6 py-6 space-y-5">
+          <nav className="flex flex-col divide-y divide-white/10 text-base font-medium text-neutral-200">
+            <a href="#acts" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37]">רצף סצנות</a>
+            <a href="#showreel" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37]">שואוריל</a>
+            <a href="#gallery" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37]">ארכיון סרטים</a>
+            <a href="#studio" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37]">הסטודיו</a>
+            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37]">יכולות</a>
           </nav>
-          <div className="pt-4 border-t border-white/10">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenBooking();
-              }}
-              className="w-full py-3 bg-[#D4AF37] text-black font-bold rounded-xl text-center"
-            >
-              הזמן הפקה
-            </button>
-          </div>
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenBooking();
+            }}
+            className="w-full py-3.5 bg-[#D4AF37] text-[#050505] font-bold text-center text-sm"
+          >
+            הזמן הפקה
+          </button>
         </div>
       )}
     </header>

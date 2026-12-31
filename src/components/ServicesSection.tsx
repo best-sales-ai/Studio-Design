@@ -1,112 +1,130 @@
 import React from 'react';
-import { Video, Cpu, Wand2, Volume2, ArrowLeft } from 'lucide-react';
-import { ScrollReveal, TiltCard3D } from './MotionPrimitives';
+import { ArrowLeft } from 'lucide-react';
+import { ScrollReveal } from './MotionPrimitives';
 
 interface ServicesSectionProps {
   onOpenBooking: () => void;
 }
 
-export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenBooking }) => {
-  const services = [
-    {
-      index: '01',
-      icon: <Video className="w-5 h-5 text-[#D4AF37]" />,
-      title: 'פרסומות וסרטי מותג ב-AI',
-      description: 'קמפיינים קולנועיים מלאים שנוצרים בבינה מלאכותית — מהיר יותר, נועז יותר ובסטנדרט חזותי של קולנוע בינלאומי.',
-      label: 'הפקת ליבה',
-    },
-    {
-      index: '02',
-      icon: <Cpu className="w-5 h-5 text-[#B22222]" />,
-      title: 'עולמות דמיון ובמה וירטואלית',
-      description: 'עיצוב סביבות אדריכליות ונופים בלתי אפשריים לצילום רגיל, עם שילוב מושלם מול מוצרים או שחקנים אמיתיים.',
-      label: 'יצירת עולמות',
-    },
-    {
-      index: '03',
-      icon: <Wand2 className="w-5 h-5 text-white" />,
-      title: 'סרטי אופנה, בושם ודמויות AI',
-      description: 'סימולציות בד ונוזלים בחוסר משקל, דמויות עקביות ושפה ויזואלית ייחודית המאומנת בלעדית עבור המותג שלך.',
-      label: 'מותאם למותג',
-    },
-    {
-      index: '04',
-      icon: <Volume2 className="w-5 h-5 text-[#D4AF37]" />,
-      title: 'דירוג צבע, עריכה וסאונד מקורי',
-      description: 'פוסט-פרודקשן מלא: קצב עריכה מדויק, פסקול ועיצוב סאונד מרחבי, והכנה לשידור ברזולוציית 4K ו-8K HDR.',
-      label: 'מאסטר סופי',
-    },
-  ];
+const SERVICES = [
+  {
+    index: '01',
+    label: 'הפקת ליבה',
+    title: 'סרטי אקשן ומותג ב-AI',
+    description:
+      'קמפיינים וטריילרים קולנועיים מלאים שנוצרים בבינה מלאכותית — בקנה מידה של שובר קופות ובקצב הפקה מהיר פי עשרה מסט צילום פיזי.',
+    deliverable: 'מאסטר 4K · 8K HDR',
+  },
+  {
+    index: '02',
+    label: 'יצירת עולמות',
+    title: 'סביבות דמיון וארכיטקטורה',
+    description:
+      'היכלות ענק, מנהרות גשם, נופים עתידניים והפקות LED וירטואליות המותאמות במדויק למוצר או לסיפור של המותג שלך.',
+    deliverable: 'Pre-Vis + רנדר מלא',
+  },
+  {
+    index: '03',
+    label: 'אופנה ויוקרה',
+    title: 'הילוך איטי וסימולציית חומר',
+    description:
+      'צילומי משי, זכוכית, זהב נוזלי, בושם ודמויות עקביות המאומנות בשפה החזותית הבלעדית של בית האופנה או המותג.',
+    deliverable: 'עקביות מותג מלאה',
+  },
+  {
+    index: '04',
+    label: 'פוסט וגימור',
+    title: 'עריכה, צבע וסאונד דרמטי',
+    description:
+      'חיתוך קצב קולנועי, דירוג צבע בסטנדרט שחור-זהב-שני, פסקול ועיצוב סאונד מרחבי להכנה מיידית לשידור בכל פלטפורמה.',
+    deliverable: 'מוכן למסך וקמפיין',
+  },
+];
 
+export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenBooking }) => {
   return (
     <section
       id="services"
-      className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10 bg-[#050505]"
+      className="py-24 md:py-36 bg-[#050505] border-t border-white/10"
       dir="rtl"
     >
-      <ScrollReveal>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-          <div className="space-y-3">
-            <p className="text-xs font-semibold tracking-wider text-[#D4AF37]">
-              יכולות הסטודיו
-            </p>
-            <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight text-balance">
-              שירותי הפקה מקיפים
-            </h2>
-            <p className="text-neutral-400 text-base max-w-xl leading-relaxed">
-              מהתסריט והטרום-הדמיה ועד לסרט AI גמור, מדורג צבע ומוכן לשידור בכל מסך.
-            </p>
+      <div className="cinema-container space-y-16">
+        {/* Exact 12-Col Section Header */}
+        <ScrollReveal>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+            <div className="lg:col-span-8 space-y-4">
+              <p className="text-xs font-semibold tracking-[0.12em] text-[#D4AF37]">
+                יכולות ומעטפת הפקה
+              </p>
+              <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.06] text-balance">
+                מהתסריט ועד ההקרנה.
+              </h2>
+            </div>
+            <div className="lg:col-span-4 flex lg:justify-end">
+              <button
+                onClick={onOpenBooking}
+                className="flex items-center gap-2.5 text-sm font-semibold text-white hover:text-[#D4AF37] transition-colors border-b border-[#D4AF37]/60 pb-2 whitespace-nowrap cursor-pointer"
+              >
+                <span>בקש הצעת מחיר מותאמת</span>
+                <ArrowLeft className="w-4 h-4 text-[#D4AF37]" />
+              </button>
+            </div>
           </div>
-          <button
-            onClick={onOpenBooking}
-            className="self-start md:self-auto flex items-center gap-2 text-[#D4AF37] hover:text-white font-semibold text-sm transition-colors whitespace-nowrap cursor-pointer"
-          >
-            <span>בקש הצעת מחיר מותאמת</span>
-            <ArrowLeft className="w-4 h-4" />
-          </button>
-        </div>
-      </ScrollReveal>
+        </ScrollReveal>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {services.map((service, index) => (
-          <ScrollReveal key={service.index} delay={index * 0.07}>
-            <TiltCard3D
-              maxTilt={4}
-              onClick={onOpenBooking}
-              className="group bg-[#0e0e0e] border border-white/10 hover:border-[#D4AF37]/45 rounded-2xl p-8 space-y-6 transition-colors duration-300 flex flex-col justify-between h-full cursor-pointer"
-            >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs text-neutral-500 tabular-nums">
-                      {service.index}.
-                    </span>
-                    <span className="text-xs text-[#D4AF37] font-medium">
-                      {service.label}
-                    </span>
-                  </div>
-                  <div className="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
-                    {service.icon}
-                  </div>
+        {/* Full-Width Architectural Hairline Index (A1.Gallery Signature) */}
+        <div className="border-t border-white/15 divide-y divide-white/15">
+          {SERVICES.map((service, idx) => (
+            <ScrollReveal key={service.index} delay={idx * 0.05}>
+              <button
+                onClick={onOpenBooking}
+                className="group relative w-full text-right py-10 md:py-12 px-2 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center transition-colors duration-200 hover:bg-white/[0.025] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
+              >
+                {/* Hover top crimson-gold hairline sweep */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 right-0 h-[1px] w-0 group-hover:w-full bg-gradient-to-l from-[#D4AF37] via-[#fafafa]/60 to-[#B22222] transition-all duration-500 ease-out"
+                />
+
+                {/* Index */}
+                <div className="lg:col-span-1 flex items-center justify-between lg:block">
+                  <span className="font-mono text-sm font-bold text-[#D4AF37] tabular-nums">
+                    {service.index}
+                  </span>
+                  <span className="lg:hidden text-xs text-neutral-500">
+                    {service.label}
+                  </span>
                 </div>
-                <h3 className="font-heading text-2xl font-bold text-white group-hover:text-[#D4AF37] transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-neutral-300 text-sm sm:text-base leading-relaxed">
+
+                {/* Title & Label */}
+                <div className="lg:col-span-4 space-y-1.5">
+                  <span className="hidden lg:block text-xs text-neutral-500">
+                    {service.label}
+                  </span>
+                  <h3 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-white group-hover:text-[#D4AF37] transition-colors">
+                    {service.title}
+                  </h3>
+                </div>
+
+                {/* Description */}
+                <p className="lg:col-span-5 text-sm sm:text-base text-neutral-300 leading-relaxed">
                   {service.description}
                 </p>
-              </div>
 
-              <div className="pt-5 border-t border-white/10 flex items-center justify-between text-xs">
-                <span className="text-neutral-500">התאמה אישית לפרויקט</span>
-                <span className="font-semibold text-white group-hover:text-[#D4AF37] transition-colors flex items-center gap-1.5">
-                  <span>לתיאום פגישה</span>
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </TiltCard3D>
-          </ScrollReveal>
-        ))}
+                {/* Deliverable & Action */}
+                <div className="lg:col-span-2 flex items-center justify-between lg:flex-col lg:items-end gap-2">
+                  <span className="text-xs text-neutral-400 font-mono" dir="ltr">
+                    {service.deliverable}
+                  </span>
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold text-white group-hover:text-[#D4AF37] transition-colors">
+                    <span>תיאום הפקה</span>
+                    <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-1" />
+                  </span>
+                </div>
+              </button>
+            </ScrollReveal>
+          ))}
+        </div>
       </div>
     </section>
   );

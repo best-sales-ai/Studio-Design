@@ -4,61 +4,93 @@
   html {
     scroll-behavior: smooth;
     background-color: #050505;
+    color-scheme: dark;
   }
 
   body {
-    font-family: 'Assistant', 'Heebo', sans-serif;
+    font-family: 'IBM Plex Sans Hebrew', system-ui, -apple-system, sans-serif;
     background-color: #050505;
     color: #fafafa;
-    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   h1, h2, h3, h4, .font-heading {
-    font-family: 'Heebo', sans-serif;
+    font-family: 'IBM Plex Sans Hebrew', sans-serif;
+    letter-spacing: -0.015em;
   }
 
   .font-serif-editorial {
-    font-family: 'Frank Ruhl Libre', Georgia, serif;
+    font-family: 'Bona Nova', Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  ::selection {
+    background-color: #D4AF37;
+    color: #050505;
   }
 }
 
-.bg-luxury-black {
-  background-color: #050505;
+/* Scoped accessibility filters (never on html/body, which breaks position: fixed) */
+html.a11y-grayscale header,
+html.a11y-grayscale main,
+html.a11y-grayscale footer {
+  filter: grayscale(100%);
 }
 
-/* Subtle luxury 35mm cinema grain overlay (zero layout cost, pointer-events none) */
+html.a11y-contrast {
+  background-color: #000000;
+}
+
+html.a11y-contrast header,
+html.a11y-contrast main,
+html.a11y-contrast footer {
+  filter: contrast(1.22);
+}
+
+/* Architectural Container Contract */
+.cinema-container {
+  width: 100%;
+  max-width: 1400px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .cinema-container {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cinema-container {
+    padding-left: 3.5rem;
+    padding-right: 3.5rem;
+  }
+}
+
+/* Subtle organic 35mm film grain texture (zero layout cost) */
 .cinema-grain-overlay {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.038) 0.5px, transparent 0.5px);
   background-size: 4px 4px;
-  opacity: 0.35;
+  opacity: 0.28;
 }
 
-/* Subtle architectural blueprint grid for AI pre-visualization layer */
+/* Architectural blueprint grid for Pre-Visualization layer */
 .previs-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.bg-luxury-card {
-  background-color: #0e0e0e;
-}
-
-.border-luxury {
-  border-color: rgba(212, 175, 55, 0.22);
-}
-
-.text-gold {
-  color: #D4AF37;
-}
-
-.bg-gold {
-  background-color: #D4AF37;
-}
-
-.bg-luxury-red {
-  background-color: #B22222;
+    linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 /* Smooth cinematic Ken Burns real-footage motion */
@@ -67,15 +99,15 @@
     transform: scale(1) translate3d(0, 0, 0);
   }
   50% {
-    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+    transform: scale(1.07) translate3d(-1%, -0.6%, 0);
   }
   100% {
-    transform: scale(1.03) translate3d(1.2%, 0.8%, 0);
+    transform: scale(1.02) translate3d(0.8%, 0.5%, 0);
   }
 }
 
 .animate-ken-burns {
-  animation: kenBurnsZoom 18s ease-in-out infinite alternate;
+  animation: kenBurnsZoom 22s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -92,7 +124,7 @@
 .animate-marquee-rtl {
   display: flex;
   width: max-content;
-  animation: marqueeRtl 34s linear infinite;
+  animation: marqueeRtl 40s linear infinite;
   will-change: transform;
 }
 
@@ -108,11 +140,10 @@
 .animate-marquee-ltr {
   display: flex;
   width: max-content;
-  animation: marqueeLtr 34s linear infinite;
+  animation: marqueeLtr 40s linear infinite;
   will-change: transform;
 }
 
-/* Respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
   .animate-ken-burns,
   .animate-marquee-rtl,
@@ -121,26 +152,33 @@
   }
 }
 
-/* Perspective helpers for 3D cards */
+/* Perspective helpers for 3D screening stage & live scroll image flow */
 .perspective-stage {
-  perspective: 1400px;
+  perspective: 1600px;
 }
 
 .preserve-3d {
   transform-style: preserve-3d;
 }
 
-/* Custom scrollbar */
+/* Minimal razor scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
   background: #050505;
 }
 ::-webkit-scrollbar-thumb {
-  background: #242424;
-  border-radius: 4px;
+  background: #262626;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #D4AF37;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

@@ -4,10 +4,10 @@ export const INITIAL_STUDIO_PROFILE: StudioProfile = {
   studioName: 'Maison M',
   logoUrl: '',
   founderName: 'שי דיין',
-  founderTitle: 'מייסד ובמאי ראשי (Super Admin)',
-  founderPhotoUrl: '/src/assets/images/maison_founder_portrait_1798717184232.jpg',
+  founderTitle: 'מייסד ובמאי ראשי',
+  founderPhotoUrl: '/src/assets/images/real_founder_portrait_1798718544334.jpg',
   slogan: 'דמיון אנושי. קולנוע שנוצר בבינה מלאכותית.',
-  bio: 'Maison M הוא בית הפקה קולנועי ומעבדת וידאו בבינה מלאכותית היוצרת סרטי מותג, קמפייני יוקרה ועולמות ויזואליים בלתי אפשריים — מדיוק אמנותי של בימוי אנושי ועד למאסטר ב-8K.',
+  bio: 'Maison M הוא בית הפקה קולנועי ומעבדת וידאו בבינה מלאכותית המשלבת בימוי אנושי, צילום פילם אותנטי והפקה מתקדמת לקמפיינים מסחריים, אופנה וסרטי מותג.',
   email: 'contact@maisonm.studio',
   phone: '+972-3-5550192'
 };
@@ -42,78 +42,63 @@ export const INITIAL_TEAM_MEMBERS: TeamMemberAuthority[] = [
 export const INITIAL_GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'art-1',
-    title: 'אפקס אדום: אבולוציית התנועה',
-    client: 'אפקס מוטורס העולמית',
+    title: 'לילה על השדרה: מרדף פריזאי',
+    client: 'אפקס מוטורס אירופה',
     category: 'Commercial',
-    thumbnailUrl: '/src/assets/images/maison_ai_prompt_after_1798717526319.jpg',
+    thumbnailUrl: '/src/assets/images/real_car_shoot_1798718543251.jpg',
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
     duration: '01:45',
     year: '2026',
-    description: 'סרט השקה שנוצר במלואו בבינה מלאכותית גנרטיבית בהובלת בימוי קולנועי קפדני: משטחי שיש רטובים, קרני שמש זהובות ומתכת שני מבריקה ללא יום צילום פיזי אחד.',
-    awards: ['קאן ליאונז - זהב בחדשנות AI', 'פרס קליו הגדול 2026'],
+    description: 'סרט השקה שצולם והורחב בבינה מלאכותית ברחובות פריז הגשומים: אבני מרצפת רטובות, השתקפות פנסי שני אמיתית ותאורת רחוב חמה ממצלמת מעקב 35 מ״מ.',
+    awards: ['קאן ליאונז - זהב בצילום', 'פרס קליו 2026'],
     featured: true,
     director: 'שי דיין',
-    tags: ['וידאו AI', 'רכב', '8K']
+    tags: ['רכב', 'קולנוע', 'פריז']
   },
   {
     id: 'art-2',
-    title: 'זהב נוזלי ותודעה',
-    client: 'Maison M Originals',
-    category: 'Experimental',
-    thumbnailUrl: '/src/assets/images/maison_ai_neural_cinema_1798717525980.jpg',
+    title: 'מעיל השני: קולקציית חורף',
+    client: 'בית האופנה נואר פריז',
+    category: 'Fashion',
+    thumbnailUrl: '/src/assets/images/real_fashion_studio_1798718543204.jpg',
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-    duration: '02:18',
+    duration: '02:05',
     year: '2026',
-    description: 'מסה חזותית על המפגש בין פיסול אובסידיאן, גלי זהב ובינה מלאכותית — חקר של אור, תנועה וקצב אנושי בתוך חלל ארכיטקטוני מונומנטלי.',
-    awards: ['פסטיבל הקולנוע העתידני - יצירה מצטיינת'],
+    description: 'קמפיין אופנה עילית באור שמש טבעי של שעת בין ערביים בין עמודי בטון חשופים — צילום פילם אותנטי ושזירת סצנות המשך בבינה מלאכותית.',
+    awards: ['פסטיבל סרטי האופנה פריז - הבימוי הטוב ביותר'],
     featured: true,
-    director: 'אלנה רוסטובה',
-    tags: ['אמנות AI', 'אדריכלות', 'אוונגרד']
+    director: 'אריה צ׳ן',
+    tags: ['אופנה', 'פילם 35 מ״מ', 'אור טבעי']
   },
   {
     id: 'art-3',
-    title: 'תמצית האודם: מסע בושם',
-    client: 'בית האופנה נואר פריז',
-    category: 'Fashion',
-    thumbnailUrl: '/src/assets/images/maison_ai_couture_film_1798717528064.jpg',
+    title: 'מאחורי העדשה: במה A',
+    client: 'Maison M Originals',
+    category: 'Narrative',
+    thumbnailUrl: '/src/assets/images/real_cinema_hero_1798718541823.jpg',
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
-    duration: '01:20',
+    duration: '02:40',
     year: '2026',
-    description: 'סימולציית זכוכית שני נוזלית בחוסר משקל סביב כדור זהב מוברש. נוצר בצינור וידאו גנרטיבי מותאם אישית בשמירה מוחלטת על עקביות החומר והמותג.',
-    awards: ['פסטיבל סרטי האופנה פריז - בחירת השופטים'],
+    description: 'סרט דוקו-מותג מתוך סט הצילום של הסטודיו: מצלמת ARRI על מסילת דולי, וילון קטיפה שני ושילוב מדויק בין צוות אנושי למנועי וידאו מתקדמים.',
+    awards: ['פסטיבל ברלין - צילום תיעודי'],
     featured: true,
-    director: 'אריה צ׳ן',
-    tags: ['אופנה', 'יוקרה', 'סימולציית AI']
+    director: 'שי דיין',
+    tags: ['מאחורי הקלעים', 'אנמורפי', 'סטודיו']
   },
   {
     id: 'art-4',
-    title: 'מטמורפוזה במשי שני',
-    client: 'אטלייה מילאנו',
-    category: 'Fashion',
-    thumbnailUrl: '/src/assets/images/maison_art_silk_1798717182548.jpg',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
-    duration: '02:10',
-    year: '2026',
-    description: 'קולקציית עילית בתנועה רכה ורציפה בחלל כהה — שילוב של דגימות בד אמיתיות ואימון סגנון ייעודי למותג.',
-    awards: ['פסטיבל ברלין - הבימוי הטוב ביותר'],
-    featured: false,
-    director: 'אריה צ׳ן',
-    tags: ['אופנה', 'בד', 'AI']
-  },
-  {
-    id: 'art-5',
-    title: 'במה וירטואלית: אור ומסך',
+    title: 'חדר הצבע: חתימה ויזואלית',
     client: 'Maison M Labs',
     category: 'VFX & CGI',
-    thumbnailUrl: '/src/assets/images/maison_art_stage_1798717183682.jpg',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-    duration: '03:20',
-    year: '2025',
-    description: 'שילוב היברידי של שחקנים אמיתיים על במת LED עם סביבות שנוצרו בזמן אמת באמצעות מנועי וידאו ובינה מלאכותית.',
-    awards: ['פרס VES 2026 - קומפוזיטינג מצטיין'],
+    thumbnailUrl: '/src/assets/images/real_colorist_suite_1798718542727.jpg',
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+    duration: '01:55',
+    year: '2026',
+    description: 'תהליך דירוג הצבע והגימור הסופי בחדר העריכה שלנו — מראה פילם חם, שחורים עמוקים ושפה צבעונית עקבית לכל אורך הקמפיין.',
+    awards: ['פרס איגוד העורכים 2026'],
     featured: false,
-    director: 'מרקוס ואנס',
-    tags: ['אולפן LED', 'VFX', 'היברידי']
+    director: 'אלנה רוסטובה',
+    tags: ['דירוג צבע', 'פוסט-פרודקשן', 'HDR']
   }
 ];
 
@@ -122,15 +107,15 @@ export const INITIAL_LEADS: Lead[] = [
     id: 'lead-1',
     name: 'ויקטוריה סטרלינג',
     email: 'v.sterling@apexmotors.com',
-    company: 'אפקס מוטורס העולמית',
+    company: 'אפקס מוטורס אירופה',
     phone: '+1 (555) 382-9102',
     projectType: 'קמפיין מסחרי',
     budget: '$150,000 - $300,000',
-    message: 'אנו משיקים את הרכב החשמלי החדש שלנו ברבעון 3 וזקוקים לקמפיין קולנועי עתיר אפקטים והפקת אולפן וירטואלי.',
+    message: 'אנו משיקים את דגם הקופה החדש שלנו ברבעון 3 ומחפשים הפקת וידאו קולנועית המשלבת צילומי חוץ ו-AI.',
     status: 'Proposal Sent',
     createdAt: '2026-12-28T10:30:00Z',
     notes: [
-      { id: 'n-1', text: 'שיחת היכרות ראשונית מצוינת. נשלחה הצעת מחיר מלאה.', date: '2026-12-29 14:15', author: 'שי דיין (Super Admin)' }
+      { id: 'n-1', text: 'שיחת היכרות מצוינת. נשלחה הצעת מחיר מלאה.', date: '2026-12-29 14:15', author: 'שי דיין (Super Admin)' }
     ]
   }
 ];
@@ -138,10 +123,10 @@ export const INITIAL_LEADS: Lead[] = [
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: 't-1',
-    quote: 'Maison M לא רק הפיקו עבורנו פרסומת; הם הגדירו מחדש את כל היקום הוויזואלי של המותג שלנו.',
+    quote: 'Maison M הביאו איתם עין של במאי קולנוע אמיתי ויכולות הפקה מודרניות שהפכו את הקמפיין שלנו לבלתי נשכח.',
     clientName: 'ארתור פנדלטון',
     clientTitle: 'סמנכ״ל שיווק ראשי',
-    company: 'אפקס מוטורס העולמית',
-    avatarUrl: '/src/assets/images/maison_founder_portrait_1798717184232.jpg'
+    company: 'אפקס מוטורס אירופה',
+    avatarUrl: '/src/assets/images/real_founder_portrait_1798718544334.jpg'
   }
 ];

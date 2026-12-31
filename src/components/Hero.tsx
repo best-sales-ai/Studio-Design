@@ -1,8 +1,7 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { Play, ArrowLeft, ChevronDown } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { Play, ArrowLeft, ArrowDown } from 'lucide-react';
 import { StudioProfile } from '../types';
-import { CinemaScene3D } from './CinemaScene3D';
 
 interface HeroProps {
   studioProfile: StudioProfile;
@@ -15,153 +14,327 @@ export const Hero: React.FC<HeroProps> = ({
   onExploreGallery,
   onOpenBooking,
 }) => {
-  const heroRef = useRef<HTMLElement | null>(null);
+  const runwayRef = useRef<HTMLElement | null>(null);
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+
   const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
+    target: runwayRef,
+    offset: ['start 72px', 'end end'],
   });
 
-  // Scroll-linked parallax layers (compositor transform + opacity only)
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.16]);
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0]);
-  const metricsY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
+  // Fluid-head damped spring for buttery ARRI-dolly scroll motion
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 115,
+    damping: 26,
+    mass: 0.35,
+  });
+
+  // --- First Real-Life Image: Follows scroll LEFT -> CENTER -> RIGHT ---
+  const primaryX = useTransform(smoothProgress, [0, 0.42, 0.78, 1], ['-25%', '0%', '22%', '24%']);
+  const primaryY = useTransform(smoothProgress, [0, 0.42, 0.78, 1], ['2%', '-2%', '5%', '4%']);
+  const primaryScale = useTransform(smoothProgress, [0, 0.42, 0.78, 1], [0.76, 1.0, 0.68, 0.66]);
+  const primaryRotateY = useTransform(smoothProgress, [0, 0.42, 0.78, 1], [9, 0, -8, -8]);
+  const primaryRotateZ = useTransform(smoothProgress, [0, 0.42, 0.78, 1], [-1.4, 0, 1.4, 1.4]);
+  const primaryBorderColor = useTransform(
+    smoothProgress,
+    [0, 0.35, 0.55, 1],
+    ['rgba(212,175,55,0.35)', 'rgba(212,175,55,0.75)', 'rgba(255,255,255,0.28)', 'rgba(255,255,255,0.28)']
+  );
+  const frameTickOpacity = useTransform(smoothProgress, [0.22, 0.42, 0.65], [0.2, 1, 0.25]);
+
+  // --- Ambient warm golden cinema light-leak drift tied to scroll ---
+  const leakX = useTransform(smoothProgress, [0, 1], ['-15%', '25%']);
+  const leakOpacity = useTransform(smoothProgress, [0, 0.45, 1], [0.45, 0.8, 0.35]);
+
+  // --- Second Real-Life Image: Enters from LEFT to meet the gliding Hero Image ---
+  const secondOpacity = useTransform(smoothProgress, [0.5, 0.74, 1], [0, 1, 1]);
+  const secondX = useTransform(smoothProgress, [0.5, 0.8, 1], ['-52%', '-22%', '-20%']);
+  const secondY = useTransform(smoothProgress, [0.5, 0.8, 1], ['16%', '-3%', '-4%']);
+  const secondScale = useTransform(smoothProgress, [0.5, 0.85, 1], [0.82, 0.94, 0.94]);
+  const secondRotateZ = useTransform(smoothProgress, [0.5, 0.85, 1], [-2, -0.6, -0.6]);
+
+  // --- Opening Hero Copy (Right-anchored at 0%, glides out as photo claims center) ---
+  const heroCopyOpacity = useTransform(smoothProgress, [0, 0.22, 0.38], [1, 1, 0]);
+  const heroCopyY = useTransform(smoothProgress, [0, 0.38], [0, -48]);
+  const heroCopyPointer = useTransform(smoothProgress, (v) => (v > 0.36 ? 'none' : 'auto'));
+
+  // --- Center Takeover Caption ---
+  const centerCaptionOpacity = useTransform(smoothProgress, [0.28, 0.42, 0.56, 0.68], [0, 1, 1, 0]);
+  const centerCaptionY = useTransform(smoothProgress, [0.28, 0.42, 0.68], [24, 0, -24]);
+
+  // --- Split Finale Caption ---
+  const splitCaptionOpacity = useTransform(smoothProgress, [0.68, 0.82, 1], [0, 1, 1]);
+  const splitCaptionY = useTransform(smoothProgress, [0.68, 0.84], [24, 0]);
+
+  const scrubScaleX = useTransform(smoothProgress, [0, 1], [0, 1]);
+
+  // --- Mobile-friendly vertical glide for primary photo ---
+  const mobileImgY = useTransform(smoothProgress, [0, 0.5, 1], ['0%', '-10%', '-18%']);
+  const mobileImgScale = useTransform(smoothProgress, [0, 0.5, 1], [1, 1.06, 0.96]);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const x = (e.clientX / window.innerWidth - 0.5) * 14;
+    const y = (e.clientY / window.innerHeight - 0.5) * 10;
+    setPointer({ x, y });
+  };
+
+  const handleMouseLeave = () => setPointer({ x: 0, y: 0 });
 
   return (
     <section
-      ref={heroRef}
-      className="relative min-h-[92vh] flex flex-col justify-between overflow-hidden pt-20 pb-12 px-4 sm:px-6 lg:px-8 bg-[#050505]"
+      ref={runwayRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative h-[230vh] bg-[#050505]"
       dir="rtl"
     >
-      {/* Layer 1: Animated AI neural cinema backdrop with Ken Burns + scroll parallax */}
-      <motion.div
-        style={{ scale: bgScale, y: bgY }}
-        className="absolute inset-0 z-0 will-change-transform"
-        aria-hidden="true"
-      >
-        <img
-          src="/src/assets/images/maison_ai_neural_cinema_1798717525980.jpg"
-          alt=""
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-cover object-center opacity-55 animate-ken-burns"
-        />
-        {/* Measured scrim for crisp 4.5:1 contrast over media */}
-        <div className="absolute inset-0 bg-gradient-to-l from-[#050505]/95 via-[#050505]/72 to-[#050505]/42" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/75" />
-        <div className="absolute inset-0 cinema-grain-overlay pointer-events-none" />
-      </motion.div>
-
-      {/* Layer 2: Interactive scroll-linked 3D Three.js AI Cinema Optics Engine */}
-      <CinemaScene3D className="absolute inset-0 z-10 w-full h-full opacity-95" />
-
-      {/* Layer 3: Semantic RTL Typography & Primary Action (Right-anchored on desktop, unobstructing 3D sculpture) */}
-      <div className="relative z-20 max-w-7xl w-full mx-auto flex-grow flex items-center">
+      {/* Sticky Live Motion Viewport */}
+      <div className="sticky top-[72px] h-[calc(100svh-72px)] w-full overflow-hidden bg-[#050505] flex flex-col justify-between perspective-stage">
+        {/* Scroll-drifting ambient golden/crimson studio light leak */}
         <motion.div
-          style={{ y: textY, opacity: textOpacity }}
-          className="w-full lg:w-[58%] text-right space-y-7 py-12"
-        >
-          <motion.p
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="text-xs sm:text-sm font-semibold tracking-wider text-[#D4AF37]"
-          >
-            {studioProfile.studioName} · סטודיו קולנועי ליצירת וידאו בבינה מלאכותית
-          </motion.p>
+          aria-hidden="true"
+          style={{ x: leakX, opacity: leakOpacity }}
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_28%_42%,rgba(212,175,55,0.09),transparent_52%),radial-gradient(ellipse_at_78%_72%,rgba(178,34,34,0.08),transparent_48%)] will-change-transform"
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 cinema-grain-overlay" />
 
-          <motion.h1
-            initial={{ opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="font-serif-editorial text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.06] text-balance"
-          >
-            {studioProfile.slogan}
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="max-w-xl text-base sm:text-lg text-neutral-300 font-normal leading-relaxed"
-          >
-            {studioProfile.bio}
-          </motion.p>
-
-          {/* Primary + Secondary CTAs (solid high-contrast surfaces, zero backdrop-blur over WebGL) */}
+        {/* === DESKTOP LIVE SCROLL-FOLLOWING PRIMARY IMAGE (outer owns scroll, inner owns pointer!) === */}
+        <div className="hidden lg:flex pointer-events-none absolute inset-0 items-center justify-center z-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2"
+            style={{
+              x: primaryX,
+              y: primaryY,
+              scale: primaryScale,
+              rotateY: primaryRotateY,
+              rotateZ: primaryRotateZ,
+            }}
+            className="relative w-[56vw] max-w-[820px] will-change-transform"
           >
-            <button
-              onClick={onExploreGallery}
-              className="flex items-center justify-center gap-3 bg-[#D4AF37] hover:bg-[#e1c158] text-black font-bold px-8 py-4 rounded-xl shadow-lg shadow-black/50 transition-all duration-200 text-sm sm:text-base whitespace-nowrap cursor-pointer"
+            <motion.div
+              animate={{ x: pointer.x * -0.9, y: pointer.y * -0.7 }}
+              transition={{ type: 'spring', stiffness: 120, damping: 24 }}
+              style={{ borderColor: primaryBorderColor }}
+              className="relative aspect-[16/9] w-full border bg-black shadow-[0_40px_90px_rgba(0,0,0,0.85)] overflow-hidden"
             >
-              <Play className="w-4 h-4 fill-black" />
-              <span>צפה בגלריית יצירות</span>
-            </button>
+              <img
+                src="/src/assets/images/real_cinema_hero_1798718541823.jpg"
+                alt="צוות צילום ומצלמת ARRI על סט אמיתי בסטודיו Maison M"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/15" />
 
-            <button
-              onClick={onOpenBooking}
-              className="flex items-center justify-center gap-3 bg-[#B22222] hover:bg-[#c82828] text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-black/50 transition-all duration-200 text-sm sm:text-base border border-red-400/20 whitespace-nowrap cursor-pointer"
-            >
-              <span>הזמן הפקת AI</span>
-              <ArrowLeft className="w-4 h-4 text-white" />
-            </button>
+              {/* Optical corner ticks brighten when image takes center stage */}
+              <motion.div
+                style={{ opacity: frameTickOpacity }}
+                className="pointer-events-none absolute top-4 right-4 w-5 h-5 border-t border-r border-[#D4AF37]"
+                aria-hidden="true"
+              />
+              <motion.div
+                style={{ opacity: frameTickOpacity }}
+                className="pointer-events-none absolute bottom-4 left-4 w-5 h-5 border-b border-l border-[#D4AF37]"
+                aria-hidden="true"
+              />
+
+              <div className="absolute bottom-4 right-5 left-5 flex items-center justify-between text-[11px] text-neutral-200 font-mono" dir="ltr">
+                <span>STAGE A · ARRI ALEXA · 40MM</span>
+                <span className="text-[#D4AF37]">LIVE FRAME 01</span>
+              </div>
+            </motion.div>
           </motion.div>
-        </motion.div>
-      </div>
+        </div>
 
-      {/* Layer 4: Full-width bottom metrics strip + scroll cue */}
-      <motion.div
-        style={{ y: metricsY }}
-        className="relative z-20 max-w-7xl w-full mx-auto pt-8 border-t border-white/10"
-      >
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 flex-grow text-right">
-            <div className="space-y-1">
-              <div className="font-serif-editorial font-bold text-3xl sm:text-4xl text-[#D4AF37] tabular-nums">
-                24+
+        {/* === DESKTOP SECOND REAL-LIFE IMAGE (Enters Left to Join First Image) === */}
+        <div className="hidden lg:flex pointer-events-none absolute inset-0 items-center justify-center z-20">
+          <motion.div
+            style={{
+              opacity: secondOpacity,
+              x: secondX,
+              y: secondY,
+              scale: secondScale,
+              rotateZ: secondRotateZ,
+            }}
+            className="relative w-[48vw] max-w-[680px] will-change-transform"
+          >
+            <motion.div
+              animate={{ x: pointer.x * 0.65, y: pointer.y * 0.45 }}
+              transition={{ type: 'spring', stiffness: 110, damping: 24 }}
+              className="relative aspect-[16/9] w-full border border-white/25 bg-black shadow-[0_40px_90px_rgba(0,0,0,0.9)] overflow-hidden"
+            >
+              <img
+                src="/src/assets/images/real_car_shoot_1798718543251.jpg"
+                alt="צילום רכב לילי ברחובות פריז הגשומים"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+              <div className="absolute bottom-4 right-5 left-5 flex items-center justify-between text-[11px] text-neutral-200 font-mono" dir="ltr">
+                <span>PARIS NIGHT SHOOT · 35MM</span>
+                <span className="text-[#e05252]">LIVE FRAME 02</span>
               </div>
-              <p className="text-xs sm:text-sm text-neutral-400">פרסים בינלאומיים</p>
+            </motion.div>
+          </motion.div>
+        </div>
+
+        {/* === PHASE A: Opening Hero Typography === */}
+        <motion.div
+          style={{
+            opacity: heroCopyOpacity,
+            y: heroCopyY,
+            pointerEvents: heroCopyPointer,
+          }}
+          className="relative z-30 cinema-container flex-grow flex items-center py-8 lg:py-16"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 w-full gap-8 items-center">
+            <div className="lg:col-span-6 space-y-6 lg:space-y-8 text-right">
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                className="text-xs sm:text-sm font-medium tracking-[0.08em] text-[#D4AF37]"
+              >
+                {studioProfile.studioName} · בית הפקה קולנועי ווידאו בבינה מלאכותית
+              </motion.p>
+
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+                className="font-serif-editorial text-4xl sm:text-6xl xl:text-[4.6rem] font-bold tracking-tight text-white leading-[1.08] text-balance"
+              >
+                {studioProfile.slogan}
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+                className="max-w-lg text-sm sm:text-base lg:text-lg text-neutral-300 font-normal leading-relaxed"
+              >
+                {studioProfile.bio}
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1"
+              >
+                <button
+                  onClick={onExploreGallery}
+                  className="flex items-center justify-center gap-2.5 bg-[#D4AF37] hover:bg-[#e5c455] text-[#050505] font-semibold px-8 py-3.5 transition-colors duration-150 text-sm whitespace-nowrap cursor-pointer"
+                >
+                  <Play className="w-4 h-4 fill-[#050505]" />
+                  <span>צפה בעבודות</span>
+                </button>
+
+                <button
+                  onClick={onOpenBooking}
+                  className="flex items-center justify-center gap-2.5 bg-[#B22222] hover:bg-[#c82828] text-white font-semibold px-8 py-3.5 transition-colors duration-150 text-sm whitespace-nowrap cursor-pointer"
+                >
+                  <span>הזמן הפקה</span>
+                  <ArrowLeft className="w-4 h-4 text-white" />
+                </button>
+              </motion.div>
             </div>
 
-            <div className="space-y-1">
-              <div className="font-serif-editorial font-bold text-3xl sm:text-4xl text-white tabular-nums">
-                180+
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-400">סרטי מותג ופרסומות AI</p>
-            </div>
-
-            <div className="space-y-1">
-              <div className="font-serif-editorial font-bold text-3xl sm:text-4xl text-[#e05252] tabular-nums">
-                ×10
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-400">מהירות הפקה מול סט פיזי</p>
-            </div>
-
-            <div className="space-y-1">
-              <div className="font-serif-editorial font-bold text-3xl sm:text-4xl text-white tabular-nums">
-                8K HDR
-              </div>
-              <p className="text-xs sm:text-sm text-neutral-400">תוצרי מאסטר קולנועיים</p>
+            {/* Mobile/Tablet Real-Life Scroll-Following Photo */}
+            <div className="lg:hidden relative mt-2">
+              <motion.div
+                style={{ y: mobileImgY, scale: mobileImgScale }}
+                className="aspect-[16/9] w-full border border-[#D4AF37]/40 overflow-hidden bg-black will-change-transform shadow-2xl"
+              >
+                <img
+                  src="/src/assets/images/real_cinema_hero_1798718541823.jpg"
+                  alt="צוות צילום ומצלמת ARRI על סט אמיתי"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              </motion.div>
             </div>
           </div>
+        </motion.div>
 
-          <button
-            onClick={() => {
-              const el = document.getElementById('showreel');
-              if (el) el.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="hidden lg:flex items-center gap-2 text-xs text-neutral-300 hover:text-[#D4AF37] transition-colors shrink-0 cursor-pointer"
-          >
-            <span>גלול לשואוריל</span>
-            <ChevronDown className="w-4 h-4 text-[#D4AF37]" />
-          </button>
+        {/* === PHASE B: Center-Stage Caption === */}
+        <motion.div
+          style={{ opacity: centerCaptionOpacity, y: centerCaptionY }}
+          className="hidden lg:flex pointer-events-none absolute bottom-24 inset-x-0 z-30 justify-center px-6"
+        >
+          <div className="text-center max-w-2xl space-y-2">
+            <p className="text-xs font-medium text-[#D4AF37] tracking-[0.1em]">
+              תנועת מצלמה חיה · פילם 35 מ״מ
+            </p>
+            <h2 className="font-serif-editorial text-3xl xl:text-4xl font-bold text-white">
+              כל פריים מתחיל בעין אנושית של במאי אמיתי.
+            </h2>
+          </div>
+        </motion.div>
+
+        {/* === PHASE C: Split-Frame Caption === */}
+        <motion.div
+          style={{ opacity: splitCaptionOpacity, y: splitCaptionY }}
+          className="hidden lg:flex pointer-events-none absolute bottom-24 inset-x-0 z-30 justify-center px-6"
+        >
+          <div className="text-center max-w-2xl space-y-2">
+            <p className="text-xs font-medium text-[#e05252] tracking-[0.1em]">
+              צילום שטח · הרחבה בבינה מלאכותית
+            </p>
+            <h2 className="font-serif-editorial text-3xl xl:text-4xl font-bold text-white">
+              מצלמות על האספלט של פריז. דמיון ללא גבולות בעריכה.
+            </h2>
+          </div>
+        </motion.div>
+
+        {/* Bottom Architectural Metrics & Scroll Progress Strip */}
+        <div className="relative z-30 border-t border-white/12 bg-[#050505]/90">
+          <div className="relative h-[2px] w-full bg-white/10">
+            <motion.div
+              style={{ scaleX: scrubScaleX }}
+              className="absolute inset-y-0 right-0 left-0 origin-right bg-gradient-to-l from-[#B22222] via-[#D4AF37] to-[#FAFAFA]"
+            />
+          </div>
+
+          <div className="cinema-container py-4 flex items-center justify-between gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10 flex-grow text-right">
+              <div>
+                <span className="font-serif-editorial font-bold text-xl sm:text-2xl text-[#D4AF37] tabular-nums">
+                  24+
+                </span>
+                <span className="block text-[11px] text-neutral-400">פרסים בינלאומיים</span>
+              </div>
+              <div>
+                <span className="font-serif-editorial font-bold text-xl sm:text-2xl text-white tabular-nums">
+                  180+
+                </span>
+                <span className="block text-[11px] text-neutral-400">הפקות ומותגים</span>
+              </div>
+              <div className="hidden sm:block">
+                <span className="font-serif-editorial font-bold text-xl sm:text-2xl text-[#e05252] tabular-nums">
+                  35mm
+                </span>
+                <span className="block text-[11px] text-neutral-400">שפת צילום אותנטית</span>
+              </div>
+              <div className="hidden sm:block">
+                <span className="font-serif-editorial font-bold text-xl sm:text-2xl text-white tabular-nums">
+                  8K HDR
+                </span>
+                <span className="block text-[11px] text-neutral-400">מאסטר סופי</span>
+              </div>
+            </div>
+
+            <button
+              onClick={() => {
+                const el = document.getElementById('acts');
+                if (el) el.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="hidden md:flex items-center gap-2.5 text-xs text-neutral-300 hover:text-[#D4AF37] transition-colors shrink-0 cursor-pointer"
+            >
+              <span>גלול למטה</span>
+              <ArrowDown className="w-3.5 h-3.5 text-[#D4AF37]" />
+            </button>
+          </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 };

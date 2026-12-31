@@ -1,5 +1,11 @@
-import React, { useRef, useState } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import React, { useRef } from 'react';
+import {
+  motion,
+  useScroll,
+  useSpring,
+  useMotionValue,
+  useMotionTemplate,
+} from 'framer-motion';
 
 export const ScrollProgressRail: React.FC = () => {
   const { scrollYProgress } = useScroll();
@@ -29,15 +35,15 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   className = '',
   delay = 0,
-  yOffset = 32,
+  yOffset = 28,
 }) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.16 }}
+      viewport={{ once: true, amount: 0.14 }}
       transition={{
-        duration: 0.75,
+        duration: 0.72,
         delay,
         ease: [0.16, 1, 0.3, 1],
       }}
@@ -55,66 +61,86 @@ interface TiltCard3DProps {
   maxTilt?: number;
 }
 
+/**
+ * Zero-re-render 3D tilt card using Framer Motion values + spring physics.
+ * Full keyboard accessibility (Enter/Space) when interactive.
+ */
 export const TiltCard3D: React.FC<TiltCard3DProps> = ({
   children,
   className = '',
   onClick,
-  maxTilt = 7,
+  maxTilt = 6,
 }) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const [transform, setTransform] = useState(
-    'perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)'
-  );
-  const [glarePos, setGlarePos] = useState<{ x: number; y: number; active: boolean }>({
-    x: 50,
-    y: 50,
-    active: false,
-  });
+  const rawRx = useMotionValue(0);
+  const rawRy = useMotionValue(0);
+  const rawScale = useMotionValue(1);
+  const glareX = useMotionValue(50);
+  const glareY = useMotionValue(50);
+  const glareOpacity = useMotionValue(0);
+
+  const rotateX = useSpring(rawRx, { stiffness: 260, damping: 24, mass: 0.4 });
+  const rotateY = useSpring(rawRy, { stiffness: 260, damping: 24, mass: 0.4 });
+  const scale = useSpring(rawScale, { stiffness: 260, damping: 24, mass: 0.4 });
+
+  const glareBg = useMotionTemplate`radial-gradient(circle 300px at ${glareX}% ${glareY}%, rgba(212, 175, 55, 0.15), rgba(178, 34, 34, 0.05) 45%, transparent 72%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = cardRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width;
-    const py = (e.clientY - rect.top) / rect.height;
-    const rotateY = (px - 0.5) * maxTilt * 2;
-    const rotateX = (0.5 - py) * maxTilt * 2;
-    setTransform(
-      `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale3d(1.015, 1.015, 1.015)`
-    );
-    setGlarePos({ x: px * 100, y: py * 100, active: true });
+    const px = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+    const py = Math.min(Math.max((e.clientY - rect.top) / rect.height, 0), 1);
+    rawRy.set((px - 0.5) * maxTilt * 2);
+    rawRx.set((0.5 - py) * maxTilt * 2);
+    rawScale.set(1.012);
+    glareX.set(px * 100);
+    glareY.set(py * 100);
+    glareOpacity.set(1);
   };
 
   const handleMouseLeave = () => {
-    setTransform('perspective(1100px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)');
-    setGlarePos((prev) => ({ ...prev, active: false }));
+    rawRx.set(0);
+    rawRy.set(0);
+    rawScale.set(1);
+    glareOpacity.set(0);
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (!onClick) return;
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onClick();
+    }
   };
 
   return (
-    <div
+    <motion.div
       ref={cardRef}
       onClick={onClick}
+      onKeyDown={handleKeyDown}
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
-        transform,
-        transition: glarePos.active
-          ? 'transform 120ms ease-out'
-          : 'transform 450ms cubic-bezier(0.16, 1, 0.3, 1)',
+        rotateX,
+        rotateY,
+        scale,
+        transformPerspective: 1150,
       }}
-      className={`relative will-change-transform ${className}`}
+      className={`relative will-change-transform focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37] ${className}`}
     >
       {children}
-      {/* Subtle golden specular glare following pointer */}
-      <div
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 rounded-[inherit]"
         style={{
-          opacity: glarePos.active ? 1 : 0,
-          background: `radial-gradient(circle 280px at ${glarePos.x}% ${glarePos.y}%, rgba(212, 175, 55, 0.14), rgba(178, 34, 34, 0.05) 45%, transparent 72%)`,
+          opacity: glareOpacity,
+          background: glareBg,
         }}
       />
-    </div>
+    </motion.div>
   );
 };
 
@@ -138,7 +164,7 @@ export const EditorialMarquee: React.FC<EditorialMarqueeProps> = ({
         {repeated.map((label, idx) => (
           <div key={idx} className="flex items-center shrink-0 gap-8 px-4">
             <span
-              className={`font-heading text-lg sm:text-xl font-semibold tracking-wider whitespace-nowrap ${
+              className={`font-heading text-base sm:text-lg font-medium tracking-[0.08em] whitespace-nowrap ${
                 idx % 3 === 0
                   ? 'text-white'
                   : idx % 3 === 1

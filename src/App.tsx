@@ -3,7 +3,7 @@ import { MotionConfig } from 'framer-motion';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ShowreelStage } from './components/ShowreelStage';
-import { AiTransformationLab } from './components/AiTransformationLab';
+import { ActionScrollStory } from './components/ActionScrollStory';
 import { GallerySection } from './components/GallerySection';
 import { GalleryModal } from './components/GalleryModal';
 import { StudioSection } from './components/StudioSection';
@@ -19,22 +19,47 @@ import { ScrollProgressRail, EditorialMarquee } from './components/MotionPrimiti
 import { GalleryItem, Lead, StudioProfile, TeamMemberAuthority, AdminRole } from './types';
 import { INITIAL_GALLERY_ITEMS, INITIAL_LEADS, INITIAL_STUDIO_PROFILE, INITIAL_TEAM_MEMBERS, TESTIMONIALS } from './data/initialData';
 
+function safeReadJson<T>(key: string, fallback: T): T {
+  try {
+    const saved = localStorage.getItem(key);
+    if (!saved) return fallback;
+    return JSON.parse(saved) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+function safeWriteJson(key: string, value: unknown): void {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota or restricted mode errors
+  }
+}
+
 export default function App() {
   const [activeView, setActiveView] = useState<'website' | 'crm'>('website');
   const [adminAuthenticated, setAdminAuthenticated] = useState<boolean>(() => {
-    return sessionStorage.getItem('maison_m_admin_auth') === 'true';
+    try {
+      return sessionStorage.getItem('maison_m_admin_auth') === 'true';
+    } catch {
+      return false;
+    }
   });
 
-  // Persistent studio profile state (safely refreshes untouched legacy default text)
+  // Persistent studio profile state (safely refreshes legacy default text & photo)
   const [studioProfile, setStudioProfile] = useState<StudioProfile>(() => {
-    const saved = localStorage.getItem('maison_m_profile');
-    if (!saved) return INITIAL_STUDIO_PROFILE;
-    const parsed: StudioProfile = JSON.parse(saved);
-    if (parsed.slogan === 'היכן שאור פוגש נשמה קולנועית.') {
+    const parsed = safeReadJson<StudioProfile>('maison_m_profile', INITIAL_STUDIO_PROFILE);
+    const needsPhotoRefresh = parsed.founderPhotoUrl?.includes('maison_founder_portrait_');
+    const needsCopyRefresh = parsed.slogan === 'היכן שאור פוגש נשמה קולנועית.';
+    if (needsPhotoRefresh || needsCopyRefresh) {
       return {
         ...parsed,
-        slogan: INITIAL_STUDIO_PROFILE.slogan,
-        bio: INITIAL_STUDIO_PROFILE.bio,
+        founderPhotoUrl: needsPhotoRefresh
+          ? INITIAL_STUDIO_PROFILE.founderPhotoUrl
+          : parsed.founderPhotoUrl,
+        slogan: needsCopyRefresh ? INITIAL_STUDIO_PROFILE.slogan : parsed.slogan,
+        bio: needsCopyRefresh ? INITIAL_STUDIO_PROFILE.bio : parsed.bio,
       };
     }
     return parsed;
@@ -42,44 +67,52 @@ export default function App() {
 
   // Persistent team members / authorities state
   const [teamMembers, setTeamMembers] = useState<TeamMemberAuthority[]>(() => {
-    const saved = localStorage.getItem('maison_m_team');
-    return saved ? JSON.parse(saved) : INITIAL_TEAM_MEMBERS;
+    const parsed = safeReadJson<TeamMemberAuthority[]>('maison_m_team', INITIAL_TEAM_MEMBERS);
+    return Array.isArray(parsed) ? parsed : INITIAL_TEAM_MEMBERS;
   });
 
-  // Persistent gallery items state (safely refreshes untouched legacy default seeds)
+  // Persistent gallery items state (safely refreshes legacy or previous synthetic seeds)
   const [galleryItems, setGalleryItems] = useState<GalleryItem[]>(() => {
-    const saved = localStorage.getItem('maison_m_gallery');
-    if (!saved) return INITIAL_GALLERY_ITEMS;
-    const parsed: GalleryItem[] = JSON.parse(saved);
-    const hasLegacySeed = parsed.some((item) => item.thumbnailUrl.includes('maison_art_genesis_'));
-    return hasLegacySeed && parsed.length <= 4 ? INITIAL_GALLERY_ITEMS : parsed;
+    const parsed = safeReadJson<GalleryItem[]>('maison_m_gallery', INITIAL_GALLERY_ITEMS);
+    if (!Array.isArray(parsed) || parsed.length === 0) return INITIAL_GALLERY_ITEMS;
+    const hasOldSeed = parsed.some(
+      (item) =>
+        item.thumbnailUrl.includes('maison_art_') ||
+        item.thumbnailUrl.includes('maison_ai_') ||
+        item.thumbnailUrl.includes('cinema_action_')
+    );
+    return hasOldSeed ? INITIAL_GALLERY_ITEMS : parsed;
   });
 
   // Persistent leads state
   const [leads, setLeads] = useState<Lead[]>(() => {
-    const saved = localStorage.getItem('maison_m_leads');
-    return saved ? JSON.parse(saved) : INITIAL_LEADS;
+    const parsed = safeReadJson<Lead[]>('maison_m_leads', INITIAL_LEADS);
+    return Array.isArray(parsed) ? parsed : INITIAL_LEADS;
   });
 
   useEffect(() => {
-    localStorage.setItem('maison_m_profile', JSON.stringify(studioProfile));
+    safeWriteJson('maison_m_profile', studioProfile);
   }, [studioProfile]);
 
   useEffect(() => {
-    localStorage.setItem('maison_m_team', JSON.stringify(teamMembers));
+    safeWriteJson('maison_m_team', teamMembers);
   }, [teamMembers]);
 
   useEffect(() => {
-    localStorage.setItem('maison_m_gallery', JSON.stringify(galleryItems));
+    safeWriteJson('maison_m_gallery', galleryItems);
   }, [galleryItems]);
 
   useEffect(() => {
-    localStorage.setItem('maison_m_leads', JSON.stringify(leads));
+    safeWriteJson('maison_m_leads', leads);
   }, [leads]);
 
   const handleAdminLoginSuccess = () => {
     setAdminAuthenticated(true);
-    sessionStorage.setItem('maison_m_admin_auth', 'true');
+    try {
+      sessionStorage.setItem('maison_m_admin_auth', 'true');
+    } catch {
+      // Ignore storage errors
+    }
     setActiveView('crm');
   };
 
@@ -205,19 +238,19 @@ export default function App() {
             <EditorialMarquee
               items={[
                 studioProfile.studioName,
-                'קולנוע בבינה מלאכותית',
-                'בימוי ואופטיקה',
-                'קמפיינים ב-8K',
-                'יצירת עולמות AI',
+                'קולנוע אקשן ב-AI',
+                'רזולוציית IMAX 8K',
+                'בימוי קולנועי',
+                'עולמות בלתי אפשריים',
               ]}
+            />
+
+            <ActionScrollStory
+              onOpenBooking={() => setBookingModalOpen(true)}
             />
 
             <ShowreelStage
               studioProfile={studioProfile}
-              onOpenBooking={() => setBookingModalOpen(true)}
-            />
-
-            <AiTransformationLab
               onOpenBooking={() => setBookingModalOpen(true)}
             />
 

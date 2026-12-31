@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { X, ShieldCheck } from 'lucide-react';
 
 interface PrivacyModalProps {
@@ -8,29 +8,47 @@ interface PrivacyModalProps {
 }
 
 export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose, type }) => {
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
-    <div onClick={onClose} className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85">
+    <div
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/88"
+      role="dialog"
+      aria-modal="true"
+      aria-label={type === 'privacy' ? 'מדיניות פרטיות' : 'תנאי שימוש'}
+    >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl bg-[#0e0e0e] border border-[#D4AF37]/30 rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh] text-right"
+        className="w-full max-w-2xl bg-[#0a0a0a] border border-[#D4AF37]/40 overflow-hidden shadow-2xl flex flex-col max-h-[85vh] text-right"
         dir="rtl"
       >
+        <div className="h-[2px] w-full bg-gradient-to-l from-[#D4AF37] via-[#B22222] to-transparent" />
+
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-[#080808]">
-          <div className="flex items-center gap-2.5">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-[#050505]">
+          <div className="flex items-center gap-3">
             <ShieldCheck className="w-5 h-5 text-[#D4AF37]" />
-            <h3 className="font-heading text-lg font-bold text-white">
+            <h3 className="font-serif-editorial text-xl font-bold text-white leading-none">
               {type === 'privacy' ? 'מדיניות פרטיות והגנה על מידע' : 'תנאי שימוש באתר'}
             </h3>
           </div>
           <button
+            type="button"
             onClick={onClose}
             aria-label="סגור חלון"
-            className="p-2 rounded-xl bg-white/5 hover:bg-[#B22222] text-neutral-300 hover:text-white transition-colors cursor-pointer"
+            className="w-9 h-9 border border-white/15 hover:border-[#B22222] hover:bg-[#B22222] text-neutral-300 hover:text-white flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37] cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 

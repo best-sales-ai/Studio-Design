@@ -44,7 +44,8 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
   onDeleteTeamMember,
 }) => {
   const [activeTab, setActiveTab] = useState<'leads' | 'cms' | 'profile' | 'roles'>('leads');
-  const [selectedLeadForModal, setSelectedLeadForModal] = useState<Lead | null>(null);
+  const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
+  const selectedLeadForModal = leads.find((l) => l.id === selectedLeadId) ?? null;
   
   // Gallery CMS Modal state
   const [galleryModalOpen, setGalleryModalOpen] = useState(false);
@@ -181,7 +182,7 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
         {activeTab === 'leads' && (
           <LeadsTable
             leads={leads}
-            onSelectLead={(lead) => setSelectedLeadForModal(lead)}
+            onSelectLead={(lead) => setSelectedLeadId(lead.id)}
             onDeleteLead={onDeleteLead}
             onUpdateStatus={onUpdateLeadStatus}
           />
@@ -222,7 +223,7 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
         {/* Lead Detail Modal */}
         <LeadDetailModal
           lead={selectedLeadForModal}
-          onClose={() => setSelectedLeadForModal(null)}
+          onClose={() => setSelectedLeadId(null)}
           onUpdateStatus={onUpdateLeadStatus}
           onAddNote={onAddNoteToLead}
         />
