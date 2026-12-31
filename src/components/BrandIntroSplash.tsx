@@ -1,22 +1,18 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { StudioProfile } from '../types';
-import { sanitizeBrandImageSrc, MAX_LOGO_DATA_URL_LENGTH } from '../utils/url';
 import { StudioWordmark, formatInlineStudioName } from './StudioWordmark';
 
 interface BrandIntroSplashProps {
   studioProfile: StudioProfile;
-  profileLoaded: boolean;
   onComplete: () => void;
 }
 
 export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
   studioProfile,
-  profileLoaded,
   onComplete,
 }) => {
   const prefersReducedMotion = useReducedMotion();
-  const [emblemReady, setEmblemReady] = useState(profileLoaded);
   const [exiting, setExiting] = useState(false);
   const completedRef = useRef(false);
 
@@ -29,34 +25,18 @@ export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
     onCompleteRef.current();
   };
 
-  const safeLogo = sanitizeBrandImageSrc(
-    studioProfile.logoUrl,
-    '',
-    MAX_LOGO_DATA_URL_LENGTH
-  );
-
-  // Show wordmark & optical stage immediately; wait at most 550ms before revealing fallback monogram vs uploaded logo.
+  // Hold the single centered wordmark briefly, then exit smoothly.
   useEffect(() => {
-    if (profileLoaded) {
-      setEmblemReady(true);
-      return;
-    }
-    const graceTimer = window.setTimeout(() => setEmblemReady(true), 550);
-    return () => window.clearTimeout(graceTimer);
-  }, [profileLoaded]);
-
-  // Hold the single centered reveal briefly, then exit smoothly.
-  useEffect(() => {
-    if (!emblemReady || exiting) return;
-    const holdMs = prefersReducedMotion ? 800 : 2100;
+    if (exiting) return;
+    const holdMs = prefersReducedMotion ? 800 : 1900;
     const timer = window.setTimeout(() => setExiting(true), holdMs);
     return () => window.clearTimeout(timer);
-  }, [emblemReady, exiting, prefersReducedMotion]);
+  }, [exiting, prefersReducedMotion]);
 
   // Failsafe guarantee: even if an exit animation frame is skipped or interrupted, unmount the splash cleanly.
   useEffect(() => {
     if (!exiting) return;
-    const maxExitMs = prefersReducedMotion ? 450 : 1200;
+    const maxExitMs = prefersReducedMotion ? 450 : 1100;
     const failsafeTimer = window.setTimeout(() => {
       if (completedRef.current) return;
       completedRef.current = true;
@@ -87,7 +67,6 @@ export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
   }, []);
 
   const inlineStudioName = formatInlineStudioName(studioProfile.studioName);
-  const monogram = (inlineStudioName.charAt(0) || 'M').toUpperCase();
 
   return (
     <AnimatePresence onExitComplete={finishIntro}>
@@ -101,8 +80,8 @@ export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
           exit={{
             opacity: 0,
             transition: {
-              duration: prefersReducedMotion ? 0.2 : 0.5,
-              delay: prefersReducedMotion ? 0.1 : 0.32,
+              duration: prefersReducedMotion ? 0.2 : 0.48,
+              delay: prefersReducedMotion ? 0.08 : 0.24,
               ease: [0.22, 1, 0.36, 1],
             },
           }}
@@ -111,7 +90,7 @@ export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
           }`}
           dir="rtl"
         >
-          {/* Ambient Studio Light Leaks (visible from frame 0) */}
+          {/* Ambient Studio Light Leaks */}
           <motion.div
             aria-hidden="true"
             initial={{ opacity: 0.65, scale: 0.94 }}
@@ -122,15 +101,15 @@ export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
               transition: { duration: prefersReducedMotion ? 0.18 : 0.4 },
             }}
             transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(212,175,55,0.22),transparent_44%),radial-gradient(circle_at_68%_65%,rgba(178,34,34,0.14),transparent_46%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(212,175,55,0.22),transparent_44%),radial-gradient(circle_at_68%_65%,rgba(178,34,34,0.14),transparent_46%)]"
           />
 
-          {/* Single Centerpiece Logo Reveal (renders immediately; inner emblem settles smoothly) */}
+          {/* Single Centered Two-Line Studio Wordmark Only */}
           <motion.div
             initial={
               prefersReducedMotion
                 ? { opacity: 1 }
-                : { opacity: 0, scale: 0.92, y: 10 }
+                : { opacity: 0, scale: 0.95, y: 8 }
             }
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={
@@ -138,8 +117,8 @@ export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
                 ? { opacity: 0, transition: { duration: 0.18 } }
                 : {
                     opacity: 0,
-                    scale: 1.04,
-                    y: -8,
+                    scale: 1.03,
+                    y: -6,
                     transition: { duration: 0.32, delay: 0, ease: [0.22, 1, 0.36, 1] },
                   }
             }
@@ -147,54 +126,24 @@ export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
               duration: prefersReducedMotion ? 0.2 : 0.5,
               ease: [0.16, 1, 0.3, 1],
             }}
-            className="relative z-10 flex flex-col items-center gap-6 text-center"
+            className="relative z-10 flex flex-col items-center justify-center text-center max-w-full space-y-5"
           >
-            {/* Liquid Glass Optical Frame */}
-            <div className="relative p-1 rounded-[34px] bg-gradient-to-b from-[#D4AF37]/55 via-white/15 to-[#B22222]/35 shadow-[0_24px_80px_-20px_rgba(212,175,55,0.35)]">
-              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-[30px] bg-[#09090d]/85 backdrop-blur-2xl border border-white/10 flex items-center justify-center overflow-hidden shadow-[inset_0_1px_0_rgba(255,255,255,0.28)]">
-                {emblemReady && (
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.92 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                    className="w-full h-full flex items-center justify-center"
-                  >
-                    {safeLogo ? (
-                      <img
-                        src={safeLogo}
-                        alt={inlineStudioName}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-contain p-3"
-                      />
-                    ) : (
-                      <span className="font-serif-editorial text-5xl sm:text-6xl font-bold text-[#D4AF37] tracking-tight">
-                        {monogram}
-                      </span>
-                    )}
-                  </motion.div>
-                )}
-              </div>
-            </div>
+            <h1 className="max-w-full">
+              <StudioWordmark name={studioProfile.studioName} size="splash" />
+            </h1>
 
-            {/* Centered Two-Line Studio Wordmark */}
-            <div className="flex flex-col items-center text-center space-y-3">
-              <h1>
-                <StudioWordmark name={studioProfile.studioName} size="splash" />
-              </h1>
-
-              {/* Hairline Golden Aperture Line */}
-              <div className="relative h-px w-36 mx-auto bg-white/12 overflow-hidden rounded-full">
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{
-                    duration: prefersReducedMotion ? 0.5 : 1.9,
-                    delay: 0.1,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="h-full w-full origin-center bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent"
-                />
-              </div>
+            {/* Hairline Golden Aperture Line */}
+            <div className="relative h-px w-36 mx-auto bg-white/12 overflow-hidden rounded-full">
+              <motion.div
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{
+                  duration: prefersReducedMotion ? 0.45 : 1.75,
+                  delay: 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="h-full w-full origin-center bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent"
+              />
             </div>
           </motion.div>
         </motion.div>

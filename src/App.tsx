@@ -130,7 +130,6 @@ function AppRoutes() {
 
   // Public content (loaded from Firestore, falling back gracefully to bundled studio defaults)
   const [studioProfile, setStudioProfile] = useState<StudioProfile>(INITIAL_STUDIO_PROFILE);
-  const [profileLoaded, setProfileLoaded] = useState(false);
   const [showIntro, setShowIntro] = useState(() => !window.location.hash.startsWith('#/crm'));
   const [galleryItems, setGalleryItems] = useState<GalleryItem[]>(INITIAL_GALLERY_ITEMS);
 
@@ -245,9 +244,16 @@ function AppRoutes() {
         if (active && profileSnap.exists()) {
           const data = profileSnap.data() as Partial<StudioProfile>;
           setStudioProfile((prev) => {
-            const rawName = data.studioName?.trim();
+            const rawName = (data.studioName || '').trim();
+            const normalizedOneLine = rawName.replace(/\s+/g, ' ').toLowerCase();
             const isLegacyDefault =
-              !rawName || rawName === 'Maison M' || rawName === 'Maison M.\nCreation Studio.';
+              !rawName ||
+              normalizedOneLine === 'maison m' ||
+              normalizedOneLine === 'maison m.' ||
+              normalizedOneLine === 'maison m. creative studio' ||
+              normalizedOneLine === 'maison m creative studio' ||
+              normalizedOneLine === 'maison m. creation studio.' ||
+              normalizedOneLine === 'maison m. creation studio';
             return {
               studioName: isLegacyDefault ? prev.studioName : data.studioName!,
             logoUrl:
@@ -270,8 +276,6 @@ function AppRoutes() {
         }
       } catch (error) {
         console.warn('Public studio profile fetch skipped:', error);
-      } finally {
-        if (active) setProfileLoaded(true);
       }
 
       try {
@@ -716,7 +720,6 @@ function AppRoutes() {
         {showIntro && !isCrmRoute && (
           <BrandIntroSplash
             studioProfile={studioProfile}
-            profileLoaded={profileLoaded}
             onComplete={() => setShowIntro(false)}
           />
         )}
