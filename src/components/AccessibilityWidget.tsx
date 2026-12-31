@@ -46,33 +46,34 @@ export const AccessibilityWidget: React.FC = () => {
       <button
         onClick={() => setIsOpen(true)}
         aria-label="תפריט נגישות"
-        className="fixed bottom-6 left-6 z-40 w-12 h-12 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center justify-center shadow-2xl transition-transform hover:scale-110"
+        className="fixed bottom-6 left-6 z-40 w-12 h-12 rounded-full bg-[#D4AF37] hover:bg-[#e1c158] text-black flex items-center justify-center shadow-2xl transition-transform hover:scale-110 cursor-pointer"
       >
         <Eye className="w-6 h-6" />
       </button>
 
       {/* Accessibility Modal */}
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-          <div className="w-full max-w-md bg-[#0b0f19] border border-white/15 rounded-3xl p-6 shadow-2xl space-y-6 text-right" dir="rtl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85">
+          <div className="w-full max-w-md bg-[#0e0e0e] border border-[#D4AF37]/30 rounded-2xl p-6 shadow-2xl space-y-6 text-right" dir="rtl">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-2">
-                <Eye className="w-5 h-5 text-amber-400" />
+                <Eye className="w-5 h-5 text-[#D4AF37]" />
                 <h3 className="font-heading text-lg font-bold text-white">הגדרות נגישות</h3>
               </div>
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 transition-colors"
+                aria-label="סגור תפריט נגישות"
+                className="p-2 rounded-xl bg-white/5 hover:bg-[#B22222] text-neutral-300 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               <button
                 onClick={() => setFontSizeLarge(!fontSizeLarge)}
-                className={`w-full flex items-center justify-between p-4 rounded-2xl border transition-all ${
-                  fontSizeLarge ? 'bg-amber-500/20 border-amber-500/40 text-amber-300' : 'bg-white/5 border-white/10 text-slate-200'
+                className={`w-full flex items-center justify-between p-4 rounded-xl border transition-colors cursor-pointer ${
+                  fontSizeLarge ? 'bg-[#D4AF37]/15 border-[#D4AF37]/50 text-[#D4AF37]' : 'bg-white/5 border-white/10 text-neutral-200'
                 }`}
               >
                 <span className="font-medium text-sm">הגדלת טקסט באתר</span>
@@ -81,8 +82,8 @@ export const AccessibilityWidget: React.FC = () => {
 
               <button
                 onClick={() => setHighContrast(!highContrast)}
-                className={`w-full flex items-center justify-between p-4 rounded-2xl border transition-all ${
-                  highContrast ? 'bg-amber-500/20 border-amber-500/40 text-amber-300' : 'bg-white/5 border-white/10 text-slate-200'
+                className={`w-full flex items-center justify-between p-4 rounded-xl border transition-colors cursor-pointer ${
+                  highContrast ? 'bg-[#D4AF37]/15 border-[#D4AF37]/50 text-[#D4AF37]' : 'bg-white/5 border-white/10 text-neutral-200'
                 }`}
               >
                 <span className="font-medium text-sm">ניגודיות גבוהה</span>
@@ -91,8 +92,8 @@ export const AccessibilityWidget: React.FC = () => {
 
               <button
                 onClick={() => setGrayscale(!grayscale)}
-                className={`w-full flex items-center justify-between p-4 rounded-2xl border transition-all ${
-                  grayscale ? 'bg-amber-500/20 border-amber-500/40 text-amber-300' : 'bg-white/5 border-white/10 text-slate-200'
+                className={`w-full flex items-center justify-between p-4 rounded-xl border transition-colors cursor-pointer ${
+                  grayscale ? 'bg-[#D4AF37]/15 border-[#D4AF37]/50 text-[#D4AF37]' : 'bg-white/5 border-white/10 text-neutral-200'
                 }`}
               >
                 <span className="font-medium text-sm">גווני אפור</span>
@@ -101,7 +102,7 @@ export const AccessibilityWidget: React.FC = () => {
 
               <button
                 onClick={handleReset}
-                className="w-full flex items-center justify-center gap-2 py-3 bg-white/10 hover:bg-white/15 text-white font-medium rounded-xl transition-colors text-sm border border-white/10"
+                className="w-full flex items-center justify-center gap-2 py-3 bg-white/10 hover:bg-white/15 text-white font-medium rounded-xl transition-colors text-sm border border-white/10 cursor-pointer"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>איפוס הגדרות נגישות</span>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Lock, ShieldCheck, Film, Globe } from 'lucide-react';
+import { Lock, ShieldCheck, Globe } from 'lucide-react';
 
 interface AdminLoginProps {
   onLoginSuccess: (userEmail: string, userName: string) => void;
@@ -21,7 +21,6 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onLoginSuccess, onBackTo
   };
 
   const handleGoogleLogin = () => {
-    // Simulate seamless Google Sign-In with Super Admin authority for shay.etl.dayan@gmail.com
     onLoginSuccess('shay.etl.dayan@gmail.com', 'שי דיין (Super Admin)');
   };
 
@@ -39,14 +38,14 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onLoginSuccess, onBackTo
           </div>
           <div>
             <span className="font-heading text-xs font-semibold tracking-widest text-indigo-400 uppercase font-mono">
-              crm.lumenmotion.studio/auth
+              crm.maisonm.studio/auth
             </span>
             <h2 className="font-heading text-2xl font-bold text-white mt-1">
               כניסת מנהלים ואימות מערכת
             </h2>
           </div>
           <p className="text-xs text-slate-400">
-            התחבר באמצעות חשבון Google מורשה או קוד אבטחה לניהול הסטודיו.
+            התחבר באמצעות חשבון Google מורשה או קוד אבטחה לניהול סטודיו Maison M.
           </p>
         </div>
 
@@ -112,7 +111,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({ onLoginSuccess, onBackTo
             className="text-xs font-medium text-slate-400 hover:text-amber-400 transition-colors inline-flex items-center gap-1.5"
           >
             <Globe className="w-3.5 h-3.5" />
-            <span>חזרה לאתר הראשי (lumenmotion.studio)</span>
+            <span>חזרה לאתר הראשי (maisonm.studio)</span>
           </button>
         </div>
       </div>

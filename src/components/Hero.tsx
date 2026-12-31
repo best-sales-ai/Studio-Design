@@ -1,6 +1,8 @@
-import React from 'react';
-import { Play, ArrowLeft, Sparkles, Award, Video, ShieldCheck } from 'lucide-react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Play, ArrowLeft, ChevronDown } from 'lucide-react';
 import { StudioProfile } from '../types';
+import { CinemaScene3D } from './CinemaScene3D';
 
 interface HeroProps {
   studioProfile: StudioProfile;
@@ -8,91 +10,158 @@ interface HeroProps {
   onOpenBooking: () => void;
 }
 
-export const Hero: React.FC<HeroProps> = ({ studioProfile, onExploreGallery, onOpenBooking }) => {
+export const Hero: React.FC<HeroProps> = ({
+  studioProfile,
+  onExploreGallery,
+  onOpenBooking,
+}) => {
+  const heroRef = useRef<HTMLElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+
+  // Scroll-linked parallax layers (compositor transform + opacity only)
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.16]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '22%']);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0]);
+  const metricsY = useTransform(scrollYProgress, [0, 1], ['0%', '-12%']);
+
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden py-20 px-4 sm:px-6 lg:px-8" dir="rtl">
-      {/* Background cinematic atmosphere */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0b0f19]/40 via-[#0b0f19]/80 to-[#0b0f19] z-10" />
+    <section
+      ref={heroRef}
+      className="relative min-h-[92vh] flex flex-col justify-between overflow-hidden pt-20 pb-12 px-4 sm:px-6 lg:px-8 bg-[#050505]"
+      dir="rtl"
+    >
+      {/* Layer 1: Animated AI neural cinema backdrop with Ken Burns + scroll parallax */}
+      <motion.div
+        style={{ scale: bgScale, y: bgY }}
+        className="absolute inset-0 z-0 will-change-transform"
+        aria-hidden="true"
+      >
         <img
-          src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=2000&auto=format&fit=crop"
-          alt="רקע הפקה קולנועית"
-          className="w-full h-full object-cover object-center scale-105 animate-pulse duration-[10000ms]"
+          src="/src/assets/images/maison_ai_neural_cinema_1798717525980.jpg"
+          alt=""
+          referrerPolicy="no-referrer"
+          className="w-full h-full object-cover object-center opacity-55 animate-ken-burns"
         />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-amber-500/15 rounded-full blur-[140px] pointer-events-none z-10" />
-        <div className="absolute bottom-10 right-10 w-[400px] h-[250px] bg-indigo-600/15 rounded-full blur-[120px] pointer-events-none z-10" />
+        {/* Measured scrim for crisp 4.5:1 contrast over media */}
+        <div className="absolute inset-0 bg-gradient-to-l from-[#050505]/95 via-[#050505]/72 to-[#050505]/42" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]/75" />
+        <div className="absolute inset-0 cinema-grain-overlay pointer-events-none" />
+      </motion.div>
+
+      {/* Layer 2: Interactive scroll-linked 3D Three.js AI Cinema Optics Engine */}
+      <CinemaScene3D className="absolute inset-0 z-10 w-full h-full opacity-95" />
+
+      {/* Layer 3: Semantic RTL Typography & Primary Action (Right-anchored on desktop, unobstructing 3D sculpture) */}
+      <div className="relative z-20 max-w-7xl w-full mx-auto flex-grow flex items-center">
+        <motion.div
+          style={{ y: textY, opacity: textOpacity }}
+          className="w-full lg:w-[58%] text-right space-y-7 py-12"
+        >
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="text-xs sm:text-sm font-semibold tracking-wider text-[#D4AF37]"
+          >
+            {studioProfile.studioName} · סטודיו קולנועי ליצירת וידאו בבינה מלאכותית
+          </motion.p>
+
+          <motion.h1
+            initial={{ opacity: 0, y: 26 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="font-serif-editorial text-5xl sm:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.06] text-balance"
+          >
+            {studioProfile.slogan}
+          </motion.h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-xl text-base sm:text-lg text-neutral-300 font-normal leading-relaxed"
+          >
+            {studioProfile.bio}
+          </motion.p>
+
+          {/* Primary + Secondary CTAs (solid high-contrast surfaces, zero backdrop-blur over WebGL) */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2"
+          >
+            <button
+              onClick={onExploreGallery}
+              className="flex items-center justify-center gap-3 bg-[#D4AF37] hover:bg-[#e1c158] text-black font-bold px-8 py-4 rounded-xl shadow-lg shadow-black/50 transition-all duration-200 text-sm sm:text-base whitespace-nowrap cursor-pointer"
+            >
+              <Play className="w-4 h-4 fill-black" />
+              <span>צפה בגלריית יצירות</span>
+            </button>
+
+            <button
+              onClick={onOpenBooking}
+              className="flex items-center justify-center gap-3 bg-[#B22222] hover:bg-[#c82828] text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-black/50 transition-all duration-200 text-sm sm:text-base border border-red-400/20 whitespace-nowrap cursor-pointer"
+            >
+              <span>הזמן הפקת AI</span>
+              <ArrowLeft className="w-4 h-4 text-white" />
+            </button>
+          </motion.div>
+        </motion.div>
       </div>
 
-      <div className="relative z-20 max-w-5xl mx-auto text-center space-y-8">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-md text-amber-400 text-xs sm:text-sm font-medium tracking-wide">
-          <Sparkles className="w-4 h-4" />
-          <span>{studioProfile.studioName} — סטודיו הפקות וידאו ואמנות קולנועית</span>
-        </div>
+      {/* Layer 4: Full-width bottom metrics strip + scroll cue */}
+      <motion.div
+        style={{ y: metricsY }}
+        className="relative z-20 max-w-7xl w-full mx-auto pt-8 border-t border-white/10"
+      >
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-8 flex-grow text-right">
+            <div className="space-y-1">
+              <div className="font-serif-editorial font-bold text-3xl sm:text-4xl text-[#D4AF37] tabular-nums">
+                24+
+              </div>
+              <p className="text-xs sm:text-sm text-neutral-400">פרסים בינלאומיים</p>
+            </div>
 
-        {/* Main Title / Slogan */}
-        <h1 className="font-heading text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.12]">
-          {studioProfile.slogan}
-        </h1>
+            <div className="space-y-1">
+              <div className="font-serif-editorial font-bold text-3xl sm:text-4xl text-white tabular-nums">
+                180+
+              </div>
+              <p className="text-xs sm:text-sm text-neutral-400">סרטי מותג ופרסומות AI</p>
+            </div>
 
-        {/* Subtitle / Bio */}
-        <p className="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-slate-300 font-normal leading-relaxed">
-          {studioProfile.bio}
-        </p>
+            <div className="space-y-1">
+              <div className="font-serif-editorial font-bold text-3xl sm:text-4xl text-[#e05252] tabular-nums">
+                ×10
+              </div>
+              <p className="text-xs sm:text-sm text-neutral-400">מהירות הפקה מול סט פיזי</p>
+            </div>
 
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+            <div className="space-y-1">
+              <div className="font-serif-editorial font-bold text-3xl sm:text-4xl text-white tabular-nums">
+                8K HDR
+              </div>
+              <p className="text-xs sm:text-sm text-neutral-400">תוצרי מאסטר קולנועיים</p>
+            </div>
+          </div>
+
           <button
-            onClick={onExploreGallery}
-            className="w-full sm:w-auto flex items-center justify-center gap-3 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-semibold px-8 py-4 rounded-2xl shadow-xl shadow-amber-500/20 transition-all transform hover:-translate-y-1 text-base group"
+            onClick={() => {
+              const el = document.getElementById('showreel');
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="hidden lg:flex items-center gap-2 text-xs text-neutral-300 hover:text-[#D4AF37] transition-colors shrink-0 cursor-pointer"
           >
-            <Play className="w-5 h-5 fill-slate-950 group-hover:scale-110 transition-transform" />
-            <span>צפה בגלריית יצירות</span>
-          </button>
-
-          <button
-            onClick={onOpenBooking}
-            className="w-full sm:w-auto flex items-center justify-center gap-3 bg-white/5 hover:bg-white/10 text-white font-semibold px-8 py-4 rounded-2xl border border-white/15 backdrop-blur-md transition-all transform hover:-translate-y-1 text-base"
-          >
-            <span>הזמן הפקת פרויקט</span>
-            <ArrowLeft className="w-5 h-5 text-amber-400" />
+            <span>גלול לשואוריל</span>
+            <ChevronDown className="w-4 h-4 text-[#D4AF37]" />
           </button>
         </div>
-
-        {/* Studio Highlights Bar */}
-        <div className="pt-16 grid grid-cols-2 md:grid-cols-4 gap-6 border-t border-white/10 text-right">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-amber-400 font-heading font-bold text-2xl sm:text-3xl tabular-nums">
-              <Award className="w-6 h-6 text-amber-400" />
-              <span>24+</span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium">פרסים בינלאומיים</p>
-          </div>
-
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-white font-heading font-bold text-2xl sm:text-3xl tabular-nums">
-              <Video className="w-5 h-5 text-indigo-400" />
-              <span>180+</span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium">סרטים מסחריים ואמנותיים</p>
-          </div>
-
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-white font-heading font-bold text-2xl sm:text-3xl tabular-nums">
-              <ShieldCheck className="w-5 h-5 text-emerald-400" />
-              <span>100%</span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium">דיוק אולפן וירטואלי</p>
-          </div>
-
-          <div className="space-y-1">
-            <div className="flex items-center gap-2 text-white font-heading font-bold text-2xl sm:text-3xl tabular-nums">
-              <span className="text-amber-400">4K/8K</span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-400 font-medium">תוצרי מאסטר עיליים</p>
-          </div>
-        </div>
-      </div>
+      </motion.div>
     </section>
   );
 };

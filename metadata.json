@@ -1,6 +1,6 @@
 {
-  "name": "LUMEN & MOTION — Video Production Studio & CRM",
-  "description": "An elite cinematic video content creation studio website with an integrated CRM and gallery management dashboard.",
+  "name": "Maison M — סטודיו ליצירת תוכן וידאו קולנועי",
+  "description": "סטודיו וידאו מוביל המשלב הפקות קולנועיות, קמפיינים מסחריים ואמנות וידאו מתקדמת.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

@@ -1,6 +1,7 @@
 import React from 'react';
-import { Sparkles, Cpu, Video, Quote } from 'lucide-react';
+import { Cpu, Video, Quote } from 'lucide-react';
 import { StudioProfile, Testimonial } from '../types';
+import { ScrollReveal, TiltCard3D } from './MotionPrimitives';
 
 interface StudioSectionProps {
   studioProfile: StudioProfile;
@@ -9,82 +10,105 @@ interface StudioSectionProps {
 
 export const StudioSection: React.FC<StudioSectionProps> = ({ studioProfile, testimonials }) => {
   return (
-    <section id="studio" className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10" dir="rtl">
+    <section
+      id="studio"
+      className="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/10 bg-[#050505]"
+      dir="rtl"
+    >
       {/* Studio Introduction */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
-        <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>הפילוסופיה של הסטודיו</span>
-          </div>
-          <h2 className="font-heading text-3xl sm:text-5xl font-bold text-white tracking-tight leading-tight">
-            {studioProfile.studioName} — יוצרים יצירות מופת ויזואליות.
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch mb-24">
+        <ScrollReveal className="flex flex-col justify-center space-y-6">
+          <p className="text-xs font-semibold tracking-wider text-[#D4AF37]">
+            הפילוסופיה של הסטודיו
+          </p>
+          <h2 className="font-serif-editorial text-4xl sm:text-5xl font-bold text-white tracking-tight leading-tight text-balance">
+            {studioProfile.studioName} — בימוי אנושי פוגש בינה מלאכותית.
           </h2>
-          <p className="text-slate-300 text-base leading-relaxed">
+          <p className="text-neutral-300 text-base leading-relaxed max-w-xl">
             {studioProfile.bio}
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-            <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
-              <Cpu className="w-6 h-6 text-amber-400" />
-              <h3 className="font-heading font-bold text-white text-lg">במת מסכי LED</h3>
-              <p className="text-slate-400 text-xs leading-relaxed">
-                סביבות Unreal Engine בזמן אמת המאפשרות אפקטים מיוחדים במצלמה ותאורה ללא השהיה.
-              </p>
-            </div>
-            <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
-              <Video className="w-6 h-6 text-indigo-400" />
-              <h3 className="font-heading font-bold text-white text-lg">חבילת ARRI Anamorphic</h3>
-              <p className="text-slate-400 text-xs leading-relaxed">
-                זכוכית אופטית מותאמת וחיישני פורמט גדול הלוכדים חמימות אורגנית מושלמת.
-              </p>
-            </div>
-          </div>
-        </div>
 
-        {/* Founder / Personal Profile Card */}
-        <div className="relative">
-          <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-white/15 shadow-2xl group bg-[#111827] flex flex-col items-center justify-center p-8 text-center">
-            <div className="relative w-36 h-36 rounded-full overflow-hidden mb-6 border-4 border-amber-500/30 shadow-2xl group-hover:scale-105 transition-transform">
-              <img
-                src={studioProfile.founderPhotoUrl}
-                alt={studioProfile.founderName}
-                className="w-full h-full object-cover"
-              />
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 border-t border-white/10">
+            <div className="space-y-2">
+              <Cpu className="w-5 h-5 text-[#D4AF37]" />
+              <h3 className="font-heading font-bold text-white text-lg">מנועי וידאו AI ייעודיים</h3>
+              <p className="text-neutral-400 text-sm leading-relaxed">
+                תהליכי אימון ויצירת וידאו מותאמים למותג, עם שליטה מלאה בעקביות דמויות, תאורה ותנועת מצלמה.
+              </p>
             </div>
-            <h3 className="font-heading text-2xl font-bold text-white mb-1">
-              {studioProfile.founderName}
-            </h3>
-            <p className="text-sm font-semibold text-amber-400 mb-3">
-              {studioProfile.founderTitle}
-            </p>
-            <p className="text-slate-400 text-xs max-w-sm leading-relaxed">
-              "{studioProfile.slogan}"
-            </p>
+            <div className="space-y-2">
+              <Video className="w-5 h-5 text-[#B22222]" />
+              <h3 className="font-heading font-bold text-white text-lg">שפה קולנועית אנמורפית</h3>
+              <p className="text-neutral-400 text-sm leading-relaxed">
+                הקפדה של בית קולנוע קלאסי — קומפוזיציה, עדשות, עומק שדה, צבע ואווירה בכל פריים ופריים.
+              </p>
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
+
+        {/* Founder / Personal Profile 3D Tilt Card */}
+        <ScrollReveal delay={0.12} className="flex">
+          <TiltCard3D
+            maxTilt={4.5}
+            className="w-full rounded-2xl overflow-hidden border border-[#D4AF37]/25 bg-[#0e0e0e] flex flex-col justify-between p-8 sm:p-10 text-center"
+          >
+            <div className="flex flex-col items-center justify-center flex-grow">
+              <div className="relative w-44 h-44 rounded-full overflow-hidden mb-7 border-2 border-[#D4AF37]/50 shadow-2xl">
+                <img
+                  src={studioProfile.founderPhotoUrl}
+                  alt={studioProfile.founderName}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <h3 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-1.5">
+                {studioProfile.founderName}
+              </h3>
+              <p className="text-sm font-medium text-[#D4AF37] mb-5">
+                {studioProfile.founderTitle}
+              </p>
+              <p className="text-neutral-300 text-sm sm:text-base max-w-md leading-relaxed">
+                "{studioProfile.slogan}"
+              </p>
+            </div>
+            <div className="pt-6 mt-6 border-t border-white/10 text-xs text-neutral-400">
+              {studioProfile.email} · {studioProfile.phone}
+            </div>
+          </TiltCard3D>
+        </ScrollReveal>
       </div>
 
       {/* Testimonials */}
       {testimonials.length > 0 && (
-        <div id="manifesto" className="bg-gradient-to-r from-amber-500/10 via-indigo-600/10 to-transparent p-8 sm:p-12 rounded-3xl border border-white/10">
-          <div className="max-w-3xl mx-auto text-center space-y-6">
-            <Quote className="w-12 h-12 text-amber-400 mx-auto opacity-80" />
-            <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white leading-snug">
-              "{testimonials[0].quote}"
-            </h2>
-            <div className="flex items-center justify-center gap-4 pt-2">
-              <img
-                src={testimonials[0].avatarUrl}
-                alt={testimonials[0].clientName}
-                className="w-12 h-12 rounded-full object-cover border border-amber-500/30"
-              />
-              <div className="text-right">
-                <h4 className="font-heading font-bold text-white text-sm">{testimonials[0].clientName}</h4>
-                <p className="text-xs text-slate-400">{testimonials[0].clientTitle}, {testimonials[0].company}</p>
+        <ScrollReveal>
+          <div
+            id="manifesto"
+            className="bg-[#0e0e0e] p-8 sm:p-14 rounded-2xl border border-white/10"
+          >
+            <div className="max-w-3xl mx-auto text-center space-y-6">
+              <Quote className="w-10 h-10 text-[#B22222] mx-auto" />
+              <h2 className="font-serif-editorial text-2xl sm:text-4xl font-bold text-white leading-snug text-balance">
+                "{testimonials[0].quote}"
+              </h2>
+              <div className="flex items-center justify-center gap-4 pt-2">
+                <img
+                  src={testimonials[0].avatarUrl}
+                  alt={testimonials[0].clientName}
+                  referrerPolicy="no-referrer"
+                  className="w-12 h-12 rounded-full object-cover border border-[#D4AF37]/40"
+                />
+                <div className="text-right">
+                  <h4 className="font-heading font-bold text-white text-sm">
+                    {testimonials[0].clientName}
+                  </h4>
+                  <p className="text-xs text-neutral-400">
+                    {testimonials[0].clientTitle}, {testimonials[0].company}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       )}
     </section>
   );

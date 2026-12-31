@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldCheck, UserPlus, Mail, Trash2, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, UserPlus, Trash2, CheckCircle2 } from 'lucide-react';
 import { TeamMemberAuthority, AdminRole } from '../../types';
 
 interface RolesManagerProps {
@@ -29,17 +29,6 @@ export const RolesManager: React.FC<RolesManagerProps> = ({
     setName('');
     setSuccessMsg(true);
     setTimeout(() => setSuccessMsg(false), 3000);
-  };
-
-  const getRoleBadge = (r: AdminRole) => {
-    switch (r) {
-      case 'Super Admin':
-        return <span className="px-3 py-1 bg-amber-500/20 text-amber-300 border border-amber-500/30 rounded-full text-xs font-semibold">Super Admin (בעלים)</span>;
-      case 'Studio Producer':
-        return <span className="px-3 py-1 bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 rounded-full text-xs font-semibold">מנהל הפקות (Producer)</span>;
-      case 'Content Curator':
-        return <span className="px-3 py-1 bg-purple-500/20 text-purple-300 border border-purple-500/30 rounded-full text-xs font-semibold">עורך תוכן (Curator)</span>;
-    }
   };
 
   return (
@@ -87,7 +76,7 @@ export const RolesManager: React.FC<RolesManagerProps> = ({
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="user@lumenmotion.studio"
+              placeholder="user@maisonm.studio"
               className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500 text-left"
               dir="ltr"
             />

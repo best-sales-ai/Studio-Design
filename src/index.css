@@ -1,25 +1,133 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #050505;
+  }
+
   body {
     font-family: 'Assistant', 'Heebo', sans-serif;
-    background-color: #0b0f19;
-    color: #f3f4f6;
+    background-color: #050505;
+    color: #fafafa;
     overflow-x: hidden;
   }
-  
+
   h1, h2, h3, h4, .font-heading {
     font-family: 'Heebo', sans-serif;
   }
+
+  .font-serif-editorial {
+    font-family: 'Frank Ruhl Libre', Georgia, serif;
+  }
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+.bg-luxury-black {
+  background-color: #050505;
 }
 
-.animate-float {
-  animation: float 6s ease-in-out infinite;
+/* Subtle luxury 35mm cinema grain overlay (zero layout cost, pointer-events none) */
+.cinema-grain-overlay {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+  opacity: 0.35;
+}
+
+/* Subtle architectural blueprint grid for AI pre-visualization layer */
+.previs-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-luxury-card {
+  background-color: #0e0e0e;
+}
+
+.border-luxury {
+  border-color: rgba(212, 175, 55, 0.22);
+}
+
+.text-gold {
+  color: #D4AF37;
+}
+
+.bg-gold {
+  background-color: #D4AF37;
+}
+
+.bg-luxury-red {
+  background-color: #B22222;
+}
+
+/* Smooth cinematic Ken Burns real-footage motion */
+@keyframes kenBurnsZoom {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(1.2%, 0.8%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsZoom 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* Infinite editorial marquee ribbon */
+@keyframes marqueeRtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marqueeRtl 34s linear infinite;
+  will-change: transform;
+}
+
+@keyframes marqueeLtr {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-ltr {
+  display: flex;
+  width: max-content;
+  animation: marqueeLtr 34s linear infinite;
+  will-change: transform;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-marquee-rtl,
+  .animate-marquee-ltr {
+    animation: none !important;
+  }
+}
+
+/* Perspective helpers for 3D cards */
+.perspective-stage {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
 }
 
 /* Custom scrollbar */
@@ -27,12 +135,12 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0f19;
+  background: #050505;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #242424;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #D4AF37;
 }
