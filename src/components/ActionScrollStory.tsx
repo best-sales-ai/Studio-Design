@@ -144,10 +144,10 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
   const selectedComp = ACTION_ACTS[compIdx];
 
   return (
-    <section id="acts" className="bg-[#F7F5F0] text-[#1A1918]" dir="rtl">
+    <section id="acts" className="bg-[#F5F2EC] text-[#111110]" dir="rtl">
       {/* PART 1: Subtle Scroll-Pinned Editorial Sequence */}
-      <div ref={pinnedContainerRef} className="relative h-[205vh]">
-        <div className="sticky top-20 h-[calc(100dvh-80px)] min-h-[540px] w-full overflow-hidden bg-[#141312] flex flex-col">
+      <div ref={pinnedContainerRef} className="relative h-[195vh]">
+        <div className="sticky top-20 h-[calc(100dvh-80px)] min-h-[540px] w-full overflow-hidden bg-[#121110] flex flex-col">
           {[
             { act: ACTION_ACTS[0], opacity: act1Opacity, scale: act1Scale },
             { act: ACTION_ACTS[1], opacity: act2Opacity, scale: act2Scale },
@@ -165,12 +165,12 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-[#141312]/42" />
+              <div className="absolute inset-0 bg-[#121110]/45" />
             </motion.div>
           ))}
 
           {/* Top Stage Info Row */}
-          <div className="relative z-20 cinema-container pt-8 flex items-center justify-between text-xs text-[#F7F5F0]/80">
+          <div className="relative z-20 cinema-container pt-8 flex items-center justify-between text-xs text-[#E8E2D8]">
             <span className="tracking-[0.2em] uppercase">רצף סצנות</span>
             <span className="font-mono tabular-nums" dir="ltr">
               {ACTION_ACTS[activeActIdx].num} / 03
@@ -190,16 +190,16 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                   style={{ opacity }}
                   className="absolute inset-x-0 top-1/2 -translate-y-1/2 space-y-4"
                 >
-                  <p className="text-xs text-[#F7F5F0]/80 tracking-[0.14em]">
+                  <p className="text-xs text-[#E8E2D8] tracking-[0.14em]">
                     {act.label}
                   </p>
-                  <h2 className="font-serif-editorial text-4xl sm:text-6xl font-normal text-[#F7F5F0] leading-[1.06] tracking-tight text-balance">
+                  <h2 className="font-serif-editorial type-display-hero font-normal text-[#FCFBF8] text-balance drop-shadow-[0_2px_14px_rgba(0,0,0,0.35)]">
                     {act.title}
                   </h2>
-                  <p className="text-sm sm:text-base text-[#E5DFD5] leading-relaxed max-w-xl">
+                  <p className="text-sm sm:text-base text-[#E8E2D8] leading-relaxed max-w-xl">
                     {act.caption}
                   </p>
-                  <p className="font-mono text-[11px] text-[#E5DFD5]/75 tracking-wide pt-1" dir="ltr">
+                  <p className="font-mono text-[11px] text-[#DED7CC] tracking-wide pt-1" dir="ltr">
                     {act.meta}
                   </p>
                 </motion.div>
@@ -208,15 +208,15 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
           </div>
 
           {/* Minimal Warm Ivory Timeline Scrub Bar */}
-          <div className="relative z-20 bg-[#F7F5F0] border-t border-[#DED8CE]">
-            <div className="relative h-[1px] w-full bg-[#DED8CE]">
+          <div className="relative z-20 bg-[#F5F2EC] border-t border-[#D9D2C6] editorial-depth-bar">
+            <div className="relative h-[2px] w-full bg-[#D9D2C6]">
               <motion.div
                 style={{ scaleX: scrubScaleX }}
-                className="absolute inset-y-0 right-0 left-0 origin-right bg-[#1A1918]"
+                className="absolute inset-y-0 right-0 left-0 origin-right bg-[#5E4534]"
               />
             </div>
 
-            <div className="cinema-container grid grid-cols-3 divide-x divide-x-reverse divide-[#DED8CE]">
+            <div className="cinema-container grid grid-cols-3 divide-x divide-x-reverse divide-[#D9D2C6]">
               {ACTION_ACTS.map((act, idx) => {
                 const isActive = idx === activeActIdx;
                 return (
@@ -224,11 +224,11 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                     key={act.num}
                     type="button"
                     onClick={() => jumpToAct(act.scrollFraction)}
-                    className={`py-4 px-3 sm:px-6 text-right transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918] ${
-                      isActive ? 'bg-[#EFECE6] text-[#1A1918]' : 'text-[#7A736A] hover:text-[#1A1918]'
+                    className={`py-4 px-3 sm:px-6 text-right transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#5E4534] ${
+                      isActive ? 'bg-[#ECE7DE] text-[#111110]' : 'text-[#5A544C] hover:text-[#111110]'
                     }`}
                   >
-                    <span className="block font-mono text-[11px] tabular-nums mb-0.5">
+                    <span className={`block font-mono text-[11px] tabular-nums mb-0.5 ${isActive ? 'text-[#5E4534] font-medium' : ''}`}>
                       {act.num}
                     </span>
                     <span className="block text-xs sm:text-sm font-medium truncate">
@@ -243,15 +243,13 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
       </div>
 
       {/* PART 2: Interactive Study Sketch -> Final Frame Comparator */}
-      <div className="border-t border-[#DED8CE] py-24 md:py-36 bg-[#F7F5F0]">
-        <div className="cinema-container space-y-12">
+      <div className="border-t border-[#D9D2C6] py-16 md:py-24 bg-[#F5F2EC]">
+        <div className="cinema-container space-y-10">
           <ScrollReveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#DED8CE] pb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end border-b border-[#D9D2C6] pb-8">
               <div className="lg:col-span-7 space-y-3">
-                <p className="text-[11px] font-normal tracking-[0.2em] uppercase text-[#7A736A]">
-                  ממתווה בימוי למאסטר
-                </p>
-                <h2 className="font-serif-editorial text-4xl sm:text-5xl font-normal text-[#1A1918] leading-[1.08] tracking-tight text-balance">
+                <p className="type-kicker">ממתווה בימוי למאסטר</p>
+                <h2 className="font-serif-editorial type-display-section font-normal text-[#111110] text-balance">
                   תהליך בניית הפריים.
                 </h2>
               </div>
@@ -261,10 +259,10 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                     key={item.num}
                     type="button"
                     onClick={() => setCompIdx(idx)}
-                    className={`pb-1 text-xs border-b transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    className={`pb-1.5 text-xs border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       compIdx === idx
-                        ? 'border-[#1A1918] text-[#1A1918] font-medium'
-                        : 'border-transparent text-[#7A736A] hover:text-[#1A1918]'
+                        ? 'border-[#5E4534] text-[#5E4534] font-medium'
+                        : 'border-transparent text-[#5A544C] hover:text-[#111110]'
                     }`}
                   >
                     <span className="font-mono ml-1.5">{item.num}</span>
@@ -276,7 +274,7 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
           </ScrollReveal>
 
           <ScrollReveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#DED8CE] bg-[#FBF9F6]">
+            <div className="editorial-depth-card grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
               <div
                 ref={comparatorRef}
                 dir="ltr"
@@ -291,7 +289,7 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                 onPointerUp={handleComparatorPointerUp}
                 onPointerCancel={handleComparatorPointerUp}
                 onKeyDown={handleComparatorKeyDown}
-                className="lg:col-span-8 relative aspect-[16/9] w-full overflow-hidden bg-[#141312] select-none touch-pan-y cursor-ew-resize focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
+                className="lg:col-span-8 relative aspect-[16/9] w-full overflow-hidden bg-[#121110] select-none touch-pan-y cursor-ew-resize focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5E4534]"
               >
                 <img
                   key={`after-${selectedComp.num}`}
@@ -323,9 +321,9 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                   className="absolute inset-y-0 z-20 pointer-events-none"
                   style={{ left: `${splitPercent}%`, transform: 'translateX(-50%)' }}
                 >
-                  <div className="w-[1px] h-full bg-[#F7F5F0]" />
+                  <div className="w-[1.5px] h-full bg-[#FCFBF8]" />
                   <div
-                    className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-[#F7F5F0] text-[#1A1918] border border-[#DED8CE] flex items-center justify-center transition-transform duration-150 ${
+                    className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-[#FCFBF8] text-[#111110] border border-[#D9D2C6] editorial-depth-media flex items-center justify-center transition-transform duration-150 ${
                       isDragging ? 'scale-105' : 'scale-100'
                     }`}
                   >
@@ -335,33 +333,33 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
 
                 <span
                   dir="rtl"
-                  className="absolute top-4 left-4 z-10 text-[11px] text-[#F7F5F0] bg-[#141312]/65 px-3 py-1 pointer-events-none"
+                  className="absolute top-4 left-4 z-10 text-[11px] text-[#FCFBF8] bg-[#121110]/70 backdrop-blur-sm px-3 py-1 pointer-events-none"
                 >
                   מתווה בימוי
                 </span>
                 <span
                   dir="rtl"
-                  className="absolute top-4 right-4 z-10 text-[11px] text-[#F7F5F0] bg-[#141312]/65 px-3 py-1 pointer-events-none"
+                  className="absolute top-4 right-4 z-10 text-[11px] text-[#FCFBF8] bg-[#121110]/70 backdrop-blur-sm px-3 py-1 pointer-events-none"
                 >
                   מאסטר סופי
                 </span>
               </div>
 
-              <div className="lg:col-span-4 p-8 lg:p-10 flex flex-col justify-between gap-8 border-t lg:border-t-0 lg:border-r border-[#DED8CE]">
+              <div className="lg:col-span-4 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-8 border-t lg:border-t-0 lg:border-r border-[#D9D2C6]">
                 <div className="space-y-5">
-                  <div className="flex items-center justify-between text-xs text-[#7A736A] border-b border-[#DED8CE] pb-4">
-                    <span>{selectedComp.label}</span>
-                    <span className="font-mono tabular-nums">{selectedComp.num}</span>
+                  <div className="flex items-center justify-between text-xs text-[#5A544C] border-b border-[#D9D2C6] pb-4">
+                    <span className="font-medium text-[#34312D]">{selectedComp.label}</span>
+                    <span className="font-mono font-medium text-[#5E4534] tabular-nums">{selectedComp.num}</span>
                   </div>
-                  <h3 className="font-serif-editorial text-3xl font-normal text-[#1A1918] leading-tight">
+                  <h3 className="font-serif-editorial text-3xl font-normal text-[#111110] leading-tight">
                     {selectedComp.title}
                   </h3>
-                  <p className="text-sm text-[#4A4641] leading-relaxed">
+                  <p className="text-sm text-[#34312D] leading-relaxed">
                     {selectedComp.caption}
                   </p>
-                  <div className="pt-4 border-t border-[#DED8CE] space-y-1.5 text-xs">
-                    <span className="block text-[#7A736A]">מפרט אופטי</span>
-                    <span className="block font-mono text-[#1A1918]" dir="ltr">
+                  <div className="pt-4 border-t border-[#D9D2C6] space-y-1.5 text-xs">
+                    <span className="block text-[#5A544C]">מפרט אופטי</span>
+                    <span className="block font-mono text-[#111110]" dir="ltr">
                       {selectedComp.meta}
                     </span>
                   </div>
@@ -370,10 +368,10 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                 <button
                   type="button"
                   onClick={onOpenBooking}
-                  className="editorial-link-action self-start text-xs font-medium text-[#1A1918] cursor-pointer"
+                  className="group editorial-link-action self-start text-xs font-medium text-[#111110] cursor-pointer"
                 >
                   <span>הפקת פרויקט דומה</span>
-                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-1" />
                 </button>
               </div>
             </div>

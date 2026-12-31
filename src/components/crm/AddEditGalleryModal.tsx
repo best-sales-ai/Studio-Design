@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { X, Film, Upload } from 'lucide-react';
 import { GalleryItem } from '../../types';
 import { isSafeUrl } from '../../utils/url';
+import { ImageUploadField } from './ImageUploadField';
+import { VideoUploadField } from './VideoUploadField';
 
 interface AddEditGalleryModalProps {
   item: GalleryItem | null;
@@ -21,7 +23,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
     client: '',
     category: 'Commercial' as GalleryItem['category'],
     thumbnailUrl: '',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+    videoUrl: '',
     duration: '01:30',
     year: '2026',
     description: '',
@@ -57,7 +59,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
         client: '',
         category: 'Commercial',
         thumbnailUrl: '',
-        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4',
+        videoUrl: '',
         duration: '02:00',
         year: '2026',
         description: '',
@@ -97,16 +99,20 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
       setUrlError('נא למלא את כל שדות החובה (שם, לקוח, במאי/ת, משך ותיאור).');
       return;
     }
+    if (!thumbnailUrl) {
+      setUrlError('נא להעלות תמונת שער ליצירה.');
+      return;
+    }
     if (year.length < 4 || year.length > 10) {
       setUrlError('שנה חייבת להכיל 4 ספרות לפחות (לדוגמה 2026).');
       return;
     }
     if (!isSafeUrl(thumbnailUrl, false) || !isSafeUrl(videoUrl, true)) {
-      setUrlError('כתובות מדיה חייבות להתחיל ב-https://, http:// או נתיב יחסי /.');
+      setUrlError('קובץ התמונה או הווידאו אינו תקין.');
       return;
     }
-    if (thumbnailUrl.length > 800 || videoUrl.length > 800) {
-      setUrlError('כתובת המדיה ארוכה מדי (עד 800 תווים).');
+    if (thumbnailUrl.length > 220000 || videoUrl.length > 800) {
+      setUrlError('קובץ המדיה חורג מהגודל המרבי המותר.');
       return;
     }
 
@@ -152,27 +158,27 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#141312]/55 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#121110]/60 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={item ? 'עריכת יצירה בגלריה' : 'הוספת יצירה חדשה'}
       dir="rtl"
     >
       <div
-        className="relative w-full max-w-3xl bg-[#F7F5F0] border border-[#DED8CE] overflow-hidden flex flex-col max-h-[90vh] text-right text-[#1A1918]"
+        className="relative w-full max-w-3xl bg-[#FCFBF8] border border-[#D9D2C6] editorial-depth-modal overflow-hidden flex flex-col max-h-[90vh] text-right text-[#111110]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#DED8CE] bg-[#EFECE6]/70">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#D9D2C6] bg-[#ECE7DE]/75">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 border border-[#DED8CE] bg-[#FBF9F6] flex items-center justify-center text-[#1A1918]">
+            <div className="w-9 h-9 border border-[#D9D2C6] bg-[#FCFBF8] flex items-center justify-center text-[#5E4534]">
               <Film className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-serif-editorial text-xl font-medium text-[#1A1918] leading-none">
+              <h3 className="font-serif-editorial text-xl font-medium text-[#111110] leading-none">
                 {item ? 'עריכת יצירה בגלריה' : 'הוספת יצירה חדשה'}
               </h3>
-              <p className="text-xs text-[#6B655E] mt-1">
+              <p className="text-xs text-[#5A544C] mt-1">
                 השינויים מתעדכנים מיידית בארכיון הסרטים באתר
               </p>
             </div>
@@ -192,7 +198,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-[11px] font-medium text-[#6B655E]">שם היצירה *</label>
+                <label className="text-[11px] font-medium text-[#34312D]">שם היצירה *</label>
                 <input
                   type="text"
                   required
@@ -203,7 +209,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[11px] font-medium text-[#6B655E]">לקוח / מותג *</label>
+                <label className="text-[11px] font-medium text-[#34312D]">לקוח / מותג *</label>
                 <input
                   type="text"
                   required
@@ -217,7 +223,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="space-y-2">
-                <label className="text-[11px] font-medium text-[#6B655E]">קטגוריה</label>
+                <label className="text-[11px] font-medium text-[#34312D]">קטגוריה</label>
                 <select
                   value={formData.category}
                   onChange={(e) =>
@@ -225,17 +231,17 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                   }
                   className="w-full editorial-input px-4 py-3 text-sm"
                 >
-                  <option value="Commercial" className="bg-[#FBF9F6] text-[#1A1918]">Commercial</option>
-                  <option value="Narrative" className="bg-[#FBF9F6] text-[#1A1918]">Narrative</option>
-                  <option value="VFX & CGI" className="bg-[#FBF9F6] text-[#1A1918]">VFX & CGI</option>
-                  <option value="Fashion" className="bg-[#FBF9F6] text-[#1A1918]">Fashion</option>
-                  <option value="Music Video" className="bg-[#FBF9F6] text-[#1A1918]">Music Video</option>
-                  <option value="Experimental" className="bg-[#FBF9F6] text-[#1A1918]">Experimental</option>
+                  <option value="Commercial" className="bg-[#FCFBF8] text-[#111110]">Commercial</option>
+                  <option value="Narrative" className="bg-[#FCFBF8] text-[#111110]">Narrative</option>
+                  <option value="VFX & CGI" className="bg-[#FCFBF8] text-[#111110]">VFX & CGI</option>
+                  <option value="Fashion" className="bg-[#FCFBF8] text-[#111110]">Fashion</option>
+                  <option value="Music Video" className="bg-[#FCFBF8] text-[#111110]">Music Video</option>
+                  <option value="Experimental" className="bg-[#FCFBF8] text-[#111110]">Experimental</option>
                 </select>
               </div>
 
               <div className="space-y-2">
-                <label className="text-[11px] font-medium text-[#6B655E]">במאי/ת *</label>
+                <label className="text-[11px] font-medium text-[#34312D]">במאי/ת *</label>
                 <input
                   type="text"
                   required
@@ -247,7 +253,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
 
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-2">
-                  <label className="text-[11px] font-medium text-[#6B655E]">משך *</label>
+                  <label className="text-[11px] font-medium text-[#34312D]">משך *</label>
                   <input
                     type="text"
                     required
@@ -259,7 +265,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[11px] font-medium text-[#6B655E]">שנה *</label>
+                  <label className="text-[11px] font-medium text-[#34312D]">שנה *</label>
                   <input
                     type="text"
                     required
@@ -275,40 +281,37 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <label className="text-[11px] font-medium text-[#6B655E]">קישור לתמונת שער (URL) *</label>
-                <input
-                  type="text"
-                  required
-                  value={formData.thumbnailUrl}
-                  onChange={(e) => setFormData({ ...formData, thumbnailUrl: e.target.value })}
-                  placeholder="https://..."
-                  className="w-full editorial-input px-4 py-3 text-sm font-mono text-left"
-                  dir="ltr"
-                />
-              </div>
-              <div className="space-y-2">
-                <label className="text-[11px] font-medium text-[#6B655E]">קישור לקובץ וידאו (MP4)</label>
-                <input
-                  type="text"
-                  value={formData.videoUrl}
-                  onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
-                  placeholder="https://..."
-                  className="w-full editorial-input px-4 py-3 text-sm font-mono text-left"
-                  dir="ltr"
-                />
-              </div>
+            {/* Direct Media Uploaders: Thumbnail Poster & Video Reel */}
+            <div className="space-y-4 pt-2 border-t border-[#D9D2C6]">
+              <ImageUploadField
+                label="תמונת שער / פוסטר ליצירה *"
+                helperText="גרור תמונה (JPG/PNG/WebP) או לחץ להעלאה מהמחשב. נשמרת באיכות גבוהה וביחס 16:9."
+                value={formData.thumbnailUrl}
+                onChange={(nextValue) => setFormData((prev) => ({ ...prev, thumbnailUrl: nextValue }))}
+                maxDimension={1280}
+                maxDataUrlLength={220000}
+                aspect="video"
+              />
+
+              <VideoUploadField
+                label="קובץ וידאו ראשי (MP4 / WebM / MOV)"
+                helperText="גרור קובץ וידאו עד 80MB או לחץ להעלאה מהמחשב. הסרטון מועלה ישירות לשרת הסטודיו."
+                value={formData.videoUrl}
+                onChange={(nextUrl) => setFormData((prev) => ({ ...prev, videoUrl: nextUrl }))}
+                onDurationDetected={(dur) => {
+                  setFormData((prev) => ({ ...prev, duration: dur }));
+                }}
+              />
             </div>
 
             {urlError && (
-              <p role="alert" className="text-xs text-[#5C1A1A] bg-[#F2E6E6] border border-[#8C2D2D]/35 px-4 py-2.5">
+              <p role="alert" className="text-xs text-[#4F1E1E] bg-[#F4EBE9] border border-[#6E2B2B]/30 px-4 py-2.5">
                 {urlError}
               </p>
             )}
 
             <div className="space-y-2">
-              <label className="text-[11px] font-medium text-[#6B655E]">תיאור היצירה *</label>
+              <label className="text-[11px] font-medium text-[#34312D]">תיאור היצירה *</label>
               <textarea
                 rows={3}
                 required
@@ -321,7 +324,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-[11px] font-medium text-[#6B655E]">פרסים (מופרדים בפסיק)</label>
+                <label className="text-[11px] font-medium text-[#34312D]">פרסים (מופרדים בפסיק)</label>
                 <input
                   type="text"
                   value={formData.awardsString}
@@ -331,7 +334,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[11px] font-medium text-[#6B655E]">תגיות (מופרדות בפסיק)</label>
+                <label className="text-[11px] font-medium text-[#34312D]">תגיות (מופרדות בפסיק)</label>
                 <input
                   type="text"
                   value={formData.tagsString}
@@ -347,9 +350,9 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                 type="checkbox"
                 checked={formData.featured}
                 onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
-                className="w-4 h-4 accent-[#1A1918]"
+                className="w-4 h-4 accent-[#5E4534]"
               />
-              <span className="text-xs font-medium text-[#4A4641]">
+              <span className="text-xs font-medium text-[#34312D]">
                 הצג כיצירה מומלצת ומרכזית בגלריה הראשית
               </span>
             </label>

@@ -94,17 +94,17 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
 
   return (
     <div className="space-y-6" dir="rtl">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DED8CE] pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#D9D2C6] pb-5">
         <div className="space-y-1">
-          <h3 className="font-serif-editorial text-2xl font-medium text-[#1A1918]">
+          <h3 className="font-serif-editorial text-2xl font-medium text-[#111110]">
             פרופיל הסטודיו והמותג
           </h3>
-          <p className="text-xs text-[#6B655E]">
+          <p className="text-xs text-[#5A544C]">
             העלאת לוגו ותמונת פרופיל, ועריכת שם המותג, הסלוגן, הביוגרפיה ופרטי הקשר המוצגים באתר.
           </p>
         </div>
         {savedMessage && (
-          <div className="inline-flex items-center gap-2 px-4 py-2 border border-[#1A1918] bg-[#EFECE6] text-[#1A1918] text-xs font-medium">
+          <div className="inline-flex items-center gap-2 px-4 py-2 border border-[#5E4534] bg-[#ECE7DE] text-[#5E4534] text-xs font-medium">
             <CheckCircle2 className="w-4 h-4" />
             <span>השינויים נשמרו בהצלחה</span>
           </div>
@@ -119,7 +119,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
           {formError && (
             <p
               role="alert"
-              className="text-xs text-[#5C1A1A] bg-[#F2E6E6] border border-[#8C2D2D]/35 px-4 py-3"
+              className="text-xs text-[#4F1E1E] bg-[#F4EBE9] border border-[#6E2B2B]/30 px-4 py-3"
             >
               {formError}
             </p>
@@ -151,9 +151,9 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#DED8CE]">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-[#D9D2C6]">
             <div className="space-y-2">
-              <label className="text-[11px] font-medium text-[#6B655E]">
+              <label className="text-[11px] font-medium text-[#34312D]">
                 שם הסטודיו (Enter לשורה חדשה)
               </label>
               <textarea
@@ -167,7 +167,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
             </div>
 
             <div className="space-y-2">
-              <label className="text-[11px] font-medium text-[#6B655E]">שם בעל/ת הסטודיו</label>
+              <label className="text-[11px] font-medium text-[#34312D]">שם בעל/ת הסטודיו</label>
               <input
                 type="text"
                 required
@@ -178,7 +178,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
             </div>
 
             <div className="space-y-2">
-              <label className="text-[11px] font-medium text-[#6B655E]">תפקיד</label>
+              <label className="text-[11px] font-medium text-[#34312D]">תפקיד</label>
               <input
                 type="text"
                 required
@@ -191,7 +191,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <label className="text-[11px] font-medium text-[#6B655E]">אימייל ליצירת קשר</label>
+              <label className="text-[11px] font-medium text-[#34312D]">אימייל ליצירת קשר</label>
               <input
                 type="email"
                 required
@@ -202,7 +202,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
               />
             </div>
             <div className="space-y-2">
-              <label className="text-[11px] font-medium text-[#6B655E]">טלפון</label>
+              <label className="text-[11px] font-medium text-[#34312D]">טלפון</label>
               <input
                 type="text"
                 required
@@ -215,7 +215,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
           </div>
 
           <div className="space-y-2">
-            <label className="text-[11px] font-medium text-[#6B655E]">סלוגן ראשי</label>
+            <label className="text-[11px] font-medium text-[#34312D]">סלוגן ראשי</label>
             <input
               type="text"
               required
@@ -226,7 +226,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
           </div>
 
           <div className="space-y-2">
-            <label className="text-[11px] font-medium text-[#6B655E]">אודות וביוגרפיה</label>
+            <label className="text-[11px] font-medium text-[#34312D]">אודות וביוגרפיה</label>
             <textarea
               rows={4}
               required
@@ -236,7 +236,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
             />
           </div>
 
-          <div className="pt-4 border-t border-[#DED8CE] flex justify-end">
+          <div className="pt-4 border-t border-[#D9D2C6] flex justify-end">
             <button
               type="submit"
               disabled={saving}
@@ -249,9 +249,9 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
         </div>
 
         {/* Live Identity Preview Card */}
-        <div className="xl:col-span-4 editorial-surface p-6 space-y-5 overflow-hidden">
-          <div className="flex items-center justify-between gap-3 border-b border-[#DED8CE] pb-4">
-            <p className="font-mono text-[10px] tracking-[0.2em] text-[#7A736A] uppercase" dir="ltr">
+        <div className="xl:col-span-4 editorial-depth-card p-6 space-y-5 overflow-hidden">
+          <div className="flex items-center justify-between gap-3 border-b border-[#D9D2C6] pb-4">
+            <p className="font-mono text-[10px] tracking-[0.2em] text-[#5E4534] uppercase" dir="ltr">
               LIVE PREVIEW
             </p>
             <div className="flex items-center gap-2.5">
@@ -260,7 +260,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
                   src={previewLogo}
                   alt={formatInlineStudioName(formData.studioName)}
                   referrerPolicy="no-referrer"
-                  className="w-8 h-8 object-cover border border-[#DED8CE] bg-[#F7F5F0]"
+                  className="w-8 h-8 object-cover border border-[#D9D2C6] bg-[#F5F2EC]"
                 />
               )}
               <StudioWordmark name={formData.studioName} size="crm" tone="dark" />
@@ -268,7 +268,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
           </div>
 
           {previewFounder && (
-            <div className="aspect-[4/5] w-full overflow-hidden border border-[#DED8CE] bg-[#EFECE6]">
+            <div className="aspect-[4/5] w-full overflow-hidden border border-[#D9D2C6] bg-[#ECE7DE] editorial-depth-media">
               <img
                 src={previewFounder}
                 alt={formData.founderName}
@@ -278,11 +278,11 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
             </div>
           )}
           <div className="space-y-1.5">
-            <h4 className="font-serif-editorial text-2xl font-medium text-[#1A1918]">
+            <h4 className="font-serif-editorial text-2xl font-medium text-[#111110]">
               {formData.founderName}
             </h4>
-            <p className="text-xs text-[#6B655E]">{formData.founderTitle}</p>
-            <p className="text-xs text-[#4A4641] leading-relaxed pt-3 border-t border-[#DED8CE]">
+            <p className="text-xs text-[#5A544C]">{formData.founderTitle}</p>
+            <p className="text-xs text-[#34312D] leading-relaxed pt-3 border-t border-[#D9D2C6]">
               {formData.slogan}
             </p>
           </div>

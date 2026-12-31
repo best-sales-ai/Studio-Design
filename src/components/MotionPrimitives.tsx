@@ -1,20 +1,20 @@
-import React from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
 
 export const LiquidGlassBackdrop: React.FC = () => null;
 
 export const ScrollProgressRail: React.FC = () => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 150,
-    damping: 34,
+    stiffness: 160,
+    damping: 32,
     restDelta: 0.001,
   });
 
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 h-[1px] z-50 origin-right bg-[#1A1918]/70 pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[2px] z-50 origin-right bg-[#5E4534] pointer-events-none"
       style={{ scaleX }}
     />
   );
@@ -30,7 +30,7 @@ export const PageTransition: React.FC<PageTransitionProps> = ({ children, routeK
     key={routeKey}
     initial={{ opacity: 0 }}
     animate={{ opacity: 1 }}
-    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
     className="flex-grow flex flex-col"
   >
     {children}
@@ -48,7 +48,7 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
   children,
   className = '',
   delay = 0,
-  yOffset = 14,
+  yOffset = 16,
 }) => {
   return (
     <motion.div
@@ -56,14 +56,79 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 'some' }}
       transition={{
-        duration: 0.85,
+        duration: 0.75,
         delay,
-        ease: [0.22, 1, 0.36, 1],
+        ease: [0.16, 1, 0.3, 1],
       }}
       className={className}
     >
       {children}
     </motion.div>
+  );
+};
+
+export const StaggeredGroup: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+}> = ({ children, className = '' }) => (
+  <motion.div
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true, amount: 'some' }}
+    variants={{
+      hidden: {},
+      visible: {
+        transition: {
+          staggerChildren: 0.08,
+        },
+      },
+    }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
+
+export const StaggeredItem: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+}> = ({ children, className = '' }) => (
+  <motion.div
+    variants={{
+      hidden: { opacity: 0, y: 14 },
+      visible: {
+        opacity: 1,
+        y: 0,
+        transition: {
+          duration: 0.7,
+          ease: [0.16, 1, 0.3, 1],
+        },
+      },
+    }}
+    className={className}
+  >
+    {children}
+  </motion.div>
+);
+
+export const ParallaxMediaFrame: React.FC<{
+  children: React.ReactNode;
+  className?: string;
+  range?: number;
+}> = ({ children, className = '', range = 14 }) => {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [-range, range]);
+
+  return (
+    <div ref={ref} className={`overflow-hidden ${className}`}>
+      <motion.div style={{ y }} className="w-full h-full will-change-transform">
+        {children}
+      </motion.div>
+    </div>
   );
 };
 
@@ -93,41 +158,9 @@ export const TiltCard3D: React.FC<TiltCard3DProps> = ({
       onKeyDown={handleKeyDown}
       role={onClick ? 'button' : undefined}
       tabIndex={onClick ? 0 : undefined}
-      className={`focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918] ${className}`}
+      className={`focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#5E4534] ${className}`}
     >
       {children}
-    </div>
-  );
-};
-
-interface EditorialMarqueeProps {
-  items: string[];
-  reverse?: boolean;
-}
-
-export const EditorialMarquee: React.FC<EditorialMarqueeProps> = ({
-  items,
-  reverse = false,
-}) => {
-  const repeated = [...items, ...items, ...items, ...items];
-  return (
-    <div
-      className="relative w-full overflow-hidden border-y border-[#DED8CE] bg-[#EFECE6] py-5 select-none"
-      aria-hidden="true"
-      dir="ltr"
-    >
-      <div className={reverse ? 'animate-marquee-ltr' : 'animate-marquee-rtl'}>
-        {repeated.map((label, idx) => (
-          <div key={idx} className="flex items-center shrink-0 gap-10 px-5">
-            <span className="font-serif-editorial text-sm sm:text-base font-normal tracking-[0.14em] uppercase text-[#4A4641] whitespace-nowrap">
-              {label}
-            </span>
-            <span className="text-[#8C857D] text-xs" aria-hidden="true">
-              ·
-            </span>
-          </div>
-        ))}
-      </div>
     </div>
   );
 };

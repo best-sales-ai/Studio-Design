@@ -84,7 +84,7 @@ export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
               ease: [0.22, 1, 0.36, 1],
             },
           }}
-          className={`fixed inset-0 z-[100] bg-[#F7F5F0] flex flex-col items-center justify-center px-6 select-none overflow-hidden ${
+          className={`fixed inset-0 z-[100] bg-[#F5F2EC] flex flex-col items-center justify-center px-6 select-none overflow-hidden ${
             exiting ? 'pointer-events-none' : 'cursor-pointer'
           }`}
           dir="rtl"
@@ -111,7 +111,7 @@ export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
               <StudioWordmark name={studioProfile.studioName} size="splash" tone="dark" />
             </h1>
 
-            <div className="relative h-px w-24 mx-auto bg-[#DED8CE] overflow-hidden">
+            <div className="relative h-px w-24 mx-auto bg-[#D9D2C6] overflow-hidden">
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
@@ -119,7 +119,7 @@ export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
                   duration: prefersReducedMotion ? 0.4 : 1.3,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="h-full w-full origin-center bg-[#1A1918]/55"
+                className="h-full w-full origin-center bg-[#5E4534]"
               />
             </div>
           </motion.div>

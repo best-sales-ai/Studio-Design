@@ -2,8 +2,18 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Play } from 'lucide-react';
 import { GalleryItem, StudioProfile } from '../types';
-import { ScrollReveal } from './MotionPrimitives';
-import { sanitizeUrl, sanitizeBrandImageSrc, MAX_FOUNDER_PHOTO_DATA_URL_LENGTH } from '../utils/url';
+import {
+  ScrollReveal,
+  StaggeredGroup,
+  StaggeredItem,
+  ParallaxMediaFrame,
+} from './MotionPrimitives';
+import {
+  sanitizeUrl,
+  resolveStudioVideoUrl,
+  sanitizeBrandImageSrc,
+  MAX_FOUNDER_PHOTO_DATA_URL_LENGTH,
+} from '../utils/url';
 import realCinemaHero from '../assets/images/real_cinema_hero_1798718541823.jpg';
 
 interface HomeDirectoryProps {
@@ -23,7 +33,7 @@ const VideoPreviewPlate: React.FC<{
   const [videoReady, setVideoReady] = useState(false);
 
   const safeThumb = sanitizeUrl(item.thumbnailUrl);
-  const safeVideo = sanitizeUrl(item.videoUrl);
+  const safeVideo = resolveStudioVideoUrl(item.videoUrl, `${item.category} ${item.id}`);
 
   return (
     <article
@@ -41,16 +51,16 @@ const VideoPreviewPlate: React.FC<{
       }}
       role="button"
       tabIndex={0}
-      className="group cursor-pointer space-y-5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
+      className="group editorial-depth-card p-4 sm:p-5 cursor-pointer flex flex-col space-y-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5E4534]"
     >
-      <div className={`relative w-full overflow-hidden bg-[#141312] ${aspectClass}`}>
+      <div className={`relative w-full overflow-hidden bg-[#121110] editorial-depth-media ${aspectClass}`}>
         {safeThumb ? (
           <img
             src={safeThumb}
             alt={item.title}
             loading="lazy"
             referrerPolicy="no-referrer"
-            className={`w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.02] ${
+            className={`w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.025] ${
               hovered && videoReady ? 'opacity-0' : 'opacity-100'
             }`}
           />
@@ -66,6 +76,7 @@ const VideoPreviewPlate: React.FC<{
             loop
             muted
             playsInline
+            onLoadedData={() => setVideoReady(true)}
             onCanPlay={() => setVideoReady(true)}
             className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
               videoReady ? 'opacity-100' : 'opacity-0'
@@ -73,30 +84,30 @@ const VideoPreviewPlate: React.FC<{
           />
         )}
 
-        <div className="pointer-events-none absolute bottom-5 left-5 flex items-center gap-2 text-[#F7F5F0] opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xs tracking-wider">
-          <Play className="w-3 h-3 fill-[#F7F5F0]" />
+        <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 px-3 py-1.5 bg-[#121110]/70 backdrop-blur-sm text-[#FCFBF8] opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-xs tracking-wider">
+          <Play className="w-3 h-3 fill-[#FCFBF8]" />
           <span>הקרנה</span>
         </div>
       </div>
 
-      {/* Unboxed Clean Monograph Credits */}
-      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pt-1 border-b border-[#DED8CE] pb-5">
+      {/* Balanced Monograph Credits */}
+      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 pt-1">
         <div className="space-y-1.5">
-          <div className="flex items-center gap-2 text-xs text-[#7A736A]">
-            <span className="font-mono tabular-nums" dir="ltr">
+          <div className="flex items-center gap-2 text-xs text-[#5A544C]">
+            <span className="font-mono font-medium text-[#5E4534] tabular-nums" dir="ltr">
               {String(index + 1).padStart(2, '0')}
             </span>
             <span aria-hidden="true">·</span>
-            <span>{item.client}</span>
+            <span className="text-[#34312D]">{item.client}</span>
             <span aria-hidden="true">·</span>
             <span>{item.category}</span>
           </div>
-          <h3 className="font-serif-editorial text-2xl sm:text-3xl font-normal text-[#1A1918] group-hover:opacity-65 transition-opacity">
+          <h3 className="type-display-card text-[#111110] group-hover:text-[#5E4534] transition-colors duration-200">
             {item.title}
           </h3>
         </div>
 
-        <div className="flex items-center gap-3 text-xs text-[#6B655E] font-mono tabular-nums shrink-0" dir="ltr">
+        <div className="flex items-center gap-3 text-xs text-[#5A544C] font-mono tabular-nums shrink-0" dir="ltr">
           <span>{item.director}</span>
           <span aria-hidden="true">·</span>
           <span>{item.duration}</span>
@@ -120,124 +131,124 @@ export const HomeDirectory: React.FC<HomeDirectoryProps> = ({
   );
 
   return (
-    <div id="home-directory" className="bg-[#F7F5F0] text-[#1A1918]" dir="rtl">
-      {/* Movement I: Selected Works — Asymmetrical Cinema Editorial */}
-      <section className="py-24 md:py-36">
-        <div className="cinema-container space-y-20 md:space-y-28">
+    <div id="home-directory" className="bg-[#F5F2EC] text-[#111110]" dir="rtl">
+      {/* Movement I: Selected Works — 12-Column Editorial Depth Grid */}
+      <section className="py-16 md:py-24">
+        <div className="cinema-container space-y-12 md:space-y-16">
           <ScrollReveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#DED8CE] pb-10">
-              <div className="lg:col-span-7 space-y-4">
-                <p className="text-[11px] font-normal tracking-[0.2em] uppercase text-[#7A736A]">
-                  יצירות נבחרות
-                </p>
-                <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#1A1918] leading-[1.06] text-balance">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end border-b border-[#D9D2C6] pb-8">
+              <div className="lg:col-span-7 space-y-3">
+                <p className="type-kicker">יצירות נבחרות</p>
+                <h2 className="font-serif-editorial type-display-section font-normal text-[#111110] text-balance">
                   קולנוע בתנועה שקטה.
                 </h2>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-5">
-                <p className="text-sm text-[#4A4641] leading-relaxed max-w-sm lg:text-left">
+              <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col items-start lg:items-end justify-between gap-4">
+                <p className="text-sm sm:text-base text-[#34312D] leading-relaxed max-w-sm lg:text-left">
                   קמפיינים, סרטי אופנה ויצירה קולנועית הנבנים מתוך תשומת לב לאור, חומר ונוכחות.
                 </p>
                 <Link
                   to="/gallery"
-                  className="editorial-link-action text-sm font-normal text-[#1A1918] whitespace-nowrap"
+                  className="group editorial-link-action text-sm font-medium text-[#111110] whitespace-nowrap"
                 >
                   <span>לארכיון היצירות</span>
-                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-1" />
                 </Link>
               </div>
             </div>
           </ScrollReveal>
 
-          <div className="space-y-20 md:space-y-28">
+          <StaggeredGroup className="space-y-8 lg:space-y-10">
             {curatedWorks[0] && (
-              <ScrollReveal>
+              <StaggeredItem>
                 <VideoPreviewPlate
                   item={curatedWorks[0]}
                   index={0}
                   aspectClass="aspect-[16/9] lg:aspect-[21/9]"
                   onSelect={onSelectItem}
                 />
-              </ScrollReveal>
+              </StaggeredItem>
             )}
 
             {curatedWorks.length > 1 && (
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
                 {curatedWorks[1] && (
-                  <ScrollReveal className="lg:col-span-7">
-                    <VideoPreviewPlate
-                      item={curatedWorks[1]}
-                      index={1}
-                      aspectClass="aspect-[16/10]"
-                      onSelect={onSelectItem}
-                    />
-                  </ScrollReveal>
+                  <StaggeredItem className="lg:col-span-7 flex">
+                    <div className="w-full">
+                      <VideoPreviewPlate
+                        item={curatedWorks[1]}
+                        index={1}
+                        aspectClass="aspect-[16/10]"
+                        onSelect={onSelectItem}
+                      />
+                    </div>
+                  </StaggeredItem>
                 )}
 
                 {curatedWorks[2] && (
-                  <ScrollReveal delay={0.1} className="lg:col-span-5 lg:mt-20">
-                    <VideoPreviewPlate
-                      item={curatedWorks[2]}
-                      index={2}
-                      aspectClass="aspect-[4/5]"
-                      onSelect={onSelectItem}
-                    />
-                  </ScrollReveal>
+                  <StaggeredItem className="lg:col-span-5 flex">
+                    <div className="w-full">
+                      <VideoPreviewPlate
+                        item={curatedWorks[2]}
+                        index={2}
+                        aspectClass="aspect-[16/10] lg:aspect-[4/3]"
+                        onSelect={onSelectItem}
+                      />
+                    </div>
+                  </StaggeredItem>
                 )}
               </div>
             )}
-          </div>
+          </StaggeredGroup>
         </div>
       </section>
 
-      {/* Movement II: Atelier Philosophy — Asymmetrical Editorial Monograph */}
-      <section className="py-24 md:py-36 bg-[#EFECE6] border-y border-[#DED8CE]">
+      {/* Movement II: Atelier Philosophy — 12-Column Monograph with Scroll Motion */}
+      <section className="py-16 md:py-24 bg-[#ECE7DE] border-y border-[#D9D2C6]">
         <div className="cinema-container">
           <ScrollReveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+            <div className="editorial-depth-card p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
               <div className="lg:col-span-5 space-y-3">
-                <div className="aspect-[4/5] w-full overflow-hidden bg-[#E5DFD5]">
+                <ParallaxMediaFrame className="aspect-[4/5] w-full bg-[#E2DBD0] editorial-depth-media" range={10}>
                   <img
                     src={safeFounderPhoto || realCinemaHero}
                     alt={studioProfile.founderName}
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-top scale-105"
                   />
-                </div>
-                <p className="font-serif-editorial italic text-xs text-[#6B655E]">
+                </ParallaxMediaFrame>
+                <p className="font-serif-editorial italic text-xs text-[#5A544C]">
                   Fig. 01 — {studioProfile.founderName}, {studioProfile.founderTitle}
                 </p>
               </div>
 
-              <div className="lg:col-span-7 space-y-10">
+              <div className="lg:col-span-7 space-y-8">
                 <div className="space-y-4">
-                  <p className="text-[11px] font-normal tracking-[0.2em] uppercase text-[#7A736A]">
-                    החזון והבימוי
-                  </p>
-                  <p className="font-serif-editorial text-2xl sm:text-4xl font-normal text-[#1A1918] leading-[1.32] text-balance">
+                  <p className="type-kicker">החזון והבימוי</p>
+                  <p className="font-serif-editorial text-2xl sm:text-3xl lg:text-[2.15rem] font-normal text-[#111110] leading-[1.35] text-balance">
                     {studioProfile.bio}
                   </p>
                 </div>
 
-                <div className="pt-8 border-t border-[#DED8CE] flex flex-wrap items-center gap-x-10 gap-y-5">
+                <div className="pt-7 border-t border-[#D9D2C6] flex flex-wrap items-center gap-x-8 gap-y-4">
                   <Link
                     to="/studio"
-                    className="editorial-link-action text-sm text-[#1A1918]"
+                    className="group editorial-link-action text-sm font-medium text-[#111110]"
                   >
                     <span>הסטודיו</span>
-                    <ArrowLeft className="w-3.5 h-3.5" />
+                    <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-1" />
                   </Link>
                   <Link
                     to="/services"
-                    className="editorial-link-action text-sm text-[#6B655E] hover:text-[#1A1918]"
+                    className="editorial-link-action text-sm font-normal text-[#34312D]"
                   >
                     <span>גישת ההפקה</span>
                   </Link>
                   <Link
                     to="/showreel"
-                    className="editorial-link-action text-sm text-[#6B655E] hover:text-[#1A1918]"
+                    className="editorial-link-action text-sm font-normal text-[#34312D]"
                   >
                     <span>שואוריל</span>
                   </Link>
@@ -249,27 +260,25 @@ export const HomeDirectory: React.FC<HomeDirectoryProps> = ({
       </section>
 
       {/* Movement III: Quiet Closing Invitation */}
-      <section className="py-28 md:py-40 bg-[#F7F5F0]">
+      <section className="py-20 md:py-28 bg-[#F5F2EC]">
         <div className="cinema-container">
           <ScrollReveal>
-            <div className="max-w-3xl mx-auto text-center space-y-8">
-              <p className="text-[11px] font-normal tracking-[0.2em] uppercase text-[#7A736A]">
-                שיתופי פעולה והפקות
-              </p>
-              <h2 className="font-serif-editorial text-4xl sm:text-6xl font-normal text-[#1A1918] leading-[1.08] text-balance">
+            <div className="editorial-depth-card max-w-4xl mx-auto p-10 sm:p-14 text-center space-y-7">
+              <p className="type-kicker">שיתופי פעולה והפקות</p>
+              <h2 className="font-serif-editorial type-display-section font-normal text-[#111110] text-balance">
                 ליצירה הבאה.
               </h2>
-              <p className="text-sm sm:text-base text-[#4A4641] leading-relaxed max-w-lg mx-auto">
+              <p className="text-sm sm:text-base text-[#34312D] leading-relaxed max-w-lg mx-auto">
                 שיחה אישית עם צוות הבימוי לגיבוש שפה חזותית, תסריט והפקה מלאה המותאמת לבית המותג.
               </p>
               <div className="pt-2">
                 <button
                   type="button"
                   onClick={onOpenBooking}
-                  className="editorial-link-action text-sm font-medium text-[#1A1918] cursor-pointer"
+                  className="editorial-btn-primary px-8 py-3.5 text-sm font-medium inline-flex items-center gap-3 cursor-pointer"
                 >
                   <span>התחלת שיחה עם הסטודיו</span>
-                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <ArrowLeft className="w-4 h-4" />
                 </button>
               </div>
             </div>

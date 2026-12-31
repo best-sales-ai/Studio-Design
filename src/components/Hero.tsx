@@ -3,7 +3,8 @@ import { motion } from 'framer-motion';
 import { ArrowDown, ArrowLeft, Volume2, VolumeX } from 'lucide-react';
 import { GalleryItem, StudioProfile } from '../types';
 import { formatInlineStudioName } from './StudioWordmark';
-import { sanitizeUrl } from '../utils/url';
+import { HeroWebGLOverlay } from './HeroWebGLOverlay';
+import { sanitizeUrl, resolveStudioVideoUrl, getStudioFallbackVideoUrl } from '../utils/url';
 import realCinemaHero from '../assets/images/real_cinema_hero_1798718541823.jpg';
 
 interface HeroProps {
@@ -21,26 +22,51 @@ export const Hero: React.FC<HeroProps> = ({
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const [videoReady, setVideoReady] = useState(false);
+  const [useFallbackVideo, setUseFallbackVideo] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [reelIndex, setReelIndex] = useState(0);
 
   const playableReels = useMemo(() => {
-    const withVideo = featuredItems.filter((item) => Boolean(sanitizeUrl(item.videoUrl)));
+    const ordered = [
+      ...featuredItems.filter((item) => item.featured),
+      ...featuredItems.filter((item) => !item.featured),
+    ];
+    const withVideo = ordered.filter((item) =>
+      Boolean(resolveStudioVideoUrl(item.videoUrl, `${item.category} ${item.id}`))
+    );
     if (withVideo.length > 0) return withVideo.slice(0, 3);
-    return featuredItems.slice(0, 1);
+    return ordered.slice(0, 1);
   }, [featuredItems]);
 
   const safeIndex = playableReels.length > 0 ? reelIndex % playableReels.length : 0;
   const leadReel = playableReels[safeIndex];
 
-  const heroVideoUrl = sanitizeUrl(leadReel?.videoUrl || '');
+  const resolvedReelVideo = resolveStudioVideoUrl(
+    leadReel?.videoUrl || '',
+    `${leadReel?.category || ''} ${leadReel?.id || ''}`
+  );
+  const fallbackReelVideo = getStudioFallbackVideoUrl(
+    `${leadReel?.category || ''} ${leadReel?.id || ''}`
+  );
+  const heroVideoUrl = useFallbackVideo
+    ? fallbackReelVideo
+    : resolvedReelVideo || fallbackReelVideo;
   const heroPosterUrl = sanitizeUrl(leadReel?.thumbnailUrl || '') || realCinemaHero;
+
+  useEffect(() => {
+    setUseFallbackVideo(false);
+  }, [leadReel?.id, resolvedReelVideo]);
 
   useEffect(() => {
     setVideoReady(false);
     const v = videoRef.current;
     if (!v || !heroVideoUrl) return;
+    v.defaultMuted = true;
+    v.muted = true;
     v.load();
+    if (v.readyState >= 2) {
+      setVideoReady(true);
+    }
     v.play().catch(() => {});
   }, [heroVideoUrl]);
 
@@ -59,7 +85,7 @@ export const Hero: React.FC<HeroProps> = ({
 
   return (
     <section
-      className="relative w-screen max-w-full h-[100dvh] min-h-[620px] overflow-hidden bg-[#141312]"
+      className="relative w-full h-[100dvh] min-h-[600px] overflow-hidden bg-[#121110]"
       dir="rtl"
     >
       {/* Still Poster Layer Until Video Ready */}
@@ -83,35 +109,49 @@ export const Hero: React.FC<HeroProps> = ({
           muted={isMuted}
           playsInline
           preload="auto"
+          onLoadedData={() => setVideoReady(true)}
           onCanPlay={() => setVideoReady(true)}
-          onError={() => setVideoReady(false)}
+          onPlaying={() => setVideoReady(true)}
+          onError={() => {
+            if (!useFallbackVideo && heroVideoUrl !== fallbackReelVideo) {
+              setUseFallbackVideo(true);
+            } else {
+              setVideoReady(false);
+            }
+          }}
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-out ${
             videoReady ? 'opacity-100' : 'opacity-0'
           }`}
         />
       )}
 
-      {/* Uniform Quiet Scrim (No Gradients) */}
+      {/* Interactive Three.js WebGL Optical Diffusion & Film Grain Layer */}
+      <HeroWebGLOverlay />
+
+      {/* Measured Uniform Cinema Scrim for Reliable Readability */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[#141312]/32"
+        className="pointer-events-none absolute inset-0 z-[3] bg-[#121110]/36"
       />
 
-      {/* Understated Editorial Framing Over Full-Screen Video */}
-      <div className="relative z-10 h-full cinema-container flex flex-col justify-between pt-28 pb-10 sm:pb-14">
-        {/* Discreet Reel Switcher in Upper Corner When Multiple Reels Exist */}
+      {/* Understated 12-Column Editorial Framing Over Full-Screen Video */}
+      <div className="relative z-10 h-full cinema-container flex flex-col justify-between pt-28 pb-10 sm:pb-12">
+        {/* Discreet Reel Switcher in Upper Corner */}
         <div className="flex items-center justify-end">
           {playableReels.length > 1 && (
-            <div className="flex items-center gap-4 text-[11px] font-mono text-[#F7F5F0]/75" dir="ltr">
+            <div
+              className="flex items-center gap-4 px-4 py-2 bg-[#121110]/45 backdrop-blur-sm border border-[#FCFBF8]/18 text-[11px] font-mono text-[#FCFBF8]/80 shadow-[0_8px_24px_-8px_rgba(0,0,0,0.4)]"
+              dir="ltr"
+            >
               {playableReels.map((reel, idx) => (
                 <button
                   key={reel.id}
                   type="button"
                   onClick={() => setReelIndex(idx)}
-                  className={`pb-0.5 border-b transition-opacity cursor-pointer ${
+                  className={`pb-0.5 border-b-2 transition-all duration-200 cursor-pointer tabular-nums ${
                     idx === safeIndex
-                      ? 'border-[#F7F5F0] text-[#F7F5F0] opacity-100'
-                      : 'border-transparent opacity-55 hover:opacity-90'
+                      ? 'border-[#5E4534] text-[#FCFBF8] opacity-100 font-medium'
+                      : 'border-transparent opacity-60 hover:opacity-100'
                   }`}
                 >
                   {String(idx + 1).padStart(2, '0')}
@@ -121,20 +161,20 @@ export const Hero: React.FC<HeroProps> = ({
           )}
         </div>
 
-        {/* Bottom Editorial Title & Minimal Text Actions */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 border-t border-[#F7F5F0]/25 pt-7 sm:pt-9">
+        {/* Bottom 12-Column Editorial Title & Minimal Text Actions */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-end border-t border-[#FCFBF8]/28 pt-6 sm:pt-8">
           <motion.div
             key={leadReel?.id || 'hero-title'}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-            className="space-y-4 max-w-2xl text-right"
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-8 space-y-4 text-right"
           >
-            <p className="text-[11px] sm:text-xs font-normal tracking-[0.18em] text-[#F7F5F0]/80">
+            <p className="text-xs font-normal tracking-[0.16em] text-[#E8E2D8]">
               {leadReel ? `${leadReel.title} · ${leadReel.client}` : formatInlineStudioName(studioProfile.studioName)}
             </p>
 
-            <h1 className="font-serif-editorial text-4xl sm:text-5xl lg:text-[3.75rem] font-normal text-[#F7F5F0] leading-[1.08] tracking-tight text-balance">
+            <h1 className="font-serif-editorial type-display-hero font-normal text-[#FCFBF8] text-balance drop-shadow-[0_2px_16px_rgba(0,0,0,0.35)]">
               {studioProfile.slogan}
             </h1>
 
@@ -142,16 +182,16 @@ export const Hero: React.FC<HeroProps> = ({
               <button
                 type="button"
                 onClick={onExploreGallery}
-                className="editorial-link-action text-sm font-normal text-[#F7F5F0] cursor-pointer"
+                className="group editorial-link-action-light text-sm font-medium text-[#FCFBF8] cursor-pointer"
               >
                 <span>ארכיון היצירות</span>
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-1" />
               </button>
 
               <button
                 type="button"
                 onClick={onOpenBooking}
-                className="editorial-link-action text-sm font-normal text-[#F7F5F0]/80 hover:text-[#F7F5F0] cursor-pointer"
+                className="editorial-link-action-light text-sm font-normal text-[#E8E2D8] hover:text-[#FCFBF8] cursor-pointer"
               >
                 <span>הזמנת הפקה</span>
               </button>
@@ -159,13 +199,13 @@ export const Hero: React.FC<HeroProps> = ({
           </motion.div>
 
           {/* Discreet Utility Controls */}
-          <div className="flex items-center justify-between lg:justify-end gap-7 text-[#F7F5F0]/85 shrink-0">
+          <div className="lg:col-span-4 flex items-center justify-between lg:justify-end gap-7 text-[#E8E2D8] shrink-0">
             {heroVideoUrl && (
               <button
                 type="button"
                 onClick={() => setIsMuted((prev) => !prev)}
                 aria-label={isMuted ? 'הפעל שמע' : 'השתק שמע'}
-                className="inline-flex items-center gap-2 text-xs tracking-wide hover:text-[#F7F5F0] transition-opacity cursor-pointer"
+                className="inline-flex items-center gap-2 text-xs tracking-wide hover:text-[#FCFBF8] transition-colors duration-200 cursor-pointer"
               >
                 {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                 <span>{isMuted ? 'ללא שמע' : 'עם שמע'}</span>
@@ -176,10 +216,10 @@ export const Hero: React.FC<HeroProps> = ({
               type="button"
               onClick={scrollToWorks}
               aria-label="גלול לעבודות נבחרות"
-              className="inline-flex items-center gap-2 text-xs tracking-wide hover:text-[#F7F5F0] transition-opacity cursor-pointer"
+              className="group inline-flex items-center gap-2 text-xs tracking-wide hover:text-[#FCFBF8] transition-colors duration-200 cursor-pointer"
             >
               <span>עבודות נבחרות</span>
-              <ArrowDown className="w-3.5 h-3.5" />
+              <ArrowDown className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
             </button>
           </div>
         </div>

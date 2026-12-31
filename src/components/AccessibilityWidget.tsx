@@ -53,7 +53,7 @@ export const AccessibilityWidget: React.FC = () => {
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="תפריט נגישות"
-        className="fixed bottom-5 left-5 z-40 w-10 h-10 bg-[#FBF9F6] border border-[#DED8CE] hover:border-[#1A1918] text-[#1A1918] flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918] cursor-pointer"
+        className="fixed bottom-5 left-5 z-40 w-10 h-10 editorial-btn-secondary flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5E4534] cursor-pointer"
       >
         <Eye className="w-4 h-4" />
       </button>
@@ -62,22 +62,22 @@ export const AccessibilityWidget: React.FC = () => {
       {isOpen && (
         <div
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#141312]/70 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#121110]/72 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label="הגדרות נגישות"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-md bg-[#F7F5F0] text-[#1A1918] border border-[#DED8CE] p-6 space-y-6 text-right"
+            className="relative w-full max-w-md bg-[#F5F2EC] text-[#111110] border border-[#D9D2C6] editorial-depth-modal p-6 space-y-6 text-right"
             dir="rtl"
           >
-            <div className="flex items-center justify-between border-b border-[#DED8CE] pb-4">
+            <div className="flex items-center justify-between border-b border-[#D9D2C6] pb-4">
               <div>
-                <h3 className="font-serif-editorial text-2xl font-medium text-[#1A1918] leading-none">
+                <h3 className="font-serif-editorial text-2xl font-medium text-[#111110] leading-none">
                   הגדרות נגישות
                 </h3>
-                <p className="font-mono text-[10px] tracking-[0.2em] text-[#7A736A] mt-1.5 uppercase" dir="ltr">
+                <p className="type-kicker font-mono mt-1.5" dir="ltr">
                   WCAG 2.1 AA
                 </p>
               </div>
@@ -85,7 +85,7 @@ export const AccessibilityWidget: React.FC = () => {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="סגור תפריט נגישות"
-                className="w-9 h-9 border border-[#DED8CE] hover:border-[#1A1918] text-[#1A1918] flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 editorial-btn-secondary flex items-center justify-center cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -98,8 +98,8 @@ export const AccessibilityWidget: React.FC = () => {
                 aria-pressed={fontSizeLarge}
                 className={`w-full flex items-center justify-between px-4 py-3.5 border text-sm transition-colors cursor-pointer ${
                   fontSizeLarge
-                    ? 'bg-[#1A1918] text-[#F7F5F0] border-[#1A1918] font-medium'
-                    : 'bg-[#FBF9F6] text-[#1A1918] border-[#DED8CE] hover:border-[#1A1918]'
+                    ? 'bg-[#5E4534] text-[#FCFBF8] border-[#5E4534] font-medium'
+                    : 'bg-[#FCFBF8] text-[#111110] border-[#D9D2C6] hover:border-[#5E4534]'
                 }`}
               >
                 <span>הגדלת טקסט באתר</span>
@@ -112,8 +112,8 @@ export const AccessibilityWidget: React.FC = () => {
                 aria-pressed={highContrast}
                 className={`w-full flex items-center justify-between px-4 py-3.5 border text-sm transition-colors cursor-pointer ${
                   highContrast
-                    ? 'bg-[#1A1918] text-[#F7F5F0] border-[#1A1918] font-medium'
-                    : 'bg-[#FBF9F6] text-[#1A1918] border-[#DED8CE] hover:border-[#1A1918]'
+                    ? 'bg-[#5E4534] text-[#FCFBF8] border-[#5E4534] font-medium'
+                    : 'bg-[#FCFBF8] text-[#111110] border-[#D9D2C6] hover:border-[#5E4534]'
                 }`}
               >
                 <span>ניגודיות גבוהה</span>
@@ -126,8 +126,8 @@ export const AccessibilityWidget: React.FC = () => {
                 aria-pressed={grayscale}
                 className={`w-full flex items-center justify-between px-4 py-3.5 border text-sm transition-colors cursor-pointer ${
                   grayscale
-                    ? 'bg-[#1A1918] text-[#F7F5F0] border-[#1A1918] font-medium'
-                    : 'bg-[#FBF9F6] text-[#1A1918] border-[#DED8CE] hover:border-[#1A1918]'
+                    ? 'bg-[#5E4534] text-[#FCFBF8] border-[#5E4534] font-medium'
+                    : 'bg-[#FCFBF8] text-[#111110] border-[#D9D2C6] hover:border-[#5E4534]'
                 }`}
               >
                 <span>גווני אפור</span>

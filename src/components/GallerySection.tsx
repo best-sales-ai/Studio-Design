@@ -3,7 +3,7 @@ import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Play, Search, X, LayoutGrid, Rows3, ArrowUpLeft } from 'lucide-react';
 import { GalleryItem } from '../types';
 import { ScrollReveal } from './MotionPrimitives';
-import { sanitizeUrl } from '../utils/url';
+import { sanitizeUrl, resolveStudioVideoUrl } from '../utils/url';
 
 interface GallerySectionProps {
   items: GalleryItem[];
@@ -28,7 +28,7 @@ const FlagshipStageCard: React.FC<{
   const [videoReady, setVideoReady] = useState(false);
 
   const safeThumb = sanitizeUrl(item.thumbnailUrl);
-  const safeVideo = sanitizeUrl(item.videoUrl);
+  const safeVideo = resolveStudioVideoUrl(item.videoUrl, `${item.category} ${item.id}`);
 
   return (
     <article
@@ -46,23 +46,23 @@ const FlagshipStageCard: React.FC<{
       }}
       role="button"
       tabIndex={0}
-      className="group cursor-pointer border-b border-[#DED8CE] pb-14 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
+      className="group editorial-depth-card p-5 sm:p-7 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5E4534]"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
         {/* Widescreen Unobstructed Video Plate (8 cols) */}
         <div className="lg:col-span-8">
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141312]">
+          <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#121110] editorial-depth-media">
             {safeThumb ? (
               <img
                 src={safeThumb}
                 alt={item.title}
                 referrerPolicy="no-referrer"
-                className={`w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.02] ${
+                className={`w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.025] ${
                   hovered && videoReady ? 'opacity-0' : 'opacity-100'
                 }`}
               />
             ) : (
-              <div className="w-full h-full bg-[#1C1B19] flex items-center justify-center text-[#8C857D] text-sm">
+              <div className="w-full h-full bg-[#1C1B19] flex items-center justify-center text-[#DED7CC] text-sm">
                 {item.title}
               </div>
             )}
@@ -75,6 +75,7 @@ const FlagshipStageCard: React.FC<{
                 loop
                 muted
                 playsInline
+                onLoadedData={() => setVideoReady(true)}
                 onCanPlay={() => setVideoReady(true)}
                 className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
                   videoReady ? 'opacity-100' : 'opacity-0'
@@ -82,50 +83,50 @@ const FlagshipStageCard: React.FC<{
               />
             )}
 
-            <div className="pointer-events-none absolute bottom-5 left-5 flex items-center gap-2 text-[#F7F5F0] text-xs tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-              <Play className="w-3 h-3 fill-[#F7F5F0]" />
+            <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 px-3 py-1.5 bg-[#121110]/70 backdrop-blur-sm text-[#FCFBF8] text-xs tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              <Play className="w-3 h-3 fill-[#FCFBF8]" />
               <span>הקרנה מלאה</span>
             </div>
           </div>
         </div>
 
-        {/* Clean Unboxed Editorial Credits (4 cols) */}
-        <div className="lg:col-span-4 space-y-6 text-right">
+        {/* Elevated Editorial Credits (4 cols) */}
+        <div className="lg:col-span-4 space-y-5 text-right">
           <div className="space-y-3">
-            <div className="flex items-center justify-between text-xs text-[#7A736A] border-b border-[#DED8CE] pb-3">
-              <span className="tracking-[0.16em] uppercase">הקרנת הדגל</span>
-              <span className="font-mono tabular-nums" dir="ltr">
+            <div className="flex items-center justify-between text-xs border-b border-[#D9D2C6] pb-3">
+              <span className="type-kicker">הקרנת הדגל</span>
+              <span className="font-mono text-[#5A544C] tabular-nums" dir="ltr">
                 {item.year} · {item.duration}
               </span>
             </div>
 
-            <h3 className="font-serif-editorial text-3xl sm:text-4xl font-normal text-[#1A1918] group-hover:opacity-65 transition-opacity leading-[1.12] text-balance">
+            <h3 className="font-serif-editorial text-3xl sm:text-4xl font-normal text-[#111110] group-hover:text-[#5E4534] transition-colors duration-200 leading-[1.12] text-balance">
               {item.title}
             </h3>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs text-[#6B655E]">
-              <span>{item.client}</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-[#5A544C]">
+              <span className="font-medium text-[#34312D]">{item.client}</span>
               <span aria-hidden="true">·</span>
               <span>בימוי: {item.director}</span>
               <span aria-hidden="true">·</span>
               <span>{item.category}</span>
             </div>
 
-            <p className="text-sm text-[#4A4641] leading-relaxed pt-1">
+            <p className="text-sm text-[#34312D] leading-relaxed pt-1">
               {item.description}
             </p>
           </div>
 
           {item.awards && item.awards.length > 0 && (
-            <p className="text-xs text-[#6B655E] pt-3 border-t border-[#DED8CE]">
+            <p className="text-xs text-[#5A544C] pt-3 border-t border-[#D9D2C6]">
               {item.awards.join(' · ')}
             </p>
           )}
 
           <div className="pt-1">
-            <span className="editorial-link-action text-xs font-medium text-[#1A1918]">
+            <span className="editorial-link-action text-xs font-medium text-[#111110]">
               <span>צפה בסרט</span>
-              <ArrowUpLeft className="w-3.5 h-3.5" />
+              <ArrowUpLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </div>
         </div>
@@ -139,15 +140,14 @@ const EditorialGalleryCard: React.FC<{
   index: number;
   spanClass: string;
   aspectClass: string;
-  staggerClass: string;
   onSelect: (item: GalleryItem) => void;
   reducedMotion: boolean;
-}> = ({ item, index, spanClass, aspectClass, staggerClass, onSelect, reducedMotion }) => {
+}> = ({ item, index, spanClass, aspectClass, onSelect, reducedMotion }) => {
   const [hovered, setHovered] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
 
   const safeThumb = sanitizeUrl(item.thumbnailUrl);
-  const safeVideo = sanitizeUrl(item.videoUrl);
+  const safeVideo = resolveStudioVideoUrl(item.videoUrl, `${item.category} ${item.id}`);
   const displayIndex = String(index + 1).padStart(2, '0');
 
   return (
@@ -157,8 +157,8 @@ const EditorialGalleryCard: React.FC<{
       whileInView={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, transition: { duration: 0.2 } }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-      className={`${spanClass} ${staggerClass}`}
+      transition={{ duration: 0.65, delay: (index % 3) * 0.06, ease: [0.16, 1, 0.3, 1] }}
+      className={`${spanClass} flex`}
     >
       <article
         onMouseEnter={() => setHovered(true)}
@@ -175,69 +175,77 @@ const EditorialGalleryCard: React.FC<{
         }}
         role="button"
         tabIndex={0}
-        className="group cursor-pointer flex flex-col space-y-5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
+        className="group editorial-depth-card p-4 sm:p-5 w-full cursor-pointer flex flex-col justify-between space-y-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5E4534]"
       >
-        <div className={`relative overflow-hidden bg-[#141312] ${aspectClass}`}>
-          {safeThumb ? (
-            <img
-              src={safeThumb}
-              alt={item.title}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className={`w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.02] ${
-                hovered && videoReady ? 'opacity-0' : 'opacity-100'
-              }`}
-            />
-          ) : (
-            <div className="w-full h-full bg-[#1C1B19] flex items-center justify-center text-[#8C857D] text-xs">
-              {item.title}
+        <div className="space-y-4">
+          <div className={`relative overflow-hidden bg-[#121110] editorial-depth-media ${aspectClass}`}>
+            {safeThumb ? (
+              <img
+                src={safeThumb}
+                alt={item.title}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                className={`w-full h-full object-cover transition-all duration-700 ease-out group-hover:scale-[1.025] ${
+                  hovered && videoReady ? 'opacity-0' : 'opacity-100'
+                }`}
+              />
+            ) : (
+              <div className="w-full h-full bg-[#1C1B19] flex items-center justify-center text-[#DED7CC] text-xs">
+                {item.title}
+              </div>
+            )}
+
+            {hovered && safeVideo && (
+              <video
+                src={safeVideo}
+                poster={safeThumb}
+                autoPlay
+                loop
+                muted
+                playsInline
+                onLoadedData={() => setVideoReady(true)}
+                onCanPlay={() => setVideoReady(true)}
+                className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+                  videoReady ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            )}
+
+            <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-1.5 px-3 py-1.5 bg-[#121110]/70 backdrop-blur-sm text-[#FCFBF8] text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+              <Play className="w-3 h-3 fill-[#FCFBF8]" />
+              <span>נגן</span>
             </div>
-          )}
+          </div>
 
-          {hovered && safeVideo && (
-            <video
-              src={safeVideo}
-              poster={safeThumb}
-              autoPlay
-              loop
-              muted
-              playsInline
-              onCanPlay={() => setVideoReady(true)}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
-                videoReady ? 'opacity-100' : 'opacity-0'
-              }`}
-            />
-          )}
+          <div className="space-y-2 text-right">
+            <div className="flex items-center justify-between text-xs text-[#5A544C]">
+              <div className="flex items-center gap-2">
+                <span className="font-mono font-medium text-[#5E4534] tabular-nums" dir="ltr">
+                  {displayIndex}
+                </span>
+                <span aria-hidden="true">·</span>
+                <span className="font-medium text-[#34312D]">{item.client}</span>
+                <span aria-hidden="true">·</span>
+                <span>{item.category}</span>
+              </div>
+              <span className="font-mono tabular-nums" dir="ltr">
+                {item.year} · {item.duration}
+              </span>
+            </div>
 
-          <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-1.5 text-[#F7F5F0] text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-            <Play className="w-3 h-3 fill-[#F7F5F0]" />
-            <span>נגן</span>
+            <h3 className="font-serif-editorial text-2xl sm:text-3xl font-normal text-[#111110] group-hover:text-[#5E4534] transition-colors duration-200 leading-snug">
+              {item.title}
+            </h3>
+
+            <p className="text-[#34312D] text-sm leading-relaxed line-clamp-2 max-w-2xl">
+              {item.description}
+            </p>
           </div>
         </div>
 
-        <div className="space-y-2 border-b border-[#DED8CE] pb-5 text-right">
-          <div className="flex items-center justify-between text-xs text-[#7A736A]">
-            <div className="flex items-center gap-2">
-              <span className="font-mono tabular-nums" dir="ltr">
-                {displayIndex}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>{item.client}</span>
-              <span aria-hidden="true">·</span>
-              <span>{item.category}</span>
-            </div>
-            <span className="font-mono tabular-nums" dir="ltr">
-              {item.year} · {item.duration}
-            </span>
-          </div>
-
-          <h3 className="font-serif-editorial text-2xl sm:text-3xl font-normal text-[#1A1918] group-hover:opacity-65 transition-opacity leading-snug">
-            {item.title}
-          </h3>
-
-          <p className="text-[#4A4641] text-sm leading-relaxed line-clamp-2 max-w-2xl">
-            {item.description}
-          </p>
+        <div className="pt-3 border-t border-[#D9D2C6] flex items-center justify-between text-xs text-[#5A544C]">
+          <span>במאי: {item.director}</span>
+          <span className="editorial-link-action font-medium text-[#111110]">הקרנה</span>
         </div>
       </article>
     </motion.div>
@@ -261,11 +269,11 @@ const FilmstripIndexRow: React.FC<{
       whileInView={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0 }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
       onClick={() => onSelect(item)}
-      className="group w-full text-right py-7 px-2 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center hover:bg-[#EFECE6]/70 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
+      className="group editorial-depth-card w-full text-right p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5E4534]"
     >
-      <div className="md:col-span-3 aspect-[16/9] overflow-hidden bg-[#141312] relative">
+      <div className="md:col-span-3 aspect-[16/9] overflow-hidden bg-[#121110] editorial-depth-media relative">
         {safeThumb ? (
           <img
             src={safeThumb}
@@ -280,34 +288,34 @@ const FilmstripIndexRow: React.FC<{
       </div>
 
       <div className="md:col-span-6 space-y-1.5">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#7A736A]">
-          <span className="font-mono tabular-nums" dir="ltr">
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[#5A544C]">
+          <span className="font-mono font-medium text-[#5E4534] tabular-nums" dir="ltr">
             {displayIndex}
           </span>
           <span aria-hidden="true">·</span>
-          <span>{item.client}</span>
+          <span className="font-medium text-[#34312D]">{item.client}</span>
           <span aria-hidden="true">·</span>
           <span>{item.category}</span>
           <span aria-hidden="true">·</span>
           <span>במאי: {item.director}</span>
         </div>
-        <h3 className="font-serif-editorial text-2xl sm:text-3xl font-normal text-[#1A1918] group-hover:opacity-65 transition-opacity">
+        <h3 className="font-serif-editorial text-2xl sm:text-3xl font-normal text-[#111110] group-hover:text-[#5E4534] transition-colors">
           {item.title}
         </h3>
-        <p className="text-sm text-[#4A4641] line-clamp-2 leading-relaxed">
+        <p className="text-sm text-[#34312D] line-clamp-2 leading-relaxed">
           {item.description}
         </p>
       </div>
 
       <div className="md:col-span-3 flex md:flex-col md:items-end justify-between gap-2 text-xs">
-        <div className="flex items-center gap-2 font-mono tabular-nums text-[#6B655E]" dir="ltr">
+        <div className="flex items-center gap-2 font-mono tabular-nums text-[#5A544C]" dir="ltr">
           <span>{item.year}</span>
           <span aria-hidden="true">·</span>
           <span>{item.duration}</span>
         </div>
-        <span className="editorial-link-action text-[#1A1918] font-medium">
+        <span className="editorial-link-action text-[#111110] font-medium">
           <span>הקרן סרט</span>
-          <ArrowUpLeft className="w-3.5 h-3.5" />
+          <ArrowUpLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
         </span>
       </div>
     </motion.button>
@@ -347,45 +355,45 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
   return (
     <section
       id="gallery"
-      className="py-20 md:py-32 bg-[#F7F5F0] text-[#1A1918]"
+      className="py-16 md:py-24 bg-[#F5F2EC] text-[#111110]"
       dir="rtl"
     >
-      <div className="cinema-container space-y-12 md:space-y-16">
+      <div className="cinema-container space-y-10 md:space-y-12">
         {/* Clean Editorial Archive Header */}
         <ScrollReveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#DED8CE] pb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end border-b border-[#D9D2C6] pb-8">
             <div className="lg:col-span-7 space-y-3">
-              <div className="flex items-center gap-3 text-[11px] font-normal tracking-[0.2em] uppercase text-[#7A736A]">
+              <div className="flex items-center gap-3 type-kicker">
                 <span>ארכיון הסרטים</span>
                 <span aria-hidden="true">·</span>
                 <span className="font-mono tabular-nums" dir="ltr">
                   {String(filteredItems.length).padStart(2, '0')} FILMS
                 </span>
               </div>
-              <h1 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#1A1918] tracking-tight leading-[1.06] text-balance">
+              <h1 className="font-serif-editorial type-display-hero font-normal text-[#111110] text-balance">
                 עבודות נבחרות.
               </h1>
-              <p className="text-[#4A4641] text-sm sm:text-base max-w-xl leading-relaxed">
+              <p className="text-[#34312D] text-sm sm:text-base max-w-xl leading-relaxed">
                 סרטי אופנה, מסחר ובימוי עכשווי — עברו עם הסמן לתצוגה חיה או בחרו יצירה להקרנה מלאה.
               </p>
             </div>
 
             <div className="lg:col-span-5 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
               <div className="relative flex-grow">
-                <Search className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7A736A] pointer-events-none" />
+                <Search className="absolute right-0 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5A544C] pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="חיפוש לפי שם, לקוח או במאי"
-                  className="w-full editorial-input-line pr-7 pl-7 py-2.5 text-sm placeholder-[#8C857D] text-right"
+                  className="w-full editorial-input-line pr-7 pl-7 py-2.5 text-sm placeholder-[#5A544C] text-right"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label="נקה חיפוש"
-                    className="absolute left-0 top-1/2 -translate-y-1/2 w-6 h-6 text-[#7A736A] hover:text-[#1A1918] flex items-center justify-center cursor-pointer"
+                    className="absolute left-0 top-1/2 -translate-y-1/2 w-6 h-6 text-[#5A544C] hover:text-[#111110] flex items-center justify-center cursor-pointer"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
@@ -393,15 +401,15 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
               </div>
 
               {/* Minimal View Mode Switcher */}
-              <div className="inline-flex items-center border border-[#DED8CE] self-start sm:self-auto shrink-0">
+              <div className="inline-flex items-center editorial-surface self-start sm:self-auto shrink-0">
                 <button
                   type="button"
                   onClick={() => setViewMode('editorial')}
                   aria-label="תצוגת במה"
                   className={`flex items-center gap-1.5 px-3.5 py-2 text-xs whitespace-nowrap transition-colors cursor-pointer ${
                     viewMode === 'editorial'
-                      ? 'bg-[#1A1918] text-[#F7F5F0] font-medium'
-                      : 'text-[#6B655E] hover:text-[#1A1918]'
+                      ? 'bg-[#111110] text-[#FCFBF8] font-medium'
+                      : 'text-[#5A544C] hover:text-[#111110]'
                   }`}
                 >
                   <LayoutGrid className="w-3.5 h-3.5" />
@@ -413,8 +421,8 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
                   aria-label="תצוגת אינדקס"
                   className={`flex items-center gap-1.5 px-3.5 py-2 text-xs whitespace-nowrap transition-colors cursor-pointer ${
                     viewMode === 'index'
-                      ? 'bg-[#1A1918] text-[#F7F5F0] font-medium'
-                      : 'text-[#6B655E] hover:text-[#1A1918]'
+                      ? 'bg-[#111110] text-[#FCFBF8] font-medium'
+                      : 'text-[#5A544C] hover:text-[#111110]'
                   }`}
                 >
                   <Rows3 className="w-3.5 h-3.5" />
@@ -426,7 +434,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
         </ScrollReveal>
 
         {/* Quiet Underline Category Filters */}
-        <div className="flex items-center gap-6 overflow-x-auto scrollbar-none border-b border-[#DED8CE]">
+        <div className="flex items-center gap-6 overflow-x-auto scrollbar-none border-b border-[#D9D2C6]">
           {CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -436,16 +444,16 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`relative pb-3 text-xs sm:text-sm whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   isActive
-                    ? 'text-[#1A1918] font-medium'
-                    : 'text-[#7A736A] hover:text-[#1A1918]'
+                    ? 'text-[#5E4534] font-medium'
+                    : 'text-[#5A544C] hover:text-[#111110]'
                 }`}
               >
                 <span>{cat.label}</span>
                 {isActive && (
                   <motion.span
                     layoutId="galleryActiveFilter"
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className="absolute bottom-0 inset-x-0 h-[1px] bg-[#1A1918]"
+                    transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    className="absolute bottom-0 inset-x-0 h-[2px] bg-[#5E4534]"
                     aria-hidden="true"
                   />
                 )}
@@ -456,21 +464,21 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
 
         {/* Empty State */}
         {filteredItems.length === 0 ? (
-          <div className="py-24 text-center border border-[#DED8CE] bg-[#FBF9F6] space-y-5">
-            <p className="text-[#4A4641] text-base">לא נמצאו סרטים התואמים את הסינון.</p>
+          <div className="editorial-depth-card py-20 text-center space-y-5">
+            <p className="text-[#34312D] text-base">לא נמצאו סרטים התואמים את הסינון.</p>
             <button
               type="button"
               onClick={() => {
                 setSelectedCategory('All');
                 setSearchQuery('');
               }}
-              className="editorial-link-action text-xs font-medium text-[#1A1918] cursor-pointer"
+              className="editorial-btn-secondary px-5 py-2.5 text-xs font-medium cursor-pointer"
             >
               איפוס סינון
             </button>
           </div>
         ) : viewMode === 'index' ? (
-          <div className="divide-y divide-[#DED8CE] border-b border-[#DED8CE]">
+          <div className="space-y-4">
             <AnimatePresence mode="popLayout">
               {filteredItems.map((item, idx) => (
                 <FilmstripIndexRow
@@ -484,7 +492,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
             </AnimatePresence>
           </div>
         ) : (
-          <div className="space-y-16 md:space-y-24">
+          <div className="space-y-8 lg:space-y-10">
             {flagshipItem && (
               <FlagshipStageCard
                 item={flagshipItem}
@@ -495,7 +503,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
             {gridItems.length > 0 && (
               <motion.div
                 layout
-                className="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-16 items-start"
+                className="grid grid-cols-1 md:grid-cols-12 gap-6 lg:gap-8 items-stretch"
               >
                 <AnimatePresence mode="popLayout">
                   {gridItems.map((item, idx) => {
@@ -507,7 +515,6 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
 
                     let spanClass = 'md:col-span-6';
                     let aspectClass = 'aspect-[16/10]';
-                    let staggerClass = '';
 
                     if (isOnlyOrLastOdd) {
                       spanClass = 'md:col-span-12';
@@ -516,14 +523,12 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
                       spanClass = isFirstInPair
                         ? 'md:col-span-6 lg:col-span-7'
                         : 'md:col-span-6 lg:col-span-5';
-                      aspectClass = isFirstInPair ? 'aspect-[16/10]' : 'aspect-[4/5]';
-                      staggerClass = isFirstInPair ? '' : 'md:mt-16';
+                      aspectClass = 'aspect-[16/10]';
                     } else {
                       spanClass = isFirstInPair
                         ? 'md:col-span-6 lg:col-span-5'
                         : 'md:col-span-6 lg:col-span-7';
-                      aspectClass = isFirstInPair ? 'aspect-[4/5]' : 'aspect-[16/10]';
-                      staggerClass = isFirstInPair ? 'md:mt-16' : '';
+                      aspectClass = 'aspect-[16/10]';
                     }
 
                     return (
@@ -533,7 +538,6 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
                         index={globalIdx}
                         spanClass={spanClass}
                         aspectClass={aspectClass}
-                        staggerClass={staggerClass}
                         onSelect={onSelectItem}
                         reducedMotion={prefersReducedMotion}
                       />

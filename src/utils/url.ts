@@ -11,6 +11,9 @@ export function isSafeUrl(raw: string, allowEmpty = true): boolean {
   const value = raw.trim();
   if (value === '') return allowEmpty;
   if (/^\/[^/]/.test(value)) return true;
+  if (value.startsWith('data:image/') && value.length <= MAX_FOUNDER_PHOTO_DATA_URL_LENGTH) {
+    return SAFE_RASTER_DATA_URL_RE.test(value);
+  }
   try {
     const parsed = new URL(value);
     return parsed.protocol === 'https:' || parsed.protocol === 'http:';
@@ -57,3 +60,34 @@ export function isValidEmailAddress(raw: string): boolean {
   const value = raw.trim();
   return value.length >= 3 && value.length <= 160 && EMAIL_RE.test(value);
 }
+
+const LEGACY_SAMPLE_VIDEO_HOSTS = [
+  'commondatastorage.googleapis.com/gtv-videos-bucket/sample/',
+  'storage.googleapis.com/gtv-videos-bucket/sample/',
+  'assets.mixkit.co/',
+];
+
+export function getStudioFallbackVideoUrl(hint?: string): string {
+  const h = (hint || '').toLowerCase();
+  if (h.includes('fashion') || h.includes('art-2') || h.includes('escapes')) {
+    return '/videos/noir_fashion.mp4';
+  }
+  if (h.includes('commercial') || h.includes('art-1') || h.includes('blazes')) {
+    return '/videos/paris_pursuit.mp4';
+  }
+  if (h.includes('vfx') || h.includes('cgi') || h.includes('art-4') || h.includes('fun')) {
+    return '/videos/color_suite.mp4';
+  }
+  return '/videos/atelier_stage.mp4';
+}
+
+export function resolveStudioVideoUrl(raw: string, fallbackHint?: string): string {
+  const safe = sanitizeUrl(raw);
+  if (!safe) return '';
+  const lower = safe.toLowerCase();
+  if (LEGACY_SAMPLE_VIDEO_HOSTS.some((host) => lower.includes(host))) {
+    return getStudioFallbackVideoUrl(`${lower} ${fallbackHint || ''}`);
+  }
+  return safe;
+}
+

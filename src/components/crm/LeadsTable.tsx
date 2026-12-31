@@ -25,33 +25,33 @@ export const STATUS_META: Record<
 > = {
   New: {
     label: 'חדש',
-    dotClass: 'bg-[#1A1918]',
-    textClass: 'text-[#1A1918]',
-    borderClass: 'border-[#1A1918]',
+    dotClass: 'bg-[#5E4534]',
+    textClass: 'text-[#5E4534]',
+    borderClass: 'border-[#5E4534]',
   },
   Contacted: {
     label: 'יצירת קשר',
-    dotClass: 'bg-[#4A4641]',
-    textClass: 'text-[#4A4641]',
+    dotClass: 'bg-[#34312D]',
+    textClass: 'text-[#34312D]',
     borderClass: 'border-[#9C948A]',
   },
   'Proposal Sent': {
     label: 'הצעת מחיר',
-    dotClass: 'bg-[#6B655E]',
-    textClass: 'text-[#4A4641]',
+    dotClass: 'bg-[#5A544C]',
+    textClass: 'text-[#34312D]',
     borderClass: 'border-[#B8B0A4]',
   },
   Booked: {
     label: 'נסגר',
-    dotClass: 'bg-[#1A1918]',
-    textClass: 'text-[#1A1918]',
-    borderClass: 'border-[#1A1918]',
+    dotClass: 'bg-[#111110]',
+    textClass: 'text-[#111110]',
+    borderClass: 'border-[#111110]',
   },
   Archived: {
     label: 'ארכיון',
     dotClass: 'bg-[#9C948A]',
-    textClass: 'text-[#7A736A]',
-    borderClass: 'border-[#DED8CE]',
+    textClass: 'text-[#5A544C]',
+    borderClass: 'border-[#D9D2C6]',
   },
 };
 
@@ -135,7 +135,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
       <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-grow">
           <div className="relative w-full sm:max-w-xs">
-            <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#7A736A] z-10 pointer-events-none" />
+            <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#5A544C] z-10 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -146,14 +146,14 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
           </div>
 
           {/* Sharp View Switcher */}
-          <div className="inline-flex border border-[#DED8CE] bg-[#FBF9F6] self-start">
+          <div className="inline-flex border border-[#D9D2C6] bg-[#FCFBF8] self-start shadow-[0_2px_8px_-4px_rgba(17,17,16,0.1)]">
             <button
               type="button"
               onClick={() => setViewMode('table')}
               className={`flex items-center gap-2 px-4 py-2 text-xs font-medium transition-all cursor-pointer ${
                 viewMode === 'table'
-                  ? 'bg-[#1A1918] text-[#F7F5F0]'
-                  : 'text-[#6B655E] hover:text-[#1A1918]'
+                  ? 'bg-[#111110] text-[#FCFBF8]'
+                  : 'text-[#5A544C] hover:text-[#111110]'
               }`}
             >
               <LayoutList className="w-3.5 h-3.5" />
@@ -164,8 +164,8 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
               onClick={() => setViewMode('pipeline')}
               className={`flex items-center gap-2 px-4 py-2 text-xs font-medium transition-all cursor-pointer ${
                 viewMode === 'pipeline'
-                  ? 'bg-[#1A1918] text-[#F7F5F0]'
-                  : 'text-[#6B655E] hover:text-[#1A1918]'
+                  ? 'bg-[#111110] text-[#FCFBF8]'
+                  : 'text-[#5A544C] hover:text-[#111110]'
               }`}
             >
               <Columns3 className="w-3.5 h-3.5" />
@@ -186,17 +186,17 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
       </div>
 
       {/* Hairline Status Filter Tabs */}
-      <div className="flex items-center gap-1 overflow-x-auto scrollbar-none border-b border-[#DED8CE]">
+      <div className="flex items-center gap-1 overflow-x-auto scrollbar-none border-b border-[#D9D2C6]">
         <button
           type="button"
           onClick={() => setStatusFilter('All')}
           className={`px-4 py-3 text-xs font-medium whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
             statusFilter === 'All'
-              ? 'border-[#1A1918] text-[#1A1918]'
-              : 'border-transparent text-[#7A736A] hover:text-[#1A1918]'
+              ? 'border-[#5E4534] text-[#111110]'
+              : 'border-transparent text-[#5A544C] hover:text-[#111110]'
           }`}
         >
-          הכל <span className="font-mono tabular-nums mr-1 text-[#7A736A]">{leads.length}</span>
+          הכל <span className="font-mono tabular-nums mr-1 text-[#5A544C]">{leads.length}</span>
         </button>
         {STATUS_ORDER.map((st) => (
           <button
@@ -205,13 +205,13 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
             onClick={() => setStatusFilter(st)}
             className={`flex items-center gap-2 px-4 py-3 text-xs font-medium whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
               statusFilter === st
-                ? 'border-[#1A1918] text-[#1A1918]'
-                : 'border-transparent text-[#7A736A] hover:text-[#1A1918]'
+                ? 'border-[#5E4534] text-[#111110]'
+                : 'border-transparent text-[#5A544C] hover:text-[#111110]'
             }`}
           >
             <span className={`w-1.5 h-1.5 ${STATUS_META[st].dotClass}`} />
             <span>{STATUS_META[st].label}</span>
-            <span className="font-mono tabular-nums text-[#7A736A]">{countsByStatus[st]}</span>
+            <span className="font-mono tabular-nums text-[#5A544C]">{countsByStatus[st]}</span>
           </button>
         ))}
       </div>
@@ -222,7 +222,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-right border-collapse">
               <thead>
-                <tr className="border-b border-[#DED8CE] bg-[#EFECE6]/70 text-[11px] font-medium text-[#6B655E] tracking-wider">
+                <tr className="border-b border-[#D9D2C6] bg-[#ECE7DE]/75 text-[11px] font-medium text-[#34312D] tracking-wider">
                   <th className="py-3.5 px-5 font-medium">לקוח ואיש קשר</th>
                   <th className="py-3.5 px-5 font-medium">חברה וסוג פרויקט</th>
                   <th className="py-3.5 px-5 font-medium">תקציב</th>
@@ -231,7 +231,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                   <th className="py-3.5 px-5 font-medium text-left">פעולות</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DED8CE] text-sm">
+              <tbody className="divide-y divide-[#D9D2C6] text-sm">
                 {filteredLeads.map((lead) => {
                   const meta = STATUS_META[lead.status];
                   const isConfirming = confirmDeleteId === lead.id;
@@ -239,25 +239,25 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                     <tr
                       key={lead.id}
                       onClick={() => onSelectLead(lead)}
-                      className="hover:bg-[#EFECE6]/50 transition-colors group cursor-pointer"
+                      className="hover:bg-[#ECE7DE]/45 transition-colors group cursor-pointer"
                     >
                       <td className="py-4 px-5">
-                        <strong className="block text-[#1A1918] group-hover:opacity-70 transition-opacity font-medium">
+                        <strong className="block text-[#111110] group-hover:text-[#5E4534] transition-colors font-medium">
                           {lead.name}
                         </strong>
-                        <span className="block text-xs text-[#7A736A] font-mono mt-0.5" dir="ltr">
+                        <span className="block text-xs text-[#5A544C] font-mono mt-0.5" dir="ltr">
                           {lead.email}
                         </span>
                       </td>
                       <td className="py-4 px-5">
-                        <span className="block text-[#1A1918] font-normal">
+                        <span className="block text-[#111110] font-normal">
                           {lead.company || 'לקוח עצמאי'}
                         </span>
-                        <span className="block text-xs text-[#7A736A] mt-0.5">
+                        <span className="block text-xs text-[#5A544C] mt-0.5">
                           {lead.projectType}
                         </span>
                       </td>
-                      <td className="py-4 px-5 text-[#1A1918] font-mono text-xs tabular-nums" dir="ltr">
+                      <td className="py-4 px-5 text-[#111110] font-mono text-xs tabular-nums" dir="ltr">
                         {lead.budget}
                       </td>
                       <td className="py-4 px-5" onClick={(e) => e.stopPropagation()}>
@@ -267,16 +267,16 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                           onChange={(e) =>
                             onUpdateStatus(lead.id, e.target.value as Lead['status'])
                           }
-                          className={`bg-[#F7F5F0] border ${meta.borderClass} ${meta.textClass} px-3 py-1.5 text-xs font-medium focus:outline-none focus:border-[#1A1918] cursor-pointer`}
+                          className={`bg-[#FCFBF8] border ${meta.borderClass} ${meta.textClass} px-3 py-1.5 text-xs font-medium focus:outline-none focus:border-[#5E4534] cursor-pointer`}
                         >
                           {STATUS_ORDER.map((st) => (
-                            <option key={st} value={st} className="bg-[#FBF9F6] text-[#1A1918]">
+                            <option key={st} value={st} className="bg-[#FCFBF8] text-[#111110]">
                               {STATUS_META[st].label}
                             </option>
                           ))}
                         </select>
                       </td>
-                      <td className="py-4 px-5 text-xs text-[#7A736A] font-mono tabular-nums">
+                      <td className="py-4 px-5 text-xs text-[#5A544C] font-mono tabular-nums">
                         {new Date(lead.createdAt).toLocaleDateString('he-IL')}
                       </td>
                       <td className="py-4 px-5 text-left" onClick={(e) => e.stopPropagation()}>
@@ -290,7 +290,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                                   setConfirmDeleteId(null);
                                 }}
                                 aria-label="אשר מחיקת פנייה"
-                                className="h-8 px-3 bg-[#8C2D2D] text-[#F7F5F0] text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer"
+                                className="h-8 px-3 bg-[#6E2B2B] text-[#FCFBF8] text-[11px] font-medium inline-flex items-center gap-1 cursor-pointer"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>מחק</span>
@@ -318,7 +318,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                                 type="button"
                                 onClick={() => setConfirmDeleteId(lead.id)}
                                 aria-label={`מחק את ${lead.name}`}
-                                className="w-8 h-8 border border-[#DED8CE] bg-[#FBF9F6] text-[#6B655E] hover:text-[#8C2D2D] hover:border-[#8C2D2D] inline-flex items-center justify-center cursor-pointer transition-colors"
+                                className="w-8 h-8 border border-[#D9D2C6] bg-[#FCFBF8] text-[#5A544C] hover:text-[#6E2B2B] hover:border-[#6E2B2B] inline-flex items-center justify-center cursor-pointer transition-colors"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -333,8 +333,8 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                   <tr>
                     <td colSpan={6} className="py-20 text-center">
                       <Inbox className="w-6 h-6 text-[#9C948A] mx-auto mb-3" />
-                      <p className="text-sm text-[#1A1918] font-medium">לא נמצאו פניות תואמות</p>
-                      <p className="text-xs text-[#7A736A] mt-1">
+                      <p className="text-sm text-[#111110] font-medium">לא נמצאו פניות תואמות</p>
+                      <p className="text-xs text-[#5A544C] mt-1">
                         נסה לשנות את הסינון או החיפוש. פניות חדשות מהאתר יופיעו כאן בזמן אמת.
                       </p>
                     </td>
@@ -355,12 +355,12 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                 key={stage}
                 className="editorial-surface flex flex-col min-h-[320px] overflow-hidden"
               >
-                <div className="px-4 py-3.5 border-b border-[#DED8CE] bg-[#EFECE6]/70 flex items-center justify-between">
+                <div className="px-4 py-3.5 border-b border-[#D9D2C6] bg-[#ECE7DE]/75 flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className={`w-1.5 h-1.5 ${meta.dotClass}`} />
-                    <span className="text-xs font-medium text-[#1A1918]">{meta.label}</span>
+                    <span className="text-xs font-medium text-[#111110]">{meta.label}</span>
                   </div>
-                  <span className="font-mono text-[11px] text-[#7A736A] tabular-nums">
+                  <span className="font-mono text-[11px] text-[#5A544C] tabular-nums">
                     {stageLeads.length}
                   </span>
                 </div>
@@ -371,26 +371,26 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                       key={lead.id}
                       type="button"
                       onClick={() => onSelectLead(lead)}
-                      className="w-full text-right p-4 bg-[#F7F5F0] border border-[#DED8CE] hover:border-[#1A1918] transition-colors space-y-2.5 cursor-pointer group"
+                      className="w-full text-right p-4 editorial-depth-card space-y-2.5 cursor-pointer group"
                     >
                       <div className="space-y-0.5">
-                        <p className="text-sm font-medium text-[#1A1918] group-hover:opacity-75 transition-opacity truncate">
+                        <p className="text-sm font-medium text-[#111110] group-hover:text-[#5E4534] transition-colors truncate">
                           {lead.name}
                         </p>
-                        <p className="text-xs text-[#6B655E] truncate">
+                        <p className="text-xs text-[#5A544C] truncate">
                           {lead.company || 'לקוח עצמאי'}
                         </p>
                       </div>
-                      <div className="pt-2 border-t border-[#DED8CE] flex items-center justify-between gap-2 text-[11px]">
-                        <span className="text-[#4A4641] truncate">{lead.projectType}</span>
-                        <span className="font-mono text-[#1A1918] tabular-nums shrink-0" dir="ltr">
+                      <div className="pt-2 border-t border-[#D9D2C6] flex items-center justify-between gap-2 text-[11px]">
+                        <span className="text-[#34312D] truncate">{lead.projectType}</span>
+                        <span className="font-mono text-[#111110] tabular-nums shrink-0" dir="ltr">
                           {lead.budget}
                         </span>
                       </div>
                     </button>
                   ))}
                   {stageLeads.length === 0 && (
-                    <div className="h-24 flex items-center justify-center border border-dashed border-[#DED8CE] text-[11px] text-[#7A736A]">
+                    <div className="h-24 flex items-center justify-center border border-dashed border-[#D9D2C6] text-[11px] text-[#5A544C]">
                       אין פניות בשלב זה
                     </div>
                   )}

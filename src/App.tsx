@@ -519,7 +519,7 @@ function AppRoutes() {
       title: itemData.title.trim().slice(0, 160),
       client: itemData.client.trim().slice(0, 140),
       category: itemData.category,
-      thumbnailUrl: itemData.thumbnailUrl.trim().slice(0, 800),
+      thumbnailUrl: itemData.thumbnailUrl.trim().slice(0, 220000),
       videoUrl: (itemData.videoUrl || '').trim().slice(0, 800),
       duration: itemData.duration.trim().slice(0, 20),
       year: itemData.year.trim().slice(0, 10),
@@ -722,7 +722,7 @@ function AppRoutes() {
     <MotionConfig reducedMotion="user">
       <div
         id="top"
-        className="relative min-h-screen bg-[#F7F5F0] text-[#1A1918] flex flex-col selection:bg-[#1A1918] selection:text-[#F7F5F0] font-sans"
+        className="relative min-h-screen bg-[#F5F2EC] text-[#111110] flex flex-col selection:bg-[#5E4534] selection:text-[#FCFBF8] font-sans"
         dir="rtl"
       >
         <ScrollToTop />

@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { Upload, X, Link2, Loader2, Image as ImageIcon } from 'lucide-react';
-import { isSafeBrandImageSrc, sanitizeBrandImageSrc } from '../../utils/url';
+import { isSafeBrandImageSrc, sanitizeBrandImageSrc, isSafeUrl } from '../../utils/url';
+import { auth } from '../../lib/firebase';
 
 const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 const MAX_RAW_FILE_BYTES = 10 * 1024 * 1024; // 10 MB before compression
@@ -12,7 +13,7 @@ interface ImageUploadFieldProps {
   onChange: (nextValue: string) => void;
   maxDimension: number;
   maxDataUrlLength: number;
-  aspect: 'square' | 'portrait';
+  aspect: 'square' | 'portrait' | 'video';
   preserveAlpha?: boolean;
 }
 
@@ -74,7 +75,7 @@ async function compressImageToDataUrl(
     for (const mime of mimeCandidates) {
       ctx.clearRect(0, 0, targetW, targetH);
       if (mime === 'image/jpeg') {
-        ctx.fillStyle = '#F7F5F0';
+        ctx.fillStyle = '#F5F2EC';
         ctx.fillRect(0, 0, targetW, targetH);
       }
       ctx.drawImage(img, 0, 0, targetW, targetH);
@@ -136,6 +137,32 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
 
     setProcessing(true);
     try {
+      // Attempt server upload first for authenticated staff
+      const token = await auth.currentUser?.getIdToken();
+      if (token) {
+        try {
+          const resp = await fetch('/api/media/upload', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': file.type,
+            },
+            body: file,
+          });
+          if (resp.ok) {
+            const json = (await resp.json()) as { url?: string };
+            if (json.url && isSafeUrl(json.url, false)) {
+              onChange(json.url);
+              setShowUrlInput(false);
+              setProcessing(false);
+              return;
+            }
+          }
+        } catch {
+          // Graceful fallback to client compression
+        }
+      }
+
       const dataUrl = await compressImageToDataUrl(
         file,
         maxDimension,
@@ -162,19 +189,24 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
     void handleFile(file);
   };
 
-  const thumbSize = aspect === 'square' ? 'w-20 h-20' : 'w-20 h-24';
+  const thumbSize =
+    aspect === 'square'
+      ? 'w-20 h-20'
+      : aspect === 'video'
+      ? 'w-32 h-20 sm:w-40 sm:h-24'
+      : 'w-20 h-24';
 
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
-        <label className="text-[11px] font-medium text-[#6B655E]">{label}</label>
+        <label className="text-[11px] font-medium text-[#34312D]">{label}</label>
         <button
           type="button"
           onClick={() => {
             setError(null);
             setShowUrlInput((s) => !s);
           }}
-          className="inline-flex items-center gap-1 text-[11px] text-[#7A736A] hover:text-[#1A1918] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 text-[11px] text-[#5A544C] hover:text-[#5E4534] transition-colors cursor-pointer"
         >
           <Link2 className="w-3 h-3" />
           <span>{showUrlInput ? 'הסתר קישור' : 'או קישור HTTPS'}</span>
@@ -190,8 +222,8 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
         onDrop={handleDrop}
         className={`relative border border-dashed p-3.5 transition-all flex items-center gap-4 ${
           dragging
-            ? 'border-[#1A1918] bg-[#EFECE6]'
-            : 'border-[#DED8CE] bg-[#F7F5F0] hover:border-[#9C948A]'
+            ? 'border-[#5E4534] bg-[#ECE7DE]'
+            : 'border-[#D9D2C6] bg-[#FCFBF8] hover:border-[#5E4534]/50'
         }`}
       >
         <input
@@ -204,10 +236,10 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
 
         {/* Thumbnail Preview */}
         <div
-          className={`${thumbSize} shrink-0 border border-[#DED8CE] bg-[#EFECE6] overflow-hidden flex items-center justify-center`}
+          className={`${thumbSize} shrink-0 border border-[#D9D2C6] bg-[#ECE7DE] overflow-hidden flex items-center justify-center`}
         >
           {processing ? (
-            <Loader2 className="w-5 h-5 text-[#1A1918] animate-spin" />
+            <Loader2 className="w-5 h-5 text-[#5E4534] animate-spin" />
           ) : previewUrl ? (
             <img
               src={previewUrl}
@@ -218,7 +250,7 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
               }`}
             />
           ) : (
-            <ImageIcon className="w-5 h-5 text-[#9C948A]" />
+            <ImageIcon className="w-5 h-5 text-[#5A544C]" />
           )}
         </div>
 
@@ -243,7 +275,7 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
                   onChange('');
                 }}
                 aria-label="הסר תמונה"
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-[11px] font-medium text-[#7A736A] hover:text-[#8C2D2D] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-[11px] font-medium text-[#5A544C] hover:text-[#6E2B2B] transition-colors cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
                 <span>הסר</span>
@@ -251,7 +283,7 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
             )}
           </div>
 
-          <p className="text-[11px] text-[#7A736A] leading-snug">
+          <p className="text-[11px] text-[#5A544C] leading-snug">
             {processing
               ? 'דוחס ומאבטח את התמונה...'
               : isUploadedDataUrl
@@ -276,7 +308,7 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
       )}
 
       {error && (
-        <p role="alert" className="text-[11px] text-[#8C2D2D]">
+        <p role="alert" className="text-[11px] text-[#6E2B2B]">
           {error}
         </p>
       )}

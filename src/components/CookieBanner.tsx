@@ -32,31 +32,31 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({ onOpenPrivacy }) => 
   return (
     <aside
       aria-label="הודעת פרטיות ועוגיות"
-      className="fixed bottom-4 right-4 left-20 md:left-auto md:bottom-6 md:right-6 md:max-w-sm z-40 bg-[#FBF9F6] text-[#1A1918] border border-[#DED8CE] p-5"
+      className="fixed bottom-4 right-4 left-20 md:left-auto md:bottom-6 md:right-6 md:max-w-sm z-40 editorial-depth-card text-[#111110] p-5"
       dir="rtl"
     >
       <div className="space-y-4 text-right">
         <div className="space-y-1">
-          <h4 className="font-serif-editorial font-medium text-[#1A1918] text-base leading-tight">
+          <h4 className="font-serif-editorial font-medium text-[#111110] text-base leading-tight">
             פרטיות ועוגיות
           </h4>
-          <p className="text-xs text-[#6B655E] leading-relaxed">
+          <p className="text-xs text-[#34312D] leading-relaxed">
             אנו משתמשים בעוגיות חיוניות להבטחת תפעול תקין וחוויית צפייה חלקה.
           </p>
         </div>
 
-        <div className="flex items-center justify-between gap-4 pt-1 border-t border-[#DED8CE]">
+        <div className="flex items-center justify-between gap-4 pt-2 border-t border-[#D9D2C6]">
           <button
             type="button"
             onClick={onOpenPrivacy}
-            className="text-xs text-[#6B655E] hover:text-[#1A1918] transition-colors cursor-pointer"
+            className="text-xs text-[#5A544C] hover:text-[#111110] transition-colors cursor-pointer"
           >
             מדיניות פרטיות
           </button>
           <button
             type="button"
             onClick={handleAccept}
-            className="editorial-link-action text-xs font-medium text-[#1A1918] cursor-pointer"
+            className="editorial-link-action text-xs font-medium text-[#111110] cursor-pointer"
           >
             אישור
           </button>

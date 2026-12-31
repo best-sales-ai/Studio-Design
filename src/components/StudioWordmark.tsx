@@ -49,21 +49,21 @@ export const StudioWordmark: React.FC<StudioWordmarkProps> = ({
   const [primary, ...rest] = lines;
   const hasLatin = /[A-Za-z]/.test(name);
 
-  const primaryColor = tone === 'light' ? 'text-[#F7F5F0]' : 'text-[#1A1918]';
-  const secondaryColor = tone === 'light' ? 'text-[#E5DFD5]/90' : 'text-[#6B655E]';
+  const primaryColor = tone === 'light' ? 'text-[#FCFBF8]' : 'text-[#111110]';
+  const secondaryColor = tone === 'light' ? 'text-[#E8E2D8]/90' : 'text-[#5A544C]';
 
   const primaryDefaults: Record<NonNullable<StudioWordmarkProps['size']>, string> = {
     splash: `font-serif-editorial text-4xl sm:text-5xl md:text-6xl font-medium tracking-[0.08em] leading-[1.08] ${primaryColor}`,
-    navbar: `font-serif-editorial text-lg sm:text-xl font-medium tracking-[0.08em] leading-none transition-colors duration-300 ${primaryColor}`,
-    footer: `font-serif-editorial text-2xl sm:text-3xl font-medium tracking-[0.07em] leading-tight ${primaryColor}`,
+    navbar: `font-serif-editorial text-lg sm:text-xl font-medium tracking-[0.07em] leading-none transition-colors duration-300 ${primaryColor}`,
+    footer: `font-serif-editorial text-2xl sm:text-3xl font-medium tracking-[0.06em] leading-tight ${primaryColor}`,
     crm: `font-serif-editorial text-base font-medium tracking-[0.06em] leading-none ${primaryColor}`,
   };
 
   const secondaryDefaults: Record<NonNullable<StudioWordmarkProps['size']>, string> = {
     splash: `font-serif-editorial text-sm sm:text-base font-normal tracking-[0.28em] uppercase leading-tight mt-2.5 ${secondaryColor}`,
-    navbar: `text-[9px] sm:text-[10px] font-normal tracking-[0.24em] uppercase leading-none mt-1 transition-colors duration-300 ${secondaryColor}`,
-    footer: `text-[10px] sm:text-[11px] font-normal tracking-[0.24em] uppercase leading-tight mt-1.5 ${secondaryColor}`,
-    crm: `text-[9px] font-normal tracking-[0.18em] uppercase leading-none mt-1 ${secondaryColor}`,
+    navbar: `text-[9px] sm:text-[10px] font-medium tracking-[0.24em] uppercase leading-none mt-1 transition-colors duration-300 ${secondaryColor}`,
+    footer: `text-[10px] sm:text-[11px] font-medium tracking-[0.24em] uppercase leading-tight mt-1.5 ${secondaryColor}`,
+    crm: `text-[9px] font-medium tracking-[0.18em] uppercase leading-none mt-1 ${secondaryColor}`,
   };
 
   const wrapRule = size === 'splash' ? 'max-w-full' : 'whitespace-nowrap';

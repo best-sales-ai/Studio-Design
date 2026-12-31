@@ -26,15 +26,15 @@ export class ErrorBoundary extends React.Component<
     if (this.state.hasError) {
       return (
         <div
-          className="min-h-[60vh] bg-[#F7F5F0] text-[#1A1918] flex items-center justify-center p-6 text-center"
+          className="min-h-[60vh] bg-[#F5F2EC] text-[#111110] flex items-center justify-center p-6 text-center"
           dir="rtl"
         >
-          <div className="max-w-md w-full editorial-surface p-8 space-y-5 overflow-hidden">
-            <AlertTriangle className="w-7 h-7 text-[#8C2D2D] mx-auto" />
-            <h2 className="font-serif-editorial text-2xl font-medium text-[#1A1918]">
+          <div className="max-w-md w-full editorial-depth-card p-8 space-y-5 overflow-hidden">
+            <AlertTriangle className="w-7 h-7 text-[#6E2B2B] mx-auto" />
+            <h2 className="font-serif-editorial text-2xl font-medium text-[#111110]">
               אירעה שגיאה בטעינת המערכת
             </h2>
-            <p className="text-xs text-[#6B655E] leading-relaxed">
+            <p className="text-xs text-[#5A544C] leading-relaxed">
               לא ניתן היה להשלים את הפעולה. נסה לרענן את המסך או לוודא שהחשבון שלך מורשה.
             </p>
             <button

@@ -49,24 +49,24 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
 
   return (
     <main
-      className="flex-grow min-h-[100dvh] bg-[#F7F5F0] text-[#1A1918] flex items-center justify-center p-6"
+      className="flex-grow min-h-[100dvh] bg-[#F5F2EC] text-[#111110] flex items-center justify-center p-6"
       dir="rtl"
     >
-      <div className="relative w-full max-w-md editorial-surface overflow-hidden">
+      <div className="relative w-full max-w-md editorial-depth-card overflow-hidden">
         <div className="p-8 sm:p-10 space-y-8 text-center">
           <div className="space-y-4">
-            <div className="w-11 h-11 border border-[#DED8CE] bg-[#EFECE6] mx-auto flex items-center justify-center text-[#1A1918]">
+            <div className="w-11 h-11 border border-[#D9D2C6] bg-[#ECE7DE] mx-auto flex items-center justify-center text-[#5E4534]">
               <Lock className="w-4 h-4" />
             </div>
             <div className="space-y-1.5">
-              <p className="font-mono text-[10px] tracking-[0.22em] text-[#7A736A] uppercase" dir="ltr">
+              <p className="font-mono text-[10px] tracking-[0.22em] text-[#5E4534] uppercase" dir="ltr">
                 MAISON M · GOOGLE AUTH
               </p>
-              <h2 className="font-serif-editorial text-3xl font-medium text-[#1A1918] leading-tight">
+              <h2 className="font-serif-editorial text-3xl font-medium text-[#111110] leading-tight">
                 כניסת מנהלים
               </h2>
             </div>
-            <p className="text-xs text-[#6B655E] leading-relaxed max-w-xs mx-auto">
+            <p className="text-xs text-[#5A544C] leading-relaxed max-w-xs mx-auto">
               הגישה למערכת הניהול מותרת לחשבונות Google מאומתים ומורשים בלבד.
             </p>
           </div>
@@ -74,9 +74,9 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
           {displayError && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 p-3.5 bg-[#F2E6E6] border border-[#8C2D2D]/35 text-right text-xs text-[#5C1A1A] leading-relaxed"
+              className="flex items-start gap-2.5 p-3.5 bg-[#F4EBE9] border border-[#6E2B2B]/30 text-right text-xs text-[#4F1E1E] leading-relaxed"
             >
-              <AlertCircle className="w-4 h-4 text-[#8C2D2D] shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-[#6E2B2B] shrink-0 mt-0.5" />
               <span>{displayError}</span>
             </div>
           )}
@@ -117,11 +117,11 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
             )}
           </button>
 
-          <div className="pt-5 border-t border-[#DED8CE]">
+          <div className="pt-5 border-t border-[#D9D2C6]">
             <button
               type="button"
               onClick={onBackToWebsite}
-              className="editorial-link-action text-xs font-medium text-[#6B655E] hover:text-[#1A1918] inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
+              className="editorial-link-action text-xs font-medium text-[#5A544C] hover:text-[#5E4534] inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#5E4534]"
             >
               <Globe className="w-3.5 h-3.5" />
               <span>חזרה לאתר הראשי</span>
