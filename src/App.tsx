@@ -12,8 +12,8 @@ import { CookieBanner } from './components/CookieBanner';
 import { PrivacyModal } from './components/PrivacyModal';
 import { AdminLogin } from './components/crm/AdminLogin';
 import { CrmDashboard } from './components/crm/CrmDashboard';
-import { GalleryItem, Lead, StudioProfile, Testimonial } from './types';
-import { INITIAL_GALLERY_ITEMS, INITIAL_LEADS, INITIAL_STUDIO_PROFILE, TESTIMONIALS } from './data/initialData';
+import { GalleryItem, Lead, StudioProfile, TeamMemberAuthority, AdminRole, Testimonial } from './types';
+import { INITIAL_GALLERY_ITEMS, INITIAL_LEADS, INITIAL_STUDIO_PROFILE, INITIAL_TEAM_MEMBERS, TESTIMONIALS } from './data/initialData';
 
 export default function App() {
   const [activeView, setActiveView] = useState<'website' | 'crm'>('website');
@@ -25,6 +25,12 @@ export default function App() {
   const [studioProfile, setStudioProfile] = useState<StudioProfile>(() => {
     const saved = localStorage.getItem('lumen_motion_profile');
     return saved ? JSON.parse(saved) : INITIAL_STUDIO_PROFILE;
+  });
+
+  // Persistent team members / authorities state
+  const [teamMembers, setTeamMembers] = useState<TeamMemberAuthority[]>(() => {
+    const saved = localStorage.getItem('lumen_motion_team');
+    return saved ? JSON.parse(saved) : INITIAL_TEAM_MEMBERS;
   });
 
   // Persistent gallery items state
@@ -44,6 +50,10 @@ export default function App() {
   }, [studioProfile]);
 
   useEffect(() => {
+    localStorage.setItem('lumen_motion_team', JSON.stringify(teamMembers));
+  }, [teamMembers]);
+
+  useEffect(() => {
     localStorage.setItem('lumen_motion_gallery', JSON.stringify(galleryItems));
   }, [galleryItems]);
 
@@ -51,7 +61,7 @@ export default function App() {
     localStorage.setItem('lumen_motion_leads', JSON.stringify(leads));
   }, [leads]);
 
-  const handleAdminLoginSuccess = () => {
+  const handleAdminLoginSuccess = (email: string, name: string) => {
     setAdminAuthenticated(true);
     sessionStorage.setItem('lumen_admin_auth', 'true');
     setActiveView('crm');
@@ -132,6 +142,24 @@ export default function App() {
     setStudioProfile(updated);
   };
 
+  // Team Authorities handlers
+  const handleAddTeamMember = (memberData: Omit<TeamMemberAuthority, 'id' | 'lastLogin'>) => {
+    const newMember: TeamMemberAuthority = {
+      ...memberData,
+      id: `tm-${Date.now()}`,
+      lastLogin: 'טרם התחבר'
+    };
+    setTeamMembers(prev => [...prev, newMember]);
+  };
+
+  const handleUpdateTeamRole = (memberId: string, role: AdminRole) => {
+    setTeamMembers(prev => prev.map(m => m.id === memberId ? { ...m, role } : m));
+  };
+
+  const handleDeleteTeamMember = (memberId: string) => {
+    setTeamMembers(prev => prev.filter(m => m.id !== memberId));
+  };
+
   return (
     <div className="min-h-screen bg-[#0b0f19] text-slate-100 flex flex-col selection:bg-amber-500 selection:text-slate-950 font-sans" dir="rtl">
       <Navbar
@@ -167,7 +195,6 @@ export default function App() {
               if (adminAuthenticated) {
                 setActiveView('crm');
               } else {
-                // Open login modal via view switch
                 setActiveView('crm');
               }
             }}
@@ -195,6 +222,7 @@ export default function App() {
               leads={leads}
               galleryItems={galleryItems}
               studioProfile={studioProfile}
+              teamMembers={teamMembers}
               onSelectLead={(lead) => {}}
               onDeleteLead={handleDeleteLead}
               onUpdateLeadStatus={handleUpdateLeadStatus}
@@ -203,6 +231,9 @@ export default function App() {
               onDeleteGalleryItem={handleDeleteGalleryItem}
               onToggleGalleryFeatured={handleToggleGalleryFeatured}
               onSaveStudioProfile={handleSaveStudioProfile}
+              onAddTeamMember={handleAddTeamMember}
+              onUpdateTeamRole={handleUpdateTeamRole}
+              onDeleteTeamMember={handleDeleteTeamMember}
             />
           </div>
         )

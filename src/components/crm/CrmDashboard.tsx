@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { Users, Film, DollarSign, TrendingUp, Sparkles, UserCheck } from 'lucide-react';
-import { Lead, GalleryItem, StudioProfile } from '../../types';
+import { Users, Film, DollarSign, TrendingUp, Sparkles, UserCheck, Shield } from 'lucide-react';
+import { Lead, GalleryItem, StudioProfile, TeamMemberAuthority, AdminRole } from '../../types';
 import { LeadsTable } from './LeadsTable';
 import { GalleryManager } from './GalleryManager';
 import { StudioProfileManager } from './StudioProfileManager';
+import { RolesManager } from './RolesManager';
 import { LeadDetailModal } from './LeadDetailModal';
 import { AddEditGalleryModal } from './AddEditGalleryModal';
 
@@ -11,6 +12,7 @@ interface CrmDashboardProps {
   leads: Lead[];
   galleryItems: GalleryItem[];
   studioProfile: StudioProfile;
+  teamMembers: TeamMemberAuthority[];
   onSelectLead: (lead: Lead) => void;
   onDeleteLead: (leadId: string) => void;
   onUpdateLeadStatus: (leadId: string, status: Lead['status']) => void;
@@ -19,12 +21,16 @@ interface CrmDashboardProps {
   onDeleteGalleryItem: (itemId: string) => void;
   onToggleGalleryFeatured: (itemId: string) => void;
   onSaveStudioProfile: (profile: StudioProfile) => void;
+  onAddTeamMember: (member: Omit<TeamMemberAuthority, 'id' | 'lastLogin'>) => void;
+  onUpdateTeamRole: (memberId: string, role: AdminRole) => void;
+  onDeleteTeamMember: (memberId: string) => void;
 }
 
 export const CrmDashboard: React.FC<CrmDashboardProps> = ({
   leads,
   galleryItems,
   studioProfile,
+  teamMembers,
   onSelectLead,
   onDeleteLead,
   onUpdateLeadStatus,
@@ -33,8 +39,11 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
   onDeleteGalleryItem,
   onToggleGalleryFeatured,
   onSaveStudioProfile,
+  onAddTeamMember,
+  onUpdateTeamRole,
+  onDeleteTeamMember,
 }) => {
-  const [activeTab, setActiveTab] = useState<'leads' | 'cms' | 'profile'>('leads');
+  const [activeTab, setActiveTab] = useState<'leads' | 'cms' | 'profile' | 'roles'>('leads');
   const [selectedLeadForModal, setSelectedLeadForModal] = useState<Lead | null>(null);
   
   // Gallery CMS Modal state
@@ -61,15 +70,15 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
               לוח בקרה ניהולי
             </h1>
             <p className="text-slate-400 text-sm">
-              ניהול פניות לקוחות, עדכון גלריית היצירות, ועריכת פרופיל המותג, לוגו וסלוגן.
+              ניהול פניות לקוחות, גלריית יצירות, פרופיל המותג, והרשאות Google וגישת צוות.
             </p>
           </div>
 
           {/* Navigation tabs */}
-          <div className="flex items-center gap-2 bg-white/5 p-1.5 rounded-2xl border border-white/10 shrink-0">
+          <div className="flex items-center gap-2 bg-white/5 p-1.5 rounded-2xl border border-white/10 shrink-0 overflow-x-auto">
             <button
               onClick={() => setActiveTab('leads')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap ${
                 activeTab === 'leads'
                   ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
                   : 'text-slate-300 hover:text-white'
@@ -85,7 +94,7 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('cms')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap ${
                 activeTab === 'cms'
                   ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
                   : 'text-slate-300 hover:text-white'
@@ -96,7 +105,7 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('profile')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap ${
                 activeTab === 'profile'
                   ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
                   : 'text-slate-300 hover:text-white'
@@ -104,6 +113,17 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
             >
               <UserCheck className="w-4 h-4" />
               <span>פרופיל ומותג</span>
+            </button>
+            <button
+              onClick={() => setActiveTab('roles')}
+              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap ${
+                activeTab === 'roles'
+                  ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              <Shield className="w-4 h-4" />
+              <span>הרשאות ו-Google</span>
             </button>
           </div>
         </div>
@@ -187,6 +207,15 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
           <StudioProfileManager
             profile={studioProfile}
             onSaveProfile={onSaveStudioProfile}
+          />
+        )}
+
+        {activeTab === 'roles' && (
+          <RolesManager
+            teamMembers={teamMembers}
+            onAddMember={onAddTeamMember}
+            onUpdateRole={onUpdateTeamRole}
+            onDeleteMember={onDeleteTeamMember}
           />
         )}
 

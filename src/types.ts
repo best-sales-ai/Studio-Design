@@ -40,6 +40,17 @@ export interface StudioProfile {
   phone: string;
 }
 
+export type AdminRole = 'Super Admin' | 'Studio Producer' | 'Content Curator';
+
+export interface TeamMemberAuthority {
+  id: string;
+  email: string;
+  name: string;
+  role: AdminRole;
+  status: 'Active' | 'Pending';
+  lastLogin: string;
+}
+
 export interface Testimonial {
   id: string;
   quote: string;

@@ -1,16 +1,43 @@
-import { GalleryItem, Lead, StudioProfile, Testimonial } from '../types';
+import { GalleryItem, Lead, StudioProfile, TeamMemberAuthority, Testimonial } from '../types';
 
 export const INITIAL_STUDIO_PROFILE: StudioProfile = {
   studioName: 'LUMEN & MOTION',
   logoUrl: '',
-  founderName: 'אלנה רוסטובה',
-  founderTitle: 'מייסדת ובמאית קריאייטיב ראשית',
-  founderPhotoUrl: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop',
+  founderName: 'שי דיין',
+  founderTitle: 'מייסד ובעלים (Super Admin)',
+  founderPhotoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=800&auto=format&fit=crop',
   slogan: 'היכן שאור פוגש נשמה קולנועית.',
   bio: 'סטודיו מוביל להפקות וידאו ומעבדת אמנות חזותית המשלבת קמפיינים מסחריים, טכנולוגיית אולפן וירטואלי ובימוי קולנועי ללא פשרות.',
-  email: 'contact@lumenmotion.studio',
+  email: 'shay.etl.dayan@gmail.com',
   phone: '+972-3-5550192'
 };
+
+export const INITIAL_TEAM_MEMBERS: TeamMemberAuthority[] = [
+  {
+    id: 'tm-1',
+    email: 'shay.etl.dayan@gmail.com',
+    name: 'שי דיין',
+    role: 'Super Admin',
+    status: 'Active',
+    lastLogin: 'היום, 03:30'
+  },
+  {
+    id: 'tm-2',
+    email: 'elena@lumenmotion.studio',
+    name: 'אלנה רוסטובה',
+    role: 'Studio Producer',
+    status: 'Active',
+    lastLogin: 'אתמול, 18:40'
+  },
+  {
+    id: 'tm-3',
+    email: 'aria@lumenmotion.studio',
+    name: 'אריה צ׳ן',
+    role: 'Content Curator',
+    status: 'Active',
+    lastLogin: 'לפני יומיים'
+  }
+];
 
 export const INITIAL_GALLERY_ITEMS: GalleryItem[] = [
   {
@@ -42,36 +69,6 @@ export const INITIAL_GALLERY_ITEMS: GalleryItem[] = [
     featured: true,
     director: 'מרקוס ואנס',
     tags: ['מדע בדיוני', 'עיצוב כותרת', 'אטמוספרי', 'VFX']
-  },
-  {
-    id: 'art-3',
-    title: 'מטמורפוזה במשי',
-    client: 'בית האופנה נואר פריז',
-    category: 'Fashion',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1600&auto=format&fit=crop',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-    duration: '02:10',
-    year: '2025',
-    description: 'סרטון קולקציית סתיו-חורף עילית החוקר טקסטואורות נוזליות.',
-    awards: ['פסטיבל סרטי האופנה ברלין - הבימוי הטוב ביותר'],
-    featured: true,
-    director: 'אריה צ׳ן',
-    tags: ['אופנה', 'CGI', 'יוקרה', 'מינימליסטי']
-  },
-  {
-    id: 'art-4',
-    title: 'פולסאר ניאון / המנון סייבר',
-    client: 'סוני מיוזיק / קיילן',
-    category: 'Music Video',
-    thumbnailUrl: 'https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=1600&auto=format&fit=crop',
-    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-    duration: '03:45',
-    year: '2025',
-    description: 'מסע ויזואלי סייברפאנקי דיסטופי המשלב סביבות LED מגיבות.',
-    awards: ['פרסי הקליפים הבריטיים - אפקטים ויזואליים מובילים'],
-    featured: false,
-    director: 'ג׳וליאן ואנס',
-    tags: ['קליפ מוזיקה', 'סייברפאנק', 'VFX']
   }
 ];
 
@@ -93,7 +90,7 @@ export const INITIAL_LEADS: Lead[] = [
   }
 ];
 
-export const TESTIMONIALS: Testimonial[] = [
+export const TESTIMONIALS = [
   {
     id: 't-1',
     quote: 'LUMEN & MOTION לא רק הפיקו עבורנו פרסומת; הם הגדירו מחדש את כל היקום הויזואלי של המותג שלנו.',
