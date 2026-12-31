@@ -1,14 +1,14 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowLeft, Instagram, Twitter, Youtube, Linkedin, Lock } from 'lucide-react';
 import { StudioProfile } from '../types';
 
 interface FooterProps {
   studioProfile: StudioProfile;
   onOpenPrivacy: (type: 'privacy' | 'terms') => void;
-  onOpenAdmin: () => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ studioProfile, onOpenPrivacy, onOpenAdmin }) => {
+export const Footer: React.FC<FooterProps> = ({ studioProfile, onOpenPrivacy }) => {
   const [newsletterEmail, setNewsletterEmail] = React.useState('');
   const [subscribed, setSubscribed] = React.useState(false);
 
@@ -61,12 +61,13 @@ export const Footer: React.FC<FooterProps> = ({ studioProfile, onOpenPrivacy, on
           {/* Navigation (2 cols) */}
           <div className="md:col-span-2 space-y-4">
             <h4 className="font-heading font-bold text-white text-xs tracking-wider">ניווט</h4>
-            <ul className="space-y-3 text-sm text-neutral-400">
-              <li><a href="#acts" className="hover:text-[#D4AF37] transition-colors">רצף סצנות</a></li>
-              <li><a href="#showreel" className="hover:text-[#D4AF37] transition-colors">שואוריל</a></li>
-              <li><a href="#gallery" className="hover:text-[#D4AF37] transition-colors">ארכיון סרטים</a></li>
-              <li><a href="#studio" className="hover:text-[#D4AF37] transition-colors">הסטודיו</a></li>
-              <li><a href="#services" className="hover:text-[#D4AF37] transition-colors">יכולות</a></li>
+            <ul className="space-y-3 text-sm text-neutral-300/80">
+              <li><Link to="/" className="hover:text-[#D4AF37] transition-colors">עמוד הבית</Link></li>
+              <li><Link to="/scenes" className="hover:text-[#D4AF37] transition-colors">רצף סצנות</Link></li>
+              <li><Link to="/showreel" className="hover:text-[#D4AF37] transition-colors">שואוריל</Link></li>
+              <li><Link to="/gallery" className="hover:text-[#D4AF37] transition-colors">ארכיון סרטים</Link></li>
+              <li><Link to="/studio" className="hover:text-[#D4AF37] transition-colors">הסטודיו</Link></li>
+              <li><Link to="/services" className="hover:text-[#D4AF37] transition-colors">יכולות</Link></li>
             </ul>
           </div>
 
@@ -131,14 +132,14 @@ export const Footer: React.FC<FooterProps> = ({ studioProfile, onOpenPrivacy, on
               תנאי שימוש
             </button>
             <span className="text-[#D4AF37] font-medium">WCAG 2.1</span>
-            <button
-              onClick={onOpenAdmin}
-              className="flex items-center gap-1.5 text-neutral-500 hover:text-[#D4AF37] transition-colors cursor-pointer"
+            <Link
+              to="/crm"
+              className="flex items-center gap-1.5 text-neutral-400 hover:text-[#D4AF37] transition-colors"
               title="כניסת מנהלים"
             >
               <Lock className="w-3.5 h-3.5" />
               <span>כניסת מנהלים</span>
-            </button>
+            </Link>
           </div>
         </div>
       </div>

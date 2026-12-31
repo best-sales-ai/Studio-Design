@@ -412,7 +412,9 @@ export const Hero: React.FC<HeroProps> = ({
 
             <button
               onClick={() => {
-                const el = document.getElementById('acts');
+                const el =
+                  document.getElementById('acts') ||
+                  document.getElementById('home-directory');
                 if (el) el.scrollIntoView({ behavior: 'smooth' });
               }}
               className="hidden md:flex items-center gap-2.5 text-xs text-neutral-300 hover:text-[#D4AF37] transition-colors shrink-0 cursor-pointer"

@@ -1,4 +1,13 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import {
+  HashRouter,
+  Routes,
+  Route,
+  Navigate,
+  Outlet,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import { onAuthStateChanged, signOut, User } from 'firebase/auth';
 import {
@@ -16,7 +25,6 @@ import {
   serverTimestamp,
   Timestamp,
 } from 'firebase/firestore';
-import { LogOut } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ShowreelStage } from './components/ShowreelStage';
@@ -31,8 +39,10 @@ import { AccessibilityWidget } from './components/AccessibilityWidget';
 import { CookieBanner } from './components/CookieBanner';
 import { PrivacyModal } from './components/PrivacyModal';
 import { AdminLogin } from './components/crm/AdminLogin';
+import { CrmNavbar } from './components/crm/CrmNavbar';
 import { CrmDashboard } from './components/crm/CrmDashboard';
 import { ErrorBoundary } from './components/crm/ErrorBoundary';
+import { HomeDirectory } from './components/HomeDirectory';
 import { ScrollProgressRail, EditorialMarquee, LiquidGlassBackdrop } from './components/MotionPrimitives';
 import {
   GalleryItem,
@@ -68,8 +78,40 @@ function makeDocId(prefix: string): string {
   return `${prefix}-${Date.now()}-${rand}`;
 }
 
-export default function App() {
-  const [activeView, setActiveView] = useState<'website' | 'crm'>('website');
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [pathname]);
+  return null;
+}
+
+interface PublicLayoutProps {
+  studioProfile: StudioProfile;
+  onOpenBooking: () => void;
+  onOpenPrivacy: (type: 'privacy' | 'terms') => void;
+}
+
+const PublicLayout: React.FC<PublicLayoutProps> = ({
+  studioProfile,
+  onOpenBooking,
+  onOpenPrivacy,
+}) => (
+  <>
+    <ScrollProgressRail />
+    <Navbar studioProfile={studioProfile} onOpenBooking={onOpenBooking} />
+    <main className="flex-grow flex flex-col">
+      <Outlet />
+      <Footer studioProfile={studioProfile} onOpenPrivacy={onOpenPrivacy} />
+    </main>
+    <CookieBanner onOpenPrivacy={() => onOpenPrivacy('privacy')} />
+  </>
+);
+
+function AppRoutes() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isCrmRoute = location.pathname.startsWith('/crm');
 
   // Firebase Auth & verified RBAC state (never trusted from sessionStorage/localStorage)
   const [authReady, setAuthReady] = useState(false);
@@ -248,7 +290,7 @@ export default function App() {
   // 3. Live-sync leads strictly for authenticated Super Admin & Studio Producer
   const canManageLeads = currentRole === 'Super Admin' || currentRole === 'Studio Producer';
   useEffect(() => {
-    if (!authReady || !currentUser || !canManageLeads || activeView !== 'crm') {
+    if (!authReady || !currentUser || !canManageLeads || !isCrmRoute) {
       return;
     }
     const path = 'leads';
@@ -288,12 +330,12 @@ export default function App() {
       }
     );
     return unsubscribe;
-  }, [authReady, currentUser, canManageLeads, activeView]);
+  }, [authReady, currentUser, canManageLeads, isCrmRoute]);
 
   // 4. Live-sync teamMembers strictly for authenticated Super Admin
   const isSuperAdmin = currentRole === 'Super Admin';
   useEffect(() => {
-    if (!authReady || !currentUser || !isSuperAdmin || activeView !== 'crm') {
+    if (!authReady || !currentUser || !isSuperAdmin || !isCrmRoute) {
       return;
     }
     const path = 'teamMembers';
@@ -319,7 +361,7 @@ export default function App() {
       }
     );
     return unsubscribe;
-  }, [authReady, currentUser, isSuperAdmin, activeView]);
+  }, [authReady, currentUser, isSuperAdmin, isCrmRoute]);
 
   // Load notes subcollection on demand when opening a lead
   const handleOpenLeadNotes = useCallback(async (leadId: string) => {
@@ -580,10 +622,55 @@ export default function App() {
 
   const handleSignOut = async () => {
     await signOut(auth);
-    setActiveView('website');
+    navigate('/');
   };
 
   const isAuthorized = Boolean(authReady && currentUser && currentRole);
+  const newLeadsCount = leads.filter((l) => l.status === 'New').length;
+  const defaultCrmTabPath = canManageLeads ? '/crm/leads' : '/crm/gallery';
+
+  const renderCrmView = (tab: 'leads' | 'cms' | 'profile' | 'roles') => (
+    <ErrorBoundary>
+      {!isAuthorized ? (
+        <AdminLogin
+          authError={authError}
+          checkingAccess={checkingAccess || !authReady}
+          onClearError={() => setAuthError(null)}
+          onBackToWebsite={() => navigate('/')}
+        />
+      ) : (
+        <div className="flex-grow flex flex-col min-h-screen">
+          <CrmNavbar
+            studioProfile={studioProfile}
+            userEmail={currentUser?.email || ''}
+            currentRole={currentRole!}
+            newLeadsCount={newLeadsCount}
+            onSignOut={handleSignOut}
+          />
+          <CrmDashboard
+            activeTab={tab}
+            leads={leads}
+            galleryItems={galleryItems}
+            studioProfile={studioProfile}
+            teamMembers={teamMembers}
+            currentRole={currentRole!}
+            onSelectLead={() => {}}
+            onOpenLeadNotes={handleOpenLeadNotes}
+            onDeleteLead={handleDeleteLead}
+            onUpdateLeadStatus={handleUpdateLeadStatus}
+            onAddNoteToLead={handleAddNoteToLead}
+            onSaveGalleryItem={handleSaveGalleryItem}
+            onDeleteGalleryItem={handleDeleteGalleryItem}
+            onToggleGalleryFeatured={handleToggleGalleryFeatured}
+            onSaveStudioProfile={handleSaveStudioProfile}
+            onAddTeamMember={handleAddTeamMember}
+            onUpdateTeamRole={handleUpdateTeamRole}
+            onDeleteTeamMember={handleDeleteTeamMember}
+          />
+        </div>
+      )}
+    </ErrorBoundary>
+  );
 
   return (
     <MotionConfig reducedMotion="user">
@@ -592,149 +679,161 @@ export default function App() {
         className="relative min-h-screen bg-[#050507] text-neutral-100 flex flex-col selection:bg-[#D4AF37] selection:text-black font-sans"
         dir="rtl"
       >
+        <ScrollToTop />
         <LiquidGlassBackdrop />
+
         <div className="relative z-10 flex flex-col flex-grow min-h-screen">
-        {activeView === 'website' && <ScrollProgressRail />}
-
-        <Navbar
-          studioProfile={studioProfile}
-          onOpenBooking={() => setBookingModalOpen(true)}
-        />
-
-        {activeView === 'website' ? (
-          <main className="flex-grow">
-            <Hero
-              studioProfile={studioProfile}
-              onExploreGallery={() => {
-                const el = document.getElementById('gallery');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
-              }}
-              onOpenBooking={() => setBookingModalOpen(true)}
-            />
-
-            <EditorialMarquee
-              items={[
-                studioProfile.studioName,
-                'קולנוע אקשן ב-AI',
-                'רזולוציית IMAX 8K',
-                'בימוי קולנועי',
-                'עולמות בלתי אפשריים',
-              ]}
-            />
-
-            <ActionScrollStory onOpenBooking={() => setBookingModalOpen(true)} />
-
-            <ShowreelStage
-              studioProfile={studioProfile}
-              onOpenBooking={() => setBookingModalOpen(true)}
-            />
-
-            <GallerySection
-              items={galleryItems}
-              onSelectItem={(item) => setSelectedGalleryItem(item)}
-            />
-
-            <EditorialMarquee
-              reverse
-              items={[
-                'דמיון אנושי',
-                'וידאו גנרטיבי 8K',
-                'סימולציית אור וחומר',
-                'עיצוב סאונד מרחבי',
-              ]}
-            />
-
-            <StudioSection studioProfile={studioProfile} testimonials={TESTIMONIALS} />
-
-            <ServicesSection onOpenBooking={() => setBookingModalOpen(true)} />
-
-            <Footer
-              studioProfile={studioProfile}
-              onOpenPrivacy={(type) => setPrivacyModalState({ isOpen: true, type })}
-              onOpenAdmin={() => setActiveView('crm')}
-            />
-          </main>
-        ) : (
-          <ErrorBoundary>
-            {!isAuthorized ? (
-              <AdminLogin
-                authError={authError}
-                checkingAccess={checkingAccess || !authReady}
-                onClearError={() => setAuthError(null)}
-                onBackToWebsite={() => setActiveView('website')}
-              />
-            ) : (
-              <div className="flex-grow flex flex-col">
-                <div className="lg-surface-strong border-x-0 border-t-0 px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <div className="flex items-center gap-3">
-                    <span className="text-[#D4AF37] font-mono" dir="ltr">
-                      {currentUser?.email}
-                    </span>
-                    <span className="text-neutral-500">·</span>
-                    <span className="text-neutral-200 font-medium">{currentRole}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setActiveView('website')}
-                      className="lg-btn-glass px-4 py-1.5 rounded-full text-white hover:text-[#D4AF37] font-medium cursor-pointer"
-                    >
-                      חזרה לאתר הראשי
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleSignOut}
-                      className="lg-btn-crimson flex items-center gap-1.5 px-4 py-1.5 rounded-full font-medium cursor-pointer"
-                    >
-                      <LogOut className="w-3.5 h-3.5" />
-                      <span>התנתק</span>
-                    </button>
-                  </div>
-                </div>
-                <CrmDashboard
-                  leads={leads}
-                  galleryItems={galleryItems}
+          <Routes>
+            {/* Public Website Multi-Page Routes (with public Navbar, Footer, CookieBanner) */}
+            <Route
+              element={
+                <PublicLayout
                   studioProfile={studioProfile}
-                  teamMembers={teamMembers}
-                  currentRole={currentRole!}
-                  onSelectLead={() => {}}
-                  onOpenLeadNotes={handleOpenLeadNotes}
-                  onDeleteLead={handleDeleteLead}
-                  onUpdateLeadStatus={handleUpdateLeadStatus}
-                  onAddNoteToLead={handleAddNoteToLead}
-                  onSaveGalleryItem={handleSaveGalleryItem}
-                  onDeleteGalleryItem={handleDeleteGalleryItem}
-                  onToggleGalleryFeatured={handleToggleGalleryFeatured}
-                  onSaveStudioProfile={handleSaveStudioProfile}
-                  onAddTeamMember={handleAddTeamMember}
-                  onUpdateTeamRole={handleUpdateTeamRole}
-                  onDeleteTeamMember={handleDeleteTeamMember}
+                  onOpenBooking={() => setBookingModalOpen(true)}
+                  onOpenPrivacy={(type) => setPrivacyModalState({ isOpen: true, type })}
                 />
-              </div>
-            )}
-          </ErrorBoundary>
-        )}
+              }
+            >
+              <Route
+                path="/"
+                element={
+                  <>
+                    <Hero
+                      studioProfile={studioProfile}
+                      onExploreGallery={() => navigate('/gallery')}
+                      onOpenBooking={() => setBookingModalOpen(true)}
+                    />
+                    <EditorialMarquee
+                      items={[
+                        studioProfile.studioName,
+                        'קולנוע אקשן ב-AI',
+                        'רזולוציית IMAX 8K',
+                        'בימוי קולנועי',
+                        'עולמות בלתי אפשריים',
+                      ]}
+                    />
+                    <HomeDirectory onOpenBooking={() => setBookingModalOpen(true)} />
+                  </>
+                }
+              />
+              <Route
+                path="/scenes"
+                element={<ActionScrollStory onOpenBooking={() => setBookingModalOpen(true)} />}
+              />
+              <Route
+                path="/showreel"
+                element={
+                  <ShowreelStage
+                    studioProfile={studioProfile}
+                    onOpenBooking={() => setBookingModalOpen(true)}
+                  />
+                }
+              />
+              <Route
+                path="/gallery"
+                element={
+                  <GallerySection
+                    items={galleryItems}
+                    onSelectItem={(item) => setSelectedGalleryItem(item)}
+                  />
+                }
+              />
+              <Route
+                path="/studio"
+                element={
+                  <>
+                    <StudioSection studioProfile={studioProfile} testimonials={TESTIMONIALS} />
+                    <EditorialMarquee
+                      reverse
+                      items={[
+                        'דמיון אנושי',
+                        'וידאו גנרטיבי 8K',
+                        'סימולציית אור וחומר',
+                        'עיצוב סאונד מרחבי',
+                      ]}
+                    />
+                  </>
+                }
+              />
+              <Route
+                path="/services"
+                element={<ServicesSection onOpenBooking={() => setBookingModalOpen(true)} />}
+              />
+            </Route>
 
-        <AccessibilityWidget />
-        <CookieBanner
-          onOpenPrivacy={() => setPrivacyModalState({ isOpen: true, type: 'privacy' })}
-        />
-        <GalleryModal
-          item={selectedGalleryItem}
-          onClose={() => setSelectedGalleryItem(null)}
-        />
-        <BookingModal
-          isOpen={bookingModalOpen}
-          onClose={() => setBookingModalOpen(false)}
-          onAddLead={handleAddLead}
-        />
-        <PrivacyModal
-          isOpen={privacyModalState.isOpen}
-          type={privacyModalState.type}
-          onClose={() => setPrivacyModalState({ ...privacyModalState, isOpen: false })}
-        />
+            {/* Standalone CRM Multi-Page Routes (NO public website Navbar, Footer, or CookieBanner) */}
+            <Route
+              path="/crm"
+              element={
+                isAuthorized ? (
+                  <Navigate to={defaultCrmTabPath} replace />
+                ) : (
+                  renderCrmView('leads')
+                )
+              }
+            />
+            <Route
+              path="/crm/leads"
+              element={
+                isAuthorized && !canManageLeads ? (
+                  <Navigate to="/crm/gallery" replace />
+                ) : (
+                  renderCrmView('leads')
+                )
+              }
+            />
+            <Route path="/crm/gallery" element={renderCrmView('cms')} />
+            <Route
+              path="/crm/profile"
+              element={
+                isAuthorized && !isSuperAdmin ? (
+                  <Navigate to={defaultCrmTabPath} replace />
+                ) : (
+                  renderCrmView('profile')
+                )
+              }
+            />
+            <Route
+              path="/crm/roles"
+              element={
+                isAuthorized && !isSuperAdmin ? (
+                  <Navigate to={defaultCrmTabPath} replace />
+                ) : (
+                  renderCrmView('roles')
+                )
+              }
+            />
+            <Route path="/crm/*" element={<Navigate to="/crm" replace />} />
+
+            {/* Fallback to Home */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+
+          <AccessibilityWidget />
+          <GalleryModal
+            item={selectedGalleryItem}
+            onClose={() => setSelectedGalleryItem(null)}
+          />
+          <BookingModal
+            isOpen={bookingModalOpen}
+            onClose={() => setBookingModalOpen(false)}
+            onAddLead={handleAddLead}
+          />
+          <PrivacyModal
+            isOpen={privacyModalState.isOpen}
+            type={privacyModalState.type}
+            onClose={() => setPrivacyModalState({ ...privacyModalState, isOpen: false })}
+          />
         </div>
       </div>
     </MotionConfig>
+  );
+}
+
+export default function App() {
+  return (
+    <HashRouter>
+      <AppRoutes />
+    </HashRouter>
   );
 }

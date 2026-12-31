@@ -1,4 +1,5 @@
 import React from 'react';
+import { NavLink, Link } from 'react-router-dom';
 import { ArrowLeft, Menu, X } from 'lucide-react';
 import { StudioProfile } from '../types';
 
@@ -6,6 +7,14 @@ interface NavbarProps {
   studioProfile: StudioProfile;
   onOpenBooking: () => void;
 }
+
+const NAV_LINKS = [
+  { to: '/scenes', label: 'סצנות' },
+  { to: '/showreel', label: 'שואוריל' },
+  { to: '/gallery', label: 'ארכיון' },
+  { to: '/studio', label: 'הסטודיו' },
+  { to: '/services', label: 'יכולות' },
+];
 
 export const Navbar: React.FC<NavbarProps> = ({
   studioProfile,
@@ -20,12 +29,9 @@ export const Navbar: React.FC<NavbarProps> = ({
     >
       <div className="relative w-full max-w-[1400px] mx-auto h-[56px] px-4 sm:px-6 lg:px-7 rounded-full lg-surface-strong lg-sheen flex items-center justify-between gap-6">
         {/* Zone 1: Single-line Brand Wordmark */}
-        <a
-          href="#top"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
+        <Link
+          to="/"
+          onClick={() => setMobileMenuOpen(false)}
           className="relative z-10 flex items-center gap-2.5 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/70 rounded-full"
         >
           {studioProfile.logoUrl && (
@@ -39,23 +45,24 @@ export const Navbar: React.FC<NavbarProps> = ({
           <span className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-[0.06em] text-white group-hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0">
             {studioProfile.studioName}
           </span>
-        </a>
+        </Link>
 
-        {/* Zone 2: Clean single-line typography navigation */}
-        <nav className="relative z-10 hidden md:flex items-center gap-1 text-[13px] font-medium text-neutral-200">
-          {[
-            { href: '#acts', label: 'רצף סצנות' },
-            { href: '#showreel', label: 'שואוריל' },
-            { href: '#gallery', label: 'ארכיון סרטים' },
-            { href: '#services', label: 'יכולות' },
-          ].map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="px-4 py-1.5 rounded-full hover:bg-white/10 hover:text-white transition-all duration-150 whitespace-nowrap shrink-0"
+        {/* Zone 2: Clean single-line multi-page navigation */}
+        <nav className="relative z-10 hidden md:flex items-center gap-1 text-[13px] font-medium">
+          {NAV_LINKS.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              className={({ isActive }) =>
+                `px-4 py-1.5 rounded-full transition-all duration-150 whitespace-nowrap shrink-0 ${
+                  isActive
+                    ? 'bg-white/15 text-[#D4AF37] font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
+                    : 'text-neutral-200 hover:bg-white/10 hover:text-white'
+                }`
+              }
             >
               {link.label}
-            </a>
+            </NavLink>
           ))}
         </nav>
 
@@ -86,11 +93,28 @@ export const Navbar: React.FC<NavbarProps> = ({
       {mobileMenuOpen && (
         <div className="md:hidden fixed top-[74px] inset-x-3 rounded-3xl lg-surface-strong lg-sheen p-5 space-y-4 z-50">
           <nav className="relative z-10 flex flex-col divide-y divide-white/10 text-base font-medium text-neutral-100">
-            <a href="#acts" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37] transition-colors">רצף סצנות</a>
-            <a href="#showreel" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37] transition-colors">שואוריל</a>
-            <a href="#gallery" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37] transition-colors">ארכיון סרטים</a>
-            <a href="#studio" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37] transition-colors">הסטודיו</a>
-            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37] transition-colors">יכולות</a>
+            <NavLink
+              to="/"
+              end
+              onClick={() => setMobileMenuOpen(false)}
+              className={({ isActive }) =>
+                `py-3 transition-colors ${isActive ? 'text-[#D4AF37] font-bold' : 'hover:text-[#D4AF37]'}`
+              }
+            >
+              עמוד הבית
+            </NavLink>
+            {NAV_LINKS.map((link) => (
+              <NavLink
+                key={link.to}
+                to={link.to}
+                onClick={() => setMobileMenuOpen(false)}
+                className={({ isActive }) =>
+                  `py-3 transition-colors ${isActive ? 'text-[#D4AF37] font-bold' : 'hover:text-[#D4AF37]'}`
+                }
+              >
+                {link.label}
+              </NavLink>
+            ))}
           </nav>
           <button
             onClick={() => {
