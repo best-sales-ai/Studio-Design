@@ -1,11 +1,17 @@
 import React, { useState, useEffect } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { CheckCircle2, Loader2 } from 'lucide-react';
 import { StudioProfile } from '../../types';
-import { isSafeUrl, sanitizeUrl } from '../../utils/url';
+import {
+  isSafeBrandImageSrc,
+  sanitizeBrandImageSrc,
+  MAX_LOGO_DATA_URL_LENGTH,
+  MAX_FOUNDER_PHOTO_DATA_URL_LENGTH,
+} from '../../utils/url';
+import { ImageUploadField } from './ImageUploadField';
 
 interface StudioProfileManagerProps {
   profile: StudioProfile;
-  onSaveProfile: (updated: StudioProfile) => void;
+  onSaveProfile: (updated: StudioProfile) => Promise<void> | void;
 }
 
 export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
@@ -14,35 +20,55 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
 }) => {
   const [formData, setFormData] = useState<StudioProfile>(profile);
   const [savedMessage, setSavedMessage] = useState(false);
-  const [urlError, setUrlError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   useEffect(() => {
     setFormData(profile);
   }, [profile]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setUrlError(null);
-    if (!isSafeUrl(formData.logoUrl, true) || !isSafeUrl(formData.founderPhotoUrl, true)) {
-      setUrlError('כתובות תמונה חייבות להתחיל ב-https://, http:// או נתיב יחסי /.');
+    setFormError(null);
+    setSavedMessage(false);
+
+    if (!isSafeBrandImageSrc(formData.logoUrl, true, MAX_LOGO_DATA_URL_LENGTH)) {
+      setFormError('קובץ או קישור הלוגו אינו תקין. העלה JPG/PNG/WebP או קישור https:// תקין.');
       return;
     }
-    onSaveProfile({
-      studioName: formData.studioName.trim().slice(0, 100),
-      logoUrl: formData.logoUrl.trim().slice(0, 600),
-      founderName: formData.founderName.trim().slice(0, 100),
-      founderTitle: formData.founderTitle.trim().slice(0, 120),
-      founderPhotoUrl: formData.founderPhotoUrl.trim().slice(0, 600),
-      slogan: formData.slogan.trim().slice(0, 240),
-      bio: formData.bio.trim().slice(0, 2000),
-      email: formData.email.trim().slice(0, 160),
-      phone: formData.phone.trim().slice(0, 40),
-    });
-    setSavedMessage(true);
-    window.setTimeout(() => setSavedMessage(false), 3000);
+    if (!isSafeBrandImageSrc(formData.founderPhotoUrl, true, MAX_FOUNDER_PHOTO_DATA_URL_LENGTH)) {
+      setFormError('קובץ או קישור תמונת הפרופיל אינו תקין. העלה JPG/PNG/WebP או קישור https:// תקין.');
+      return;
+    }
+
+    setSaving(true);
+    try {
+      await onSaveProfile({
+        studioName: formData.studioName.trim().slice(0, 100),
+        logoUrl: formData.logoUrl.trim(),
+        founderName: formData.founderName.trim().slice(0, 100),
+        founderTitle: formData.founderTitle.trim().slice(0, 120),
+        founderPhotoUrl: formData.founderPhotoUrl.trim(),
+        slogan: formData.slogan.trim().slice(0, 240),
+        bio: formData.bio.trim().slice(0, 2000),
+        email: formData.email.trim().slice(0, 160),
+        phone: formData.phone.trim().slice(0, 40),
+      });
+      setSavedMessage(true);
+      window.setTimeout(() => setSavedMessage(false), 3000);
+    } catch {
+      setFormError('שמירת הפרופיל נכשלה. נסה להקטין את התמונות או לבדוק את ההרשאות.');
+    } finally {
+      setSaving(false);
+    }
   };
 
-  const previewFounder = sanitizeUrl(formData.founderPhotoUrl);
+  const previewLogo = sanitizeBrandImageSrc(formData.logoUrl, '', MAX_LOGO_DATA_URL_LENGTH);
+  const previewFounder = sanitizeBrandImageSrc(
+    formData.founderPhotoUrl,
+    '',
+    MAX_FOUNDER_PHOTO_DATA_URL_LENGTH
+  );
 
   return (
     <div className="space-y-6" dir="rtl">
@@ -52,7 +78,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
             פרופיל הסטודיו והמותג
           </h3>
           <p className="text-xs text-neutral-400">
-            עריכת שם המותג, פרטי הבמאי הראשי, הסלוגן, הביוגרפיה ופרטי הקשר המוצגים באתר.
+            העלאת לוגו ותמונת פרופיל, ועריכת שם המותג, הסלוגן, הביוגרפיה ופרטי הקשר המוצגים באתר.
           </p>
         </div>
         {savedMessage && (
@@ -68,16 +94,42 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
         className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start"
       >
         <div className="xl:col-span-8 rounded-[26px] lg-surface lg-sheen p-6 sm:p-8 space-y-5 overflow-hidden">
-          {urlError && (
+          {formError && (
             <p
               role="alert"
               className="text-xs text-red-100 rounded-2xl bg-[#B22222]/25 border border-[#B22222]/55 px-4 py-3"
             >
-              {urlError}
+              {formError}
             </p>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Brand Media Uploads */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <ImageUploadField
+              label="לוגו הסטודיו"
+              helperText="גרור לוגו (PNG/JPG/WebP) או לחץ להעלאה. מותאם אוטומטית לשקיפות וגודל קל."
+              value={formData.logoUrl}
+              onChange={(nextValue) => setFormData((prev) => ({ ...prev, logoUrl: nextValue }))}
+              maxDimension={320}
+              maxDataUrlLength={MAX_LOGO_DATA_URL_LENGTH}
+              aspect="square"
+              preserveAlpha
+            />
+
+            <ImageUploadField
+              label="תמונת פרופיל (מייסד/ת)"
+              helperText="גרור תמונת פורטרט (JPG/PNG/WebP) או לחץ להעלאה. נדחסת אוטומטית לטעינה מהירה."
+              value={formData.founderPhotoUrl}
+              onChange={(nextValue) =>
+                setFormData((prev) => ({ ...prev, founderPhotoUrl: nextValue }))
+              }
+              maxDimension={640}
+              maxDataUrlLength={MAX_FOUNDER_PHOTO_DATA_URL_LENGTH}
+              aspect="portrait"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-white/10">
             <div className="space-y-2">
               <label className="text-[11px] font-semibold text-neutral-300">שם הסטודיו</label>
               <input
@@ -90,20 +142,6 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
             </div>
 
             <div className="space-y-2">
-              <label className="text-[11px] font-semibold text-neutral-300">קישור ללוגו (URL)</label>
-              <input
-                type="text"
-                value={formData.logoUrl}
-                onChange={(e) => setFormData({ ...formData, logoUrl: e.target.value })}
-                placeholder="https://..."
-                className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
-                dir="ltr"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-2">
               <label className="text-[11px] font-semibold text-neutral-300">שם בעל/ת הסטודיו</label>
               <input
                 type="text"
@@ -113,6 +151,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
                 className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
               />
             </div>
+
             <div className="space-y-2">
               <label className="text-[11px] font-semibold text-neutral-300">תפקיד</label>
               <input
@@ -123,18 +162,6 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
                 className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
               />
             </div>
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-[11px] font-semibold text-neutral-300">תמונת בעל/ת הסטודיו (URL)</label>
-            <input
-              type="text"
-              value={formData.founderPhotoUrl}
-              onChange={(e) => setFormData({ ...formData, founderPhotoUrl: e.target.value })}
-              placeholder="https://..."
-              className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
-              dir="ltr"
-            />
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -187,18 +214,36 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
           <div className="pt-4 border-t border-white/10 flex justify-end">
             <button
               type="submit"
-              className="lg-btn-gold rounded-full px-8 py-3.5 font-bold text-xs cursor-pointer"
+              disabled={saving}
+              className="lg-btn-gold inline-flex items-center gap-2 rounded-full px-8 py-3.5 font-bold text-xs disabled:opacity-60 cursor-pointer"
             >
-              שמור והחל באתר
+              {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+              <span>{saving ? 'שומר שינויים...' : 'שמור והחל באתר'}</span>
             </button>
           </div>
         </div>
 
         {/* Live Identity Preview Card */}
         <div className="xl:col-span-4 rounded-[26px] lg-surface lg-sheen p-6 space-y-5 overflow-hidden">
-          <p className="font-mono text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase" dir="ltr">
-            LIVE PREVIEW
-          </p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="font-mono text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase" dir="ltr">
+              LIVE PREVIEW
+            </p>
+            <div className="flex items-center gap-2">
+              {previewLogo && (
+                <img
+                  src={previewLogo}
+                  alt={formData.studioName}
+                  referrerPolicy="no-referrer"
+                  className="w-7 h-7 rounded-full object-cover border border-[#D4AF37]/50 bg-black"
+                />
+              )}
+              <span className="font-serif-editorial text-sm font-bold text-white">
+                {formData.studioName}
+              </span>
+            </div>
+          </div>
+
           {previewFounder && (
             <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/12 bg-black">
               <img

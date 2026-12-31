@@ -63,7 +63,12 @@ import {
   OperationType,
   handleFirestoreError,
 } from './lib/firebase';
-import { isSafeUrl } from './utils/url';
+import {
+  isSafeUrl,
+  isSafeBrandImageSrc,
+  MAX_LOGO_DATA_URL_LENGTH,
+  MAX_FOUNDER_PHOTO_DATA_URL_LENGTH,
+} from './utils/url';
 
 function formatTimestamp(value: unknown): string {
   if (value instanceof Timestamp) {
@@ -236,11 +241,15 @@ function AppRoutes() {
           const data = profileSnap.data() as Partial<StudioProfile>;
           setStudioProfile((prev) => ({
             studioName: data.studioName || prev.studioName,
-            logoUrl: data.logoUrl && isSafeUrl(data.logoUrl, true) ? data.logoUrl : prev.logoUrl,
+            logoUrl:
+              data.logoUrl && isSafeBrandImageSrc(data.logoUrl, true, MAX_LOGO_DATA_URL_LENGTH)
+                ? data.logoUrl
+                : prev.logoUrl,
             founderName: data.founderName || prev.founderName,
             founderTitle: data.founderTitle || prev.founderTitle,
             founderPhotoUrl:
-              data.founderPhotoUrl && isSafeUrl(data.founderPhotoUrl, false)
+              data.founderPhotoUrl &&
+              isSafeBrandImageSrc(data.founderPhotoUrl, false, MAX_FOUNDER_PHOTO_DATA_URL_LENGTH)
                 ? data.founderPhotoUrl
                 : prev.founderPhotoUrl,
             slogan: data.slogan || prev.slogan,
@@ -553,23 +562,31 @@ function AppRoutes() {
   const handleSaveStudioProfile = async (updated: StudioProfile) => {
     if (!isSuperAdmin) return;
     const path = 'studioProfile/main';
-    if (!isSafeUrl(updated.logoUrl, true) || !isSafeUrl(updated.founderPhotoUrl, true)) {
-      return;
+    const nextLogo = updated.logoUrl.trim();
+    const nextFounderPhoto = updated.founderPhotoUrl.trim();
+    if (
+      !isSafeBrandImageSrc(nextLogo, true, MAX_LOGO_DATA_URL_LENGTH) ||
+      !isSafeBrandImageSrc(nextFounderPhoto, true, MAX_FOUNDER_PHOTO_DATA_URL_LENGTH)
+    ) {
+      throw new Error('Invalid brand image source.');
     }
     try {
-      await setDoc(doc(db, 'studioProfile', 'main'), {
+      const cleaned: StudioProfile = {
         studioName: updated.studioName.trim().slice(0, 100),
-        logoUrl: updated.logoUrl.trim().slice(0, 600),
+        logoUrl: nextLogo,
         founderName: updated.founderName.trim().slice(0, 100),
         founderTitle: updated.founderTitle.trim().slice(0, 120),
-        founderPhotoUrl: updated.founderPhotoUrl.trim().slice(0, 600),
+        founderPhotoUrl: nextFounderPhoto,
         slogan: updated.slogan.trim().slice(0, 240),
         bio: updated.bio.trim().slice(0, 2000),
         email: updated.email.trim().slice(0, 160),
         phone: updated.phone.trim().slice(0, 40),
+      };
+      await setDoc(doc(db, 'studioProfile', 'main'), {
+        ...cleaned,
         updatedAt: serverTimestamp(),
       });
-      setStudioProfile(updated);
+      setStudioProfile(cleaned);
     } catch (error) {
       handleFirestoreError(error, OperationType.WRITE, path);
     }

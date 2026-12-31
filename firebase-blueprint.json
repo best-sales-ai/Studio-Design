@@ -6,10 +6,10 @@
       "type": "object",
       "properties": {
         "studioName": { "type": "string", "minLength": 1, "maxLength": 100 },
-        "logoUrl": { "type": "string", "maxLength": 600 },
+        "logoUrl": { "type": "string", "maxLength": 80000, "description": "HTTPS/relative URL or compressed jpeg/png/webp base64 data URI." },
         "founderName": { "type": "string", "minLength": 1, "maxLength": 100 },
         "founderTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "founderPhotoUrl": { "type": "string", "maxLength": 600 },
+        "founderPhotoUrl": { "type": "string", "maxLength": 220000, "description": "HTTPS/relative URL or compressed jpeg/png/webp base64 data URI." },
         "slogan": { "type": "string", "minLength": 1, "maxLength": 240 },
         "bio": { "type": "string", "minLength": 1, "maxLength": 2000 },
         "email": { "type": "string", "minLength": 3, "maxLength": 160, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
