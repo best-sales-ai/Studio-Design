@@ -49,7 +49,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
 
   return (
     <div
-      className="flex-grow min-h-[calc(100dvh-72px)] bg-transparent flex items-center justify-center p-6"
+      className="flex-grow min-h-[100dvh] bg-transparent flex items-center justify-center p-6"
       dir="rtl"
     >
       <div className="relative w-full max-w-md rounded-[30px] lg-surface-strong lg-sheen overflow-hidden">

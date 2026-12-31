@@ -63,69 +63,76 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
 
   return (
     <header
-      className="sticky top-0 z-40 h-[72px] px-3 sm:px-6 flex items-center"
+      className="sticky top-0 z-40 w-full lg-surface-strong border-x-0 border-t-0 border-b border-white/12"
       dir="rtl"
     >
-      <div className="relative w-full max-w-[1440px] mx-auto h-[58px] px-4 sm:px-6 rounded-full lg-surface-strong lg-sheen flex items-center justify-between gap-4">
-        {/* Zone 1: CRM Workspace Brand */}
-        <Link
-          to={canManageLeads ? '/crm/leads' : '/crm/gallery'}
-          className="relative z-10 flex items-center gap-2.5 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/70 rounded-full"
-        >
-          <div className="w-7 h-7 rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37]">
-            <ShieldCheck className="w-3.5 h-3.5" />
-          </div>
-          <div className="flex items-baseline gap-2">
-            <span className="font-serif-editorial text-lg sm:text-xl font-bold text-white group-hover:text-[#D4AF37] transition-colors">
-              {studioProfile.studioName}
-            </span>
-            <span className="font-mono text-[10px] tracking-[0.14em] text-[#D4AF37] uppercase">
-              CRM
-            </span>
-          </div>
-        </Link>
+      <div className="w-full max-w-[1440px] mx-auto h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
+        {/* Zone 1: Dedicated CRM Console Brand */}
+        <div className="flex items-center gap-3 shrink-0">
+          <Link
+            to={canManageLeads ? '/crm/leads' : '/crm/gallery'}
+            className="flex items-center gap-2.5 whitespace-nowrap group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/70 rounded-lg"
+          >
+            <div className="w-8 h-8 rounded-lg border border-[#D4AF37]/45 bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37]">
+              <ShieldCheck className="w-4 h-4" />
+            </div>
+            <div className="flex flex-col leading-none">
+              <span className="font-mono text-[10px] tracking-[0.18em] text-[#D4AF37] uppercase" dir="ltr">
+                CRM CONSOLE
+              </span>
+              <span className="text-sm font-bold text-white group-hover:text-[#D4AF37] transition-colors mt-0.5">
+                {studioProfile.studioName}
+              </span>
+            </div>
+          </Link>
 
-        {/* Zone 2: Dedicated CRM Route Navigation */}
-        <nav className="relative z-10 hidden lg:flex items-center gap-1 text-[13px] font-medium">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  `flex items-center gap-2 px-4 py-1.5 rounded-full whitespace-nowrap shrink-0 transition-all duration-150 ${
-                    isActive
-                      ? 'lg-btn-gold font-bold'
-                      : 'text-neutral-200 hover:text-white hover:bg-white/10'
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    <Icon className="w-3.5 h-3.5" />
-                    <span>{item.label}</span>
-                    {item.badge !== undefined && (
-                      <span
-                        className={`font-mono text-[10px] px-1.5 py-0.5 rounded-full font-bold tabular-nums leading-none ${
-                          isActive
-                            ? 'bg-[#050505]/20 text-[#050505]'
-                            : 'bg-[#D4AF37] text-[#050505]'
-                        }`}
-                      >
-                        {item.badge}
-                      </span>
-                    )}
-                  </>
-                )}
-              </NavLink>
-            );
-          })}
-        </nav>
+          <span className="hidden sm:block h-6 w-px bg-white/12" aria-hidden="true" />
+
+          {/* Zone 2: CRM Sub-page Navigation */}
+          <nav
+            aria-label="ניווט מערכת ניהול"
+            className="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/10 text-[13px] font-medium"
+          >
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `flex items-center gap-2 px-3.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition-all duration-150 ${
+                      isActive
+                        ? 'bg-[#D4AF37] text-[#050505] font-bold shadow-sm'
+                        : 'text-neutral-300 hover:text-white hover:bg-white/[0.08]'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      <Icon className="w-3.5 h-3.5" />
+                      <span>{item.label}</span>
+                      {item.badge !== undefined && (
+                        <span
+                          className={`font-mono text-[10px] px-1.5 py-0.5 rounded font-bold tabular-nums leading-none ${
+                            isActive
+                              ? 'bg-[#050505]/20 text-[#050505]'
+                              : 'bg-[#D4AF37] text-[#050505]'
+                          }`}
+                        >
+                          {item.badge}
+                        </span>
+                      )}
+                    </>
+                  )}
+                </NavLink>
+              );
+            })}
+          </nav>
+        </div>
 
         {/* Zone 3: Staff identity & Exit / Sign Out */}
-        <div className="relative z-10 hidden md:flex items-center gap-2 shrink-0">
-          <div className="hidden xl:flex flex-col items-end leading-tight pl-2 border-l border-white/12">
+        <div className="hidden md:flex items-center gap-2.5 shrink-0">
+          <div className="hidden xl:flex flex-col items-end leading-tight pl-3 border-l border-white/12">
             <span className="text-[11px] font-mono text-[#D4AF37]" dir="ltr">
               {userEmail}
             </span>
@@ -134,7 +141,7 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
 
           <Link
             to="/"
-            className="lg-btn-glass flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium text-neutral-100 hover:text-[#D4AF37] whitespace-nowrap"
+            className="lg-btn-glass flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-100 hover:text-[#D4AF37] whitespace-nowrap"
           >
             <span>חזרה לאתר</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -143,7 +150,7 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
           <button
             type="button"
             onClick={onSignOut}
-            className="lg-btn-crimson flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap cursor-pointer"
+            className="lg-btn-crimson flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>התנתק</span>
@@ -151,21 +158,49 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
         </div>
 
         {/* Mobile CRM Menu Button */}
-        <div className="relative z-10 flex md:hidden items-center">
+        <div className="flex md:hidden items-center">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((o) => !o)}
             aria-label="תפריט ניהול"
-            className="w-10 h-10 rounded-full lg-btn-glass flex items-center justify-center text-white cursor-pointer"
+            className="w-9 h-9 rounded-lg lg-btn-glass flex items-center justify-center text-white cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
+      {/* Tablet Compact Navigation Strip */}
+      <div className="hidden md:flex lg:hidden border-t border-white/10 px-4 py-2 items-center gap-1.5 overflow-x-auto scrollbar-none">
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          return (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
+                  isActive
+                    ? 'bg-[#D4AF37] text-[#050505] font-bold'
+                    : 'text-neutral-300 hover:text-white hover:bg-white/[0.08]'
+                }`
+              }
+            >
+              <Icon className="w-3.5 h-3.5" />
+              <span>{item.label}</span>
+              {item.badge !== undefined && (
+                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#050505]/20 font-bold tabular-nums leading-none">
+                  {item.badge}
+                </span>
+              )}
+            </NavLink>
+          );
+        })}
+      </div>
+
       {/* Mobile CRM Dropdown Sheet */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed top-[76px] inset-x-3 rounded-3xl lg-surface-strong lg-sheen p-5 space-y-4 z-50">
+        <div className="md:hidden border-t border-white/10 bg-[#07070b]/95 backdrop-blur-2xl p-4 space-y-4">
           <div className="pb-3 border-b border-white/10 text-right space-y-0.5">
             <p className="text-xs font-mono text-[#D4AF37]" dir="ltr">
               {userEmail}
@@ -182,9 +217,9 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
                   to={item.to}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition-all ${
+                    `flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${
                       isActive
-                        ? 'lg-btn-gold font-bold'
+                        ? 'bg-[#D4AF37] text-[#050505] font-bold'
                         : 'text-neutral-200 hover:bg-white/10'
                     }`
                   }
@@ -194,7 +229,7 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
                     <span>{item.label}</span>
                   </span>
                   {item.badge !== undefined && (
-                    <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#050505]/20 font-bold tabular-nums">
+                    <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#050505]/20 font-bold tabular-nums">
                       {item.badge}
                     </span>
                   )}
@@ -207,7 +242,7 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="lg-btn-glass flex items-center justify-center gap-1.5 py-3 rounded-full text-xs font-medium text-neutral-100"
+              className="lg-btn-glass flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs font-medium text-neutral-100"
             >
               <span>חזרה לאתר</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -218,7 +253,7 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
                 setMobileMenuOpen(false);
                 onSignOut();
               }}
-              className="lg-btn-crimson flex items-center justify-center gap-1.5 py-3 rounded-full text-xs font-medium cursor-pointer"
+              className="lg-btn-crimson flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs font-medium cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>התנתק</span>
