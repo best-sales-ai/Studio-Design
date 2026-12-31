@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "StudioProfile": {
+      "title": "StudioProfile",
+      "description": "Public studio branding, founder bio, and contact information displayed on the Maison M website.",
+      "type": "object",
+      "properties": {
+        "studioName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "logoUrl": { "type": "string", "maxLength": 600 },
+        "founderName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "founderTitle": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "founderPhotoUrl": { "type": "string", "maxLength": 600 },
+        "slogan": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "bio": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+        "phone": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studioName", "logoUrl", "founderName", "founderTitle", "founderPhotoUrl", "slogan", "bio", "email", "phone", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Portfolio film entry displayed on the public website and managed in the CMS.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "client": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["Commercial", "Narrative", "VFX & CGI", "Fashion", "Music Video", "Experimental"] },
+        "thumbnailUrl": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "videoUrl": { "type": "string", "maxLength": 800 },
+        "duration": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "year": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "awards": { "type": "array", "description": "Bounded list of up to 15 award strings." },
+        "featured": { "type": "boolean" },
+        "director": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tags": { "type": "array", "description": "Bounded list of up to 15 tag strings." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "client", "category", "thumbnailUrl", "videoUrl", "duration", "year", "description", "featured", "director", "tags", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Private customer booking inquiry containing PII. Readable only by Super Admin and Studio Producer.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+        "company": { "type": "string", "maxLength": 140 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "projectType": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "budget": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["New", "Contacted", "Proposal Sent", "Booked", "Archived"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "company", "phone", "projectType", "budget", "message", "status", "createdAt"]
+    },
+    "LeadNote": {
+      "title": "LeadNote",
+      "description": "Internal CRM note attached to a lead document in a subcollection.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["text", "author", "authorUid", "createdAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Authorized Google account and RBAC role record, keyed by lowercased Google email.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 160, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["Super Admin", "Studio Producer", "Content Curator"] },
+        "status": { "type": "string", "enum": ["Active", "Pending"] },
+        "lastLogin": { "type": "string", "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "name", "role", "status", "lastLogin", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/studioProfile/{profileId}": {
+      "schema": { "$ref": "#/entities/StudioProfile" },
+      "description": "Singleton public studio profile document ('main')."
+    },
+    "/galleryItems/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Public portfolio film entries managed by authorized staff."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "Private customer inquiries submitted from the booking form."
+    },
+    "/leads/{leadId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/LeadNote" },
+      "description": "Internal CRM notes subcollection under each lead."
+    },
+    "/teamMembers/{emailId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Authorized Google user emails and RBAC roles."
+    }
+  }
+}

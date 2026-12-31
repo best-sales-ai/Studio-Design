@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { User, Image, FileText, CheckCircle2, Building, Sparkles, Mail, Phone, ShieldCheck } from 'lucide-react';
 import { StudioProfile } from '../../types';
+import { isSafeUrl } from '../../utils/url';
 
 interface StudioProfileManagerProps {
   profile: StudioProfile;
@@ -10,10 +11,26 @@ interface StudioProfileManagerProps {
 export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({ profile, onSaveProfile }) => {
   const [formData, setFormData] = useState<StudioProfile>(profile);
   const [savedMessage, setSavedMessage] = useState(false);
+  const [urlError, setUrlError] = useState<string | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSaveProfile(formData);
+    setUrlError(null);
+    if (!isSafeUrl(formData.logoUrl, true) || !isSafeUrl(formData.founderPhotoUrl, true)) {
+      setUrlError('כתובות תמונה חייבות להתחיל ב-https://, http:// או נתיב יחסי /.');
+      return;
+    }
+    onSaveProfile({
+      studioName: formData.studioName.trim().slice(0, 100),
+      logoUrl: formData.logoUrl.trim().slice(0, 600),
+      founderName: formData.founderName.trim().slice(0, 100),
+      founderTitle: formData.founderTitle.trim().slice(0, 120),
+      founderPhotoUrl: formData.founderPhotoUrl.trim().slice(0, 600),
+      slogan: formData.slogan.trim().slice(0, 240),
+      bio: formData.bio.trim().slice(0, 2000),
+      email: formData.email.trim().slice(0, 160),
+      phone: formData.phone.trim().slice(0, 40),
+    });
     setSavedMessage(true);
     setTimeout(() => setSavedMessage(false), 3000);
   };
@@ -38,6 +55,11 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({ prof
       </div>
 
       <form onSubmit={handleSubmit} className="bg-[#111827] border border-white/10 rounded-3xl p-8 shadow-xl space-y-6">
+        {urlError && (
+          <p role="alert" className="text-xs text-red-400 bg-red-500/10 border border-red-500/30 px-4 py-2.5 rounded-xl">
+            {urlError}
+          </p>
+        )}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2">
             <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">

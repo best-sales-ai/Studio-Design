@@ -5,7 +5,7 @@ import { Lead } from '../types';
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onAddLead: (newLead: Omit<Lead, 'id' | 'createdAt' | 'status' | 'notes'>) => void;
+  onAddLead: (newLead: Omit<Lead, 'id' | 'createdAt' | 'status' | 'notes'>) => Promise<void> | void;
 }
 
 const INITIAL_FORM_DATA = {
@@ -21,6 +21,8 @@ const INITIAL_FORM_DATA = {
 export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onAddLead }) => {
   const [formData, setFormData] = useState(INITIAL_FORM_DATA);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submittedName, setSubmittedName] = useState('');
   const timerRef = useRef<number | null>(null);
 
@@ -58,27 +60,35 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
 
+    setSubmitError(null);
+    setSubmitting(true);
     const currentName = formData.name.trim();
-    onAddLead({
-      ...formData,
-      name: currentName,
-      email: formData.email.trim(),
-      message: formData.message.trim(),
-    });
-    setSubmittedName(currentName);
-    setSubmitted(true);
-    setFormData(INITIAL_FORM_DATA);
+    try {
+      await onAddLead({
+        ...formData,
+        name: currentName,
+        email: formData.email.trim(),
+        message: formData.message.trim(),
+      });
+      setSubmittedName(currentName);
+      setSubmitted(true);
+      setFormData(INITIAL_FORM_DATA);
 
-    clearTimer();
-    timerRef.current = window.setTimeout(() => {
-      timerRef.current = null;
-      setSubmitted(false);
-      onClose();
-    }, 2200);
+      clearTimer();
+      timerRef.current = window.setTimeout(() => {
+        timerRef.current = null;
+        setSubmitted(false);
+        onClose();
+      }, 2200);
+    } catch {
+      setSubmitError('שליחת הפנייה נכשלה. אנא בדוק את הפרטים ונסה שוב.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -227,12 +237,19 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
                 />
               </div>
 
+              {submitError && (
+                <p role="alert" className="text-xs text-red-300 bg-[#B22222]/15 border border-[#B22222]/50 px-4 py-3 text-right">
+                  {submitError}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-2.5 bg-[#D4AF37] hover:bg-[#e5c455] text-[#050505] font-bold py-4 transition-colors text-sm tracking-wide focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white cursor-pointer"
+                disabled={submitting}
+                className="w-full flex items-center justify-center gap-2.5 bg-[#D4AF37] hover:bg-[#e5c455] disabled:opacity-60 disabled:cursor-not-allowed text-[#050505] font-bold py-4 transition-colors text-sm tracking-wide focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white cursor-pointer"
               >
                 <Send className="w-4 h-4" />
-                <span>שלח פנייה לצוות הסטודיו</span>
+                <span>{submitting ? 'שולח פנייה...' : 'שלח פנייה לצוות הסטודיו'}</span>
               </button>
             </form>
           )}

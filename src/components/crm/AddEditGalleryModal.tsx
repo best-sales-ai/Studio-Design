@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Film, Upload, Sparkles, Check } from 'lucide-react';
 import { GalleryItem } from '../../types';
+import { isSafeUrl } from '../../utils/url';
 
 interface AddEditGalleryModalProps {
   item: GalleryItem | null;
@@ -64,29 +65,40 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
     }
   }, [item, isOpen]);
 
+  const [urlError, setUrlError] = useState<string | null>(null);
+
   if (!isOpen) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.title || !formData.client || !formData.thumbnailUrl) return;
+    setUrlError(null);
+    if (!formData.title.trim() || !formData.client.trim() || !formData.thumbnailUrl.trim()) return;
+    if (!isSafeUrl(formData.thumbnailUrl, false) || !isSafeUrl(formData.videoUrl, true)) {
+      setUrlError('Only https://, http://, or relative / asset URLs are allowed.');
+      return;
+    }
 
     const payload = {
       ...(item ? { id: item.id } : {}),
-      title: formData.title,
-      client: formData.client,
+      title: formData.title.trim().slice(0, 160),
+      client: formData.client.trim().slice(0, 140),
       category: formData.category,
-      thumbnailUrl: formData.thumbnailUrl,
-      videoUrl: formData.videoUrl,
-      duration: formData.duration,
-      year: formData.year,
-      description: formData.description,
-      director: formData.director,
+      thumbnailUrl: formData.thumbnailUrl.trim().slice(0, 800),
+      videoUrl: formData.videoUrl.trim().slice(0, 800),
+      duration: formData.duration.trim().slice(0, 20),
+      year: formData.year.trim().slice(0, 10),
+      description: formData.description.trim().slice(0, 2000),
+      director: formData.director.trim().slice(0, 120),
       featured: formData.featured,
-      awards: formData.awardsString ? formData.awardsString.split(',').map(s => s.trim()).filter(Boolean) : [],
-      tags: formData.tagsString ? formData.tagsString.split(',').map(s => s.trim()).filter(Boolean) : ['Cinematic']
+      awards: formData.awardsString
+        ? formData.awardsString.split(',').map(s => s.trim()).filter(Boolean).slice(0, 15)
+        : [],
+      tags: formData.tagsString
+        ? formData.tagsString.split(',').map(s => s.trim()).filter(Boolean).slice(0, 15)
+        : ['Cinematic']
     };
 
-    onSave(payload as any);
+    onSave(payload as Omit<GalleryItem, 'id'> | GalleryItem);
     onClose();
   };
 
@@ -219,6 +231,11 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                 />
               </div>
             </div>
+            {urlError && (
+              <p role="alert" className="text-xs text-red-400">
+                {urlError}
+              </p>
+            )}
 
             <div className="space-y-2">
               <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">Description & Creative Treatment *</label>

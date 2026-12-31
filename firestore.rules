@@ -1,0 +1,306 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // === Core Identity & Validation Primitives ===
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.size() >= 3 && email.size() <= 160 &&
+        email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidSafeUrl(url) {
+      return url is string && url.size() <= 800 && (
+        url == '' ||
+        url.matches('^https://.+') ||
+        url.matches('^http://.+') ||
+        url.matches('^/[^/].*')
+      );
+    }
+
+    function isValidRequiredUrl(url) {
+      return url is string && url.size() >= 1 && url.size() <= 800 && (
+        url.matches('^https://.+') ||
+        url.matches('^http://.+') ||
+        url.matches('^/[^/].*')
+      );
+    }
+
+    function isVerifiedGoogleUser() {
+      return request.auth != null &&
+        request.auth.token.email is string &&
+        request.auth.token.email_verified == true &&
+        request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+
+    function authEmailLower() {
+      return request.auth.token.email.lower();
+    }
+
+    function isOwnerEmail() {
+      return isVerifiedGoogleUser() && authEmailLower() == 'shay.etl.dayan@gmail.com';
+    }
+
+    function memberDocExists() {
+      return exists(/databases/$(database)/documents/teamMembers/$(authEmailLower()));
+    }
+
+    function memberDocData() {
+      return get(/databases/$(database)/documents/teamMembers/$(authEmailLower())).data;
+    }
+
+    function isSuperAdmin() {
+      return isOwnerEmail() || (
+        isVerifiedGoogleUser() &&
+        memberDocExists() &&
+        memberDocData().status == 'Active' &&
+        memberDocData().role == 'Super Admin'
+      );
+    }
+
+    function isLeadManager() {
+      return isOwnerEmail() || (
+        isVerifiedGoogleUser() &&
+        memberDocExists() &&
+        memberDocData().status == 'Active' &&
+        memberDocData().role in ['Super Admin', 'Studio Producer']
+      );
+    }
+
+    function isAuthorizedStaff() {
+      return isOwnerEmail() || (
+        isVerifiedGoogleUser() &&
+        memberDocExists() &&
+        memberDocData().status == 'Active' &&
+        memberDocData().role in ['Super Admin', 'Studio Producer', 'Content Curator']
+      );
+    }
+
+    // === Entity Validation Blueprints ===
+    function isValidStudioProfile(data) {
+      return data.keys().hasAll([
+          'studioName', 'logoUrl', 'founderName', 'founderTitle',
+          'founderPhotoUrl', 'slogan', 'bio', 'email', 'phone', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'studioName', 'logoUrl', 'founderName', 'founderTitle',
+          'founderPhotoUrl', 'slogan', 'bio', 'email', 'phone', 'updatedAt'
+        ]) &&
+        data.studioName is string && data.studioName.size() >= 1 && data.studioName.size() <= 100 &&
+        isValidSafeUrl(data.logoUrl) &&
+        data.founderName is string && data.founderName.size() >= 1 && data.founderName.size() <= 100 &&
+        data.founderTitle is string && data.founderTitle.size() >= 1 && data.founderTitle.size() <= 120 &&
+        isValidSafeUrl(data.founderPhotoUrl) &&
+        data.slogan is string && data.slogan.size() >= 1 && data.slogan.size() <= 240 &&
+        data.bio is string && data.bio.size() >= 1 && data.bio.size() <= 2000 &&
+        isValidEmail(data.email) &&
+        data.phone is string && data.phone.size() >= 3 && data.phone.size() <= 40 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll([
+          'title', 'client', 'category', 'thumbnailUrl', 'videoUrl',
+          'duration', 'year', 'description', 'featured', 'director', 'tags', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'title', 'client', 'category', 'thumbnailUrl', 'videoUrl',
+          'duration', 'year', 'description', 'awards', 'featured', 'director', 'tags', 'updatedAt'
+        ]) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.client is string && data.client.size() >= 1 && data.client.size() <= 140 &&
+        data.category in ['Commercial', 'Narrative', 'VFX & CGI', 'Fashion', 'Music Video', 'Experimental'] &&
+        isValidRequiredUrl(data.thumbnailUrl) &&
+        isValidSafeUrl(data.videoUrl) &&
+        data.duration is string && data.duration.size() >= 1 && data.duration.size() <= 20 &&
+        data.year is string && data.year.size() >= 4 && data.year.size() <= 10 &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 2000 &&
+        data.featured is bool &&
+        data.director is string && data.director.size() >= 1 && data.director.size() <= 120 &&
+        data.tags is list && data.tags.size() <= 15 && (data.tags.size() == 0 || data.tags[0] is string) &&
+        (!('awards' in data) || (data.awards is list && data.awards.size() <= 15 && (data.awards.size() == 0 || data.awards[0] is string))) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLead(data) {
+      return data.keys().hasAll([
+          'name', 'email', 'company', 'phone', 'projectType',
+          'budget', 'message', 'status', 'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'name', 'email', 'company', 'phone', 'projectType',
+          'budget', 'message', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        isValidEmail(data.email) &&
+        data.company is string && data.company.size() <= 140 &&
+        data.phone is string && data.phone.size() <= 40 &&
+        data.projectType is string && data.projectType.size() >= 1 && data.projectType.size() <= 100 &&
+        data.budget is string && data.budget.size() >= 1 && data.budget.size() <= 80 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 3000 &&
+        data.status in ['New', 'Contacted', 'Proposal Sent', 'Booked', 'Archived'] &&
+        data.createdAt is timestamp &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidLeadNote(data) {
+      return data.keys().hasAll(['text', 'author', 'authorUid', 'createdAt']) &&
+        data.keys().hasOnly(['text', 'author', 'authorUid', 'createdAt']) &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 2000 &&
+        data.author is string && data.author.size() >= 1 && data.author.size() <= 120 &&
+        data.authorUid is string && data.authorUid == request.auth.uid &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidTeamMember(data, emailId) {
+      return data.keys().hasAll(['email', 'name', 'role', 'status', 'lastLogin', 'updatedAt']) &&
+        data.keys().hasOnly(['email', 'name', 'role', 'status', 'lastLogin', 'updatedAt']) &&
+        isValidEmail(data.email) &&
+        data.email.lower() == emailId &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.role in ['Super Admin', 'Studio Producer', 'Content Curator'] &&
+        data.status in ['Active', 'Pending'] &&
+        data.lastLogin is string && data.lastLogin.size() <= 60 &&
+        data.updatedAt is timestamp;
+    }
+
+    // === Public Studio Profile (singleton 'main') ===
+    match /studioProfile/{profileId} {
+      allow get: if profileId == 'main';
+      allow list: if false;
+      allow create: if profileId == 'main' &&
+        isVerifiedGoogleUser() &&
+        isValidStudioProfile(incoming()) &&
+        incoming().updatedAt == request.time &&
+        isSuperAdmin();
+      allow update: if profileId == 'main' &&
+        isVerifiedGoogleUser() &&
+        isValidStudioProfile(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'studioName', 'logoUrl', 'founderName', 'founderTitle',
+          'founderPhotoUrl', 'slogan', 'bio', 'email', 'phone', 'updatedAt'
+        ]) &&
+        isSuperAdmin();
+      allow delete: if false;
+    }
+
+    // === Public Gallery Items ===
+    match /galleryItems/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isVerifiedGoogleUser() &&
+        isValidId(itemId) &&
+        isValidGalleryItem(incoming()) &&
+        incoming().updatedAt == request.time &&
+        isAuthorizedStaff();
+      allow update: if isVerifiedGoogleUser() &&
+        isValidId(itemId) &&
+        isValidGalleryItem(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'client', 'category', 'thumbnailUrl', 'videoUrl',
+          'duration', 'year', 'description', 'awards', 'featured', 'director', 'tags', 'updatedAt'
+        ]) &&
+        isAuthorizedStaff();
+      allow delete: if isVerifiedGoogleUser() &&
+        isValidId(itemId) &&
+        isAuthorizedStaff();
+    }
+
+    // === Private Customer Leads (PII isolated to Super Admin & Studio Producer) ===
+    match /leads/{leadId} {
+      allow get: if isValidId(leadId) && isLeadManager();
+      allow list: if isLeadManager();
+      // Public booking inquiry creation with strict schema, status='New', and server timestamp
+      allow create: if isValidId(leadId) &&
+        isValidLead(incoming()) &&
+        incoming().status == 'New' &&
+        incoming().createdAt == request.time &&
+        !('updatedAt' in incoming());
+      allow update: if isVerifiedGoogleUser() &&
+        isValidId(leadId) &&
+        isValidLead(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        isLeadManager();
+      allow delete: if isVerifiedGoogleUser() &&
+        isValidId(leadId) &&
+        isLeadManager();
+
+      // === Lead Internal Notes Subcollection (Master Gate) ===
+      match /notes/{noteId} {
+        allow get: if isValidId(leadId) && isValidId(noteId) &&
+          exists(/databases/$(database)/documents/leads/$(leadId)) &&
+          isLeadManager();
+        allow list: if isValidId(leadId) &&
+          exists(/databases/$(database)/documents/leads/$(leadId)) &&
+          isLeadManager();
+        allow create: if isVerifiedGoogleUser() &&
+          isValidId(leadId) &&
+          isValidId(noteId) &&
+          isValidLeadNote(incoming()) &&
+          incoming().createdAt == request.time &&
+          exists(/databases/$(database)/documents/leads/$(leadId)) &&
+          isLeadManager();
+        allow update: if false;
+        allow delete: if isVerifiedGoogleUser() &&
+          isValidId(leadId) &&
+          isValidId(noteId) &&
+          isLeadManager();
+      }
+    }
+
+    // === Team Members & RBAC Authority (keyed by lowercased Google email) ===
+    match /teamMembers/{emailId} {
+      allow get: if isVerifiedGoogleUser() && isValidEmail(emailId) && (
+        emailId == authEmailLower() || isSuperAdmin()
+      );
+      allow list: if isSuperAdmin();
+      allow create: if isVerifiedGoogleUser() &&
+        isValidEmail(emailId) &&
+        isValidTeamMember(incoming(), emailId) &&
+        incoming().updatedAt == request.time &&
+        isSuperAdmin();
+      allow update: if isVerifiedGoogleUser() &&
+        isValidEmail(emailId) &&
+        isValidTeamMember(incoming(), emailId) &&
+        incoming().email == existing().email &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isSuperAdmin() &&
+            emailId != 'shay.etl.dayan@gmail.com' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role', 'status', 'lastLogin', 'updatedAt'])
+          ) ||
+          (
+            emailId == authEmailLower() &&
+            incoming().role == existing().role &&
+            incoming().status == existing().status &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['lastLogin', 'updatedAt'])
+          )
+        );
+      allow delete: if isVerifiedGoogleUser() &&
+        isValidEmail(emailId) &&
+        emailId != 'shay.etl.dayan@gmail.com' &&
+        isSuperAdmin();
+    }
+  }
+}

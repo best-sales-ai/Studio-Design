@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { X, Play, ExternalLink } from 'lucide-react';
 import { GalleryItem } from '../types';
+import { sanitizeUrl } from '../utils/url';
 
 interface GalleryModalProps {
   item: GalleryItem | null;
@@ -24,6 +25,9 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({ item, onClose }) => 
   }, [item, onClose]);
 
   if (!item) return null;
+
+  const safeThumbnailUrl = sanitizeUrl(item.thumbnailUrl);
+  const safeVideoUrl = sanitizeUrl(item.videoUrl);
 
   return (
     <div
@@ -57,29 +61,31 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({ item, onClose }) => 
         <div className="overflow-y-auto p-6 sm:p-8 space-y-7">
           <div className="relative aspect-video overflow-hidden bg-black border border-white/10">
             <img
-              src={item.thumbnailUrl}
+              src={safeThumbnailUrl}
               alt={item.title}
               referrerPolicy="no-referrer"
               className={`absolute inset-0 w-full h-full object-cover animate-ken-burns transition-opacity duration-500 ${
                 videoLoaded ? 'opacity-0' : 'opacity-100'
               }`}
             />
-            <video
-              src={item.videoUrl}
-              poster={item.thumbnailUrl}
-              controls
-              autoPlay
-              muted
-              playsInline
-              onCanPlay={() => setVideoLoaded(true)}
-              onError={() => setVideoLoaded(false)}
-              className={`relative z-10 w-full h-full object-cover transition-opacity duration-500 ${
-                videoLoaded ? 'opacity-100' : 'opacity-0'
-              }`}
-            />
-            {!videoLoaded && (
+            {safeVideoUrl && (
+              <video
+                src={safeVideoUrl}
+                poster={safeThumbnailUrl}
+                controls
+                autoPlay
+                muted
+                playsInline
+                onCanPlay={() => setVideoLoaded(true)}
+                onError={() => setVideoLoaded(false)}
+                className={`relative z-10 w-full h-full object-cover transition-opacity duration-500 ${
+                  videoLoaded ? 'opacity-100' : 'opacity-0'
+                }`}
+              />
+            )}
+            {!videoLoaded && safeVideoUrl && (
               <a
-                href={item.videoUrl}
+                href={safeVideoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="absolute inset-0 z-20 flex items-center justify-center bg-black/30 hover:bg-black/15 transition-colors"
@@ -105,15 +111,17 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({ item, onClose }) => 
                 </div>
               </div>
 
-              <a
-                href={item.videoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="self-start flex items-center gap-2.5 px-5 py-3 border border-white/20 hover:bg-[#D4AF37] hover:border-[#D4AF37] text-white hover:text-[#050505] text-xs font-semibold transition-colors whitespace-nowrap"
-              >
-                <span>פתח קובץ מאסטר</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+              {safeVideoUrl && (
+                <a
+                  href={safeVideoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="self-start flex items-center gap-2.5 px-5 py-3 border border-white/20 hover:bg-[#D4AF37] hover:border-[#D4AF37] text-white hover:text-[#050505] text-xs font-semibold transition-colors whitespace-nowrap"
+                >
+                  <span>פתח קובץ מאסטר</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              )}
             </div>
 
             <p className="text-neutral-300 text-base leading-relaxed max-w-3xl">
