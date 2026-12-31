@@ -20,7 +20,7 @@ export const Footer: React.FC<FooterProps> = ({ studioProfile, onOpenPrivacy, on
   };
 
   return (
-    <footer className="bg-[#050505] border-t border-white/15 pt-20 pb-12" dir="rtl">
+    <footer className="lg-surface-strong border-x-0 border-b-0 pt-20 pb-12" dir="rtl">
       <div className="cinema-container space-y-16">
         {/* 12-Column End-Credits Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 text-right">
@@ -32,27 +32,27 @@ export const Footer: React.FC<FooterProps> = ({ studioProfile, onOpenPrivacy, on
                   src={studioProfile.logoUrl}
                   alt={studioProfile.studioName}
                   referrerPolicy="no-referrer"
-                  className="w-8 h-8 object-cover border border-[#D4AF37]/40"
+                  className="w-8 h-8 rounded-full object-cover border border-[#D4AF37]/50"
                 />
               )}
               <span className="font-serif-editorial text-2xl font-bold tracking-[0.06em] text-white">
                 {studioProfile.studioName}
               </span>
             </div>
-            <p className="text-neutral-400 text-sm leading-relaxed max-w-sm">
+            <p className="text-neutral-300/80 text-sm leading-relaxed max-w-sm">
               {studioProfile.bio}
             </p>
             <div className="flex items-center gap-2 pt-1">
-              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 border border-white/15 hover:border-[#D4AF37] hover:text-[#D4AF37] flex items-center justify-center text-neutral-300 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full lg-btn-glass hover:text-[#D4AF37] flex items-center justify-center text-neutral-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]">
                 <Instagram className="w-4 h-4" />
               </a>
-              <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="w-10 h-10 border border-white/15 hover:border-[#D4AF37] hover:text-[#D4AF37] flex items-center justify-center text-neutral-300 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]">
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="w-10 h-10 rounded-full lg-btn-glass hover:text-[#D4AF37] flex items-center justify-center text-neutral-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]">
                 <Twitter className="w-4 h-4" />
               </a>
-              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="w-10 h-10 border border-white/15 hover:border-[#B22222] hover:text-[#e05252] flex items-center justify-center text-neutral-300 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]">
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="w-10 h-10 rounded-full lg-btn-glass hover:text-[#e86b6b] flex items-center justify-center text-neutral-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]">
                 <Youtube className="w-4 h-4" />
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-10 h-10 border border-white/15 hover:border-[#D4AF37] hover:text-[#D4AF37] flex items-center justify-center text-neutral-300 transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]">
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-10 h-10 rounded-full lg-btn-glass hover:text-[#D4AF37] flex items-center justify-center text-neutral-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]">
                 <Linkedin className="w-4 h-4" />
               </a>
             </div>
@@ -99,19 +99,19 @@ export const Footer: React.FC<FooterProps> = ({ studioProfile, onOpenPrivacy, on
                 נרשמת בהצלחה לרשימת ההקרנות.
               </p>
             ) : (
-              <form onSubmit={handleSubscribe} className="flex items-stretch">
+              <form onSubmit={handleSubscribe} className="flex items-center gap-2">
                 <input
                   type="email"
                   required
                   value={newsletterEmail}
                   onChange={(e) => setNewsletterEmail(e.target.value)}
                   placeholder="כתובת אימייל"
-                  className="w-full bg-[#0a0a0a] border border-white/15 border-l-0 px-4 py-3 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-[#D4AF37] text-right"
+                  className="w-full lg-input rounded-full px-4 py-2.5 text-xs text-white placeholder-neutral-400 text-right"
                 />
                 <button
                   type="submit"
                   aria-label="הרשמה לעדכונים"
-                  className="bg-[#D4AF37] hover:bg-[#e5c455] text-[#050505] font-bold px-4 transition-colors shrink-0 cursor-pointer"
+                  className="lg-btn-gold w-10 h-10 rounded-full flex items-center justify-center shrink-0 cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>

@@ -52,7 +52,7 @@ export const RolesManager: React.FC<RolesManagerProps> = ({
       {/* Add Member Form */}
       <form
         onSubmit={handleSubmit}
-        className="bg-[#0a0a0a] border border-white/12 p-6 space-y-4"
+        className="rounded-[26px] lg-surface lg-sheen p-6 space-y-4 overflow-hidden"
       >
         <div className="flex items-center justify-between">
           <h4 className="text-xs font-semibold text-white flex items-center gap-2 tracking-wider">
@@ -76,7 +76,7 @@ export const RolesManager: React.FC<RolesManagerProps> = ({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="לדוגמה: אלנה רוסטובה"
-              className="w-full bg-[#050505] border border-white/15 px-4 py-2.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
+              className="w-full lg-input rounded-xl px-4 py-2.5 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
             />
           </div>
           <div className="space-y-1.5">
@@ -87,7 +87,7 @@ export const RolesManager: React.FC<RolesManagerProps> = ({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@gmail.com"
-              className="w-full bg-[#050505] border border-white/15 px-4 py-2.5 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
+              className="w-full lg-input rounded-xl px-4 py-2.5 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
               dir="ltr"
             />
           </div>
@@ -97,15 +97,15 @@ export const RolesManager: React.FC<RolesManagerProps> = ({
               <select
                 value={role}
                 onChange={(e) => setRole(e.target.value as AdminRole)}
-                className="flex-grow bg-[#050505] border border-white/15 px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                className="flex-grow lg-input rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
               >
-                <option value="Super Admin">Super Admin</option>
-                <option value="Studio Producer">Studio Producer</option>
-                <option value="Content Curator">Content Curator</option>
+                <option value="Super Admin" className="bg-[#0d0d12]">Super Admin</option>
+                <option value="Studio Producer" className="bg-[#0d0d12]">Studio Producer</option>
+                <option value="Content Curator" className="bg-[#0d0d12]">Content Curator</option>
               </select>
               <button
                 type="submit"
-                className="px-5 bg-[#D4AF37] hover:bg-[#e5c455] text-[#050505] font-bold text-xs transition-colors shrink-0 cursor-pointer"
+                className="lg-btn-gold rounded-full px-5 font-bold text-xs shrink-0 cursor-pointer"
               >
                 הוסף
               </button>
@@ -115,11 +115,11 @@ export const RolesManager: React.FC<RolesManagerProps> = ({
       </form>
 
       {/* Team Directory Table */}
-      <div className="border border-white/12 bg-[#0a0a0a] overflow-hidden">
+      <div className="rounded-[26px] lg-surface lg-sheen overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-right border-collapse">
             <thead>
-              <tr className="border-b border-white/12 bg-[#050505] text-[11px] font-medium text-neutral-400 tracking-wider">
+              <tr className="border-b border-white/10 bg-white/[0.03] text-[11px] font-medium text-neutral-300 tracking-wider">
                 <th className="py-3.5 px-5 font-medium">שם</th>
                 <th className="py-3.5 px-5 font-medium">אימייל Google</th>
                 <th className="py-3.5 px-5 font-medium">תפקיד</th>
@@ -152,15 +152,15 @@ export const RolesManager: React.FC<RolesManagerProps> = ({
                           onChange={(e) =>
                             onUpdateRole(member.id, e.target.value as AdminRole)
                           }
-                          className="bg-[#050505] border border-white/15 px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#D4AF37] cursor-pointer"
+                          className="lg-input rounded-full px-3 py-1.5 text-xs text-white cursor-pointer"
                         >
-                          <option value="Super Admin">Super Admin</option>
-                          <option value="Studio Producer">Studio Producer</option>
-                          <option value="Content Curator">Content Curator</option>
+                          <option value="Super Admin" className="bg-[#0d0d12]">Super Admin</option>
+                          <option value="Studio Producer" className="bg-[#0d0d12]">Studio Producer</option>
+                          <option value="Content Curator" className="bg-[#0d0d12]">Content Curator</option>
                         </select>
                       )}
                     </td>
-                    <td className="py-4 px-5 text-xs text-neutral-500 font-mono tabular-nums">
+                    <td className="py-4 px-5 text-xs text-neutral-400 font-mono tabular-nums">
                       {member.lastLogin}
                     </td>
                     <td className="py-4 px-5 text-left">
@@ -174,7 +174,7 @@ export const RolesManager: React.FC<RolesManagerProps> = ({
                                   onDeleteMember(member.id);
                                   setConfirmDeleteId(null);
                                 }}
-                                className="h-8 px-2.5 bg-[#B22222] text-white text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                                className="h-8 px-3 rounded-full lg-btn-crimson text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>הסר</span>
@@ -183,7 +183,7 @@ export const RolesManager: React.FC<RolesManagerProps> = ({
                                 type="button"
                                 onClick={() => setConfirmDeleteId(null)}
                                 aria-label="בטל הסרה"
-                                className="w-8 h-8 border border-white/15 text-neutral-300 inline-flex items-center justify-center cursor-pointer"
+                                className="w-8 h-8 rounded-full lg-btn-glass text-neutral-200 inline-flex items-center justify-center cursor-pointer"
                               >
                                 <X className="w-3.5 h-3.5" />
                               </button>
@@ -193,7 +193,7 @@ export const RolesManager: React.FC<RolesManagerProps> = ({
                               type="button"
                               onClick={() => setConfirmDeleteId(member.id)}
                               aria-label={`הסר הרשאה של ${member.name}`}
-                              className="w-8 h-8 border border-white/12 hover:border-[#B22222] text-neutral-400 hover:text-[#e05252] inline-flex items-center justify-center transition-colors cursor-pointer"
+                              className="w-8 h-8 rounded-full lg-btn-glass text-neutral-300 hover:text-[#f07070] inline-flex items-center justify-center cursor-pointer"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
                             </button>

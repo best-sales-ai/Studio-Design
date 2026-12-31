@@ -131,29 +131,29 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
 
   return (
     <div className="space-y-6" dir="rtl">
-      {/* Toolbar (inspired by Twenty CRM / Linear) */}
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 border-b border-white/10 pb-5">
+      {/* Toolbar */}
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-grow">
           <div className="relative w-full sm:max-w-xs">
-            <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" />
+            <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 z-10 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="חיפוש לקוח, חברה או פרויקט..."
-              className="w-full bg-[#0a0a0a] border border-white/12 pr-10 pl-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#D4AF37] transition-colors"
+              className="w-full lg-input rounded-full pr-10 pl-4 py-2.5 text-sm text-white placeholder-neutral-400"
             />
           </div>
 
-          {/* Segmented View Switcher */}
-          <div className="inline-flex border border-white/12 bg-[#0a0a0a] self-start">
+          {/* Segmented Liquid Glass View Switcher */}
+          <div className="inline-flex p-1 rounded-full lg-surface-subtle self-start gap-1">
             <button
               type="button"
               onClick={() => setViewMode('table')}
-              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === 'table'
-                  ? 'bg-[#D4AF37] text-[#050505]'
-                  : 'text-neutral-400 hover:text-white'
+                  ? 'lg-btn-gold'
+                  : 'text-neutral-300 hover:text-white hover:bg-white/10'
               }`}
             >
               <LayoutList className="w-3.5 h-3.5" />
@@ -162,10 +162,10 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
             <button
               type="button"
               onClick={() => setViewMode('pipeline')}
-              className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold border-r border-white/12 transition-colors cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                 viewMode === 'pipeline'
-                  ? 'bg-[#D4AF37] text-[#050505]'
-                  : 'text-neutral-400 hover:text-white'
+                  ? 'lg-btn-gold'
+                  : 'text-neutral-300 hover:text-white hover:bg-white/10'
               }`}
             >
               <Columns3 className="w-3.5 h-3.5" />
@@ -178,7 +178,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
           type="button"
           onClick={handleExportCsv}
           disabled={filteredLeads.length === 0}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-white/15 hover:border-[#D4AF37] hover:text-[#D4AF37] disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium text-neutral-200 transition-colors cursor-pointer self-start xl:self-auto"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full lg-btn-glass hover:text-[#D4AF37] disabled:opacity-40 disabled:cursor-not-allowed text-xs font-medium text-neutral-100 cursor-pointer self-start xl:self-auto"
         >
           <Download className="w-3.5 h-3.5" />
           <span>ייצוא CSV</span>
@@ -218,11 +218,11 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
 
       {/* TABLE VIEW */}
       {viewMode === 'table' ? (
-        <div className="border border-white/12 bg-[#0a0a0a] overflow-hidden">
+        <div className="rounded-[26px] lg-surface lg-sheen overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-right border-collapse">
               <thead>
-                <tr className="border-b border-white/12 bg-[#050505] text-[11px] font-medium text-neutral-400 tracking-wider">
+                <tr className="border-b border-white/10 bg-white/[0.03] text-[11px] font-medium text-neutral-300 tracking-wider">
                   <th className="py-3.5 px-5 font-medium">לקוח ואיש קשר</th>
                   <th className="py-3.5 px-5 font-medium">חברה וסוג פרויקט</th>
                   <th className="py-3.5 px-5 font-medium">תקציב</th>
@@ -267,10 +267,10 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                           onChange={(e) =>
                             onUpdateStatus(lead.id, e.target.value as Lead['status'])
                           }
-                          className={`bg-[#050505] border ${meta.borderClass} ${meta.textClass} px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-[#D4AF37] cursor-pointer`}
+                          className={`bg-white/[0.05] rounded-full border ${meta.borderClass} ${meta.textClass} px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-[#D4AF37] cursor-pointer`}
                         >
                           {STATUS_ORDER.map((st) => (
-                            <option key={st} value={st} className="bg-[#050505] text-white">
+                            <option key={st} value={st} className="bg-[#0d0d12] text-white">
                               {STATUS_META[st].label}
                             </option>
                           ))}
@@ -290,7 +290,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                                   setConfirmDeleteId(null);
                                 }}
                                 aria-label="אשר מחיקת פנייה"
-                                className="h-8 px-2.5 bg-[#B22222] text-white text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                                className="h-8 px-3 rounded-full lg-btn-crimson text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>מחק</span>
@@ -299,7 +299,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                                 type="button"
                                 onClick={() => setConfirmDeleteId(null)}
                                 aria-label="בטל מחיקה"
-                                className="w-8 h-8 border border-white/15 text-neutral-300 hover:text-white inline-flex items-center justify-center cursor-pointer"
+                                className="w-8 h-8 rounded-full lg-btn-glass text-neutral-200 hover:text-white inline-flex items-center justify-center cursor-pointer"
                               >
                                 <X className="w-3.5 h-3.5" />
                               </button>
@@ -310,7 +310,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                                 type="button"
                                 onClick={() => onSelectLead(lead)}
                                 aria-label={`פתח פרטים של ${lead.name}`}
-                                className="w-8 h-8 border border-white/12 hover:border-[#D4AF37] text-neutral-400 hover:text-[#D4AF37] inline-flex items-center justify-center transition-colors cursor-pointer"
+                                className="w-8 h-8 rounded-full lg-btn-glass text-neutral-300 hover:text-[#D4AF37] inline-flex items-center justify-center cursor-pointer"
                               >
                                 <ArrowUpLeft className="w-4 h-4" />
                               </button>
@@ -318,7 +318,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                                 type="button"
                                 onClick={() => setConfirmDeleteId(lead.id)}
                                 aria-label={`מחק את ${lead.name}`}
-                                className="w-8 h-8 border border-white/12 hover:border-[#B22222] text-neutral-400 hover:text-[#e05252] inline-flex items-center justify-center transition-colors cursor-pointer"
+                                className="w-8 h-8 rounded-full lg-btn-glass text-neutral-300 hover:text-[#f07070] inline-flex items-center justify-center cursor-pointer"
                               >
                                 <Trash2 className="w-3.5 h-3.5" />
                               </button>
@@ -353,14 +353,14 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
             return (
               <div
                 key={stage}
-                className="border border-white/12 bg-[#080808] flex flex-col min-h-[320px]"
+                className="rounded-3xl lg-surface flex flex-col min-h-[320px] overflow-hidden"
               >
-                <div className="px-4 py-3.5 border-b border-white/10 bg-[#050505] flex items-center justify-between">
+                <div className="px-4 py-3.5 border-b border-white/10 bg-white/[0.03] flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className={`w-1.5 h-1.5 ${meta.dotClass}`} />
+                    <span className={`w-1.5 h-1.5 rounded-full ${meta.dotClass}`} />
                     <span className="text-xs font-semibold text-white">{meta.label}</span>
                   </div>
-                  <span className="font-mono text-[11px] text-neutral-500 tabular-nums">
+                  <span className="font-mono text-[11px] text-neutral-400 tabular-nums">
                     {stageLeads.length}
                   </span>
                 </div>
@@ -371,18 +371,18 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                       key={lead.id}
                       type="button"
                       onClick={() => onSelectLead(lead)}
-                      className="w-full text-right p-4 bg-[#0f0f0f] border border-white/10 hover:border-[#D4AF37]/60 transition-colors space-y-2.5 cursor-pointer group"
+                      className="w-full text-right p-4 rounded-2xl lg-surface-subtle hover:border-[#D4AF37]/60 hover:bg-white/[0.08] transition-all space-y-2.5 cursor-pointer group"
                     >
                       <div className="space-y-0.5">
                         <p className="text-sm font-semibold text-white group-hover:text-[#D4AF37] transition-colors truncate">
                           {lead.name}
                         </p>
-                        <p className="text-xs text-neutral-500 truncate">
+                        <p className="text-xs text-neutral-400 truncate">
                           {lead.company || 'לקוח עצמאי'}
                         </p>
                       </div>
                       <div className="pt-2 border-t border-white/8 flex items-center justify-between gap-2 text-[11px]">
-                        <span className="text-neutral-400 truncate">{lead.projectType}</span>
+                        <span className="text-neutral-300 truncate">{lead.projectType}</span>
                         <span className="font-mono text-[#D4AF37] tabular-nums shrink-0" dir="ltr">
                           {lead.budget}
                         </span>
@@ -390,7 +390,7 @@ export const LeadsTable: React.FC<LeadsTableProps> = ({
                     </button>
                   ))}
                   {stageLeads.length === 0 && (
-                    <div className="h-24 flex items-center justify-center border border-dashed border-white/8 text-[11px] text-neutral-600">
+                    <div className="h-24 rounded-2xl flex items-center justify-center border border-dashed border-white/12 text-[11px] text-neutral-500">
                       אין פניות בשלב זה
                     </div>
                   )}

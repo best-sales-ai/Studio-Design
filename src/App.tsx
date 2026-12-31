@@ -33,7 +33,7 @@ import { PrivacyModal } from './components/PrivacyModal';
 import { AdminLogin } from './components/crm/AdminLogin';
 import { CrmDashboard } from './components/crm/CrmDashboard';
 import { ErrorBoundary } from './components/crm/ErrorBoundary';
-import { ScrollProgressRail, EditorialMarquee } from './components/MotionPrimitives';
+import { ScrollProgressRail, EditorialMarquee, LiquidGlassBackdrop } from './components/MotionPrimitives';
 import {
   GalleryItem,
   Lead,
@@ -589,9 +589,11 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div
         id="top"
-        className="min-h-screen bg-[#050505] text-neutral-100 flex flex-col selection:bg-[#D4AF37] selection:text-black font-sans"
+        className="relative min-h-screen bg-[#050507] text-neutral-100 flex flex-col selection:bg-[#D4AF37] selection:text-black font-sans"
         dir="rtl"
       >
+        <LiquidGlassBackdrop />
+        <div className="relative z-10 flex flex-col flex-grow min-h-screen">
         {activeView === 'website' && <ScrollProgressRail />}
 
         <Navbar
@@ -663,26 +665,26 @@ export default function App() {
               />
             ) : (
               <div className="flex-grow flex flex-col">
-                <div className="bg-[#050505] border-b border-white/10 px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <div className="lg-surface-strong border-x-0 border-t-0 px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-3">
                     <span className="text-[#D4AF37] font-mono" dir="ltr">
                       {currentUser?.email}
                     </span>
                     <span className="text-neutral-500">·</span>
-                    <span className="text-neutral-300 font-medium">{currentRole}</span>
+                    <span className="text-neutral-200 font-medium">{currentRole}</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setActiveView('website')}
-                      className="px-4 py-1.5 bg-white/5 hover:bg-[#D4AF37] hover:text-[#050505] text-white font-medium border border-white/15 transition-colors cursor-pointer"
+                      className="lg-btn-glass px-4 py-1.5 rounded-full text-white hover:text-[#D4AF37] font-medium cursor-pointer"
                     >
                       חזרה לאתר הראשי
                     </button>
                     <button
                       type="button"
                       onClick={handleSignOut}
-                      className="flex items-center gap-1.5 px-4 py-1.5 bg-[#B22222]/20 hover:bg-[#B22222] text-red-200 hover:text-white font-medium border border-[#B22222]/50 transition-colors cursor-pointer"
+                      className="lg-btn-crimson flex items-center gap-1.5 px-4 py-1.5 rounded-full font-medium cursor-pointer"
                     >
                       <LogOut className="w-3.5 h-3.5" />
                       <span>התנתק</span>
@@ -731,6 +733,7 @@ export default function App() {
           type={privacyModalState.type}
           onClose={() => setPrivacyModalState({ ...privacyModalState, isOpen: false })}
         />
+        </div>
       </div>
     </MotionConfig>
   );

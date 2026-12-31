@@ -122,29 +122,29 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/88"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-xl"
       role="dialog"
       aria-modal="true"
       aria-label={item ? 'עריכת יצירה בגלריה' : 'הוספת יצירה חדשה'}
       dir="rtl"
     >
       <div
-        className="relative w-full max-w-3xl bg-[#0a0a0a] border border-[#D4AF37]/40 overflow-hidden shadow-2xl flex flex-col max-h-[90vh] text-right"
+        className="relative w-full max-w-3xl rounded-[28px] lg-surface-strong lg-sheen overflow-hidden flex flex-col max-h-[90vh] text-right"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="h-[2px] w-full bg-gradient-to-l from-[#D4AF37] via-[#B22222] to-transparent" />
 
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-[#050505]">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-white/[0.03]">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 border border-[#D4AF37]/50 bg-[#D4AF37]/10 flex items-center justify-center text-[#D4AF37]">
+            <div className="w-9 h-9 rounded-xl border border-[#D4AF37]/45 bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37]">
               <Film className="w-4 h-4" />
             </div>
             <div>
               <h3 className="font-serif-editorial text-xl font-bold text-white leading-none">
                 {item ? 'עריכת יצירה בגלריה' : 'הוספת יצירה חדשה'}
               </h3>
-              <p className="text-xs text-neutral-400 mt-1">
+              <p className="text-xs text-neutral-300/80 mt-1">
                 השינויים מתעדכנים מיידית בארכיון הסרטים באתר
               </p>
             </div>
@@ -153,7 +153,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="סגור חלון"
-            className="w-9 h-9 border border-white/15 hover:border-[#B22222] hover:bg-[#B22222] text-neutral-300 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-9 h-9 rounded-full lg-btn-glass hover:bg-[#B22222] hover:border-[#B22222] text-neutral-200 hover:text-white flex items-center justify-center cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -171,7 +171,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="לדוגמה: לילה על השדרה"
-                  className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
                 />
               </div>
               <div className="space-y-2">
@@ -182,7 +182,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                   value={formData.client}
                   onChange={(e) => setFormData({ ...formData, client: e.target.value })}
                   placeholder="שם המותג"
-                  className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
                 />
               </div>
             </div>
@@ -195,14 +195,14 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                   onChange={(e) =>
                     setFormData({ ...formData, category: e.target.value as GalleryItem['category'] })
                   }
-                  className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
                 >
-                  <option value="Commercial">Commercial</option>
-                  <option value="Narrative">Narrative</option>
-                  <option value="VFX & CGI">VFX & CGI</option>
-                  <option value="Fashion">Fashion</option>
-                  <option value="Music Video">Music Video</option>
-                  <option value="Experimental">Experimental</option>
+                  <option value="Commercial" className="bg-[#0d0d12]">Commercial</option>
+                  <option value="Narrative" className="bg-[#0d0d12]">Narrative</option>
+                  <option value="VFX & CGI" className="bg-[#0d0d12]">VFX & CGI</option>
+                  <option value="Fashion" className="bg-[#0d0d12]">Fashion</option>
+                  <option value="Music Video" className="bg-[#0d0d12]">Music Video</option>
+                  <option value="Experimental" className="bg-[#0d0d12]">Experimental</option>
                 </select>
               </div>
 
@@ -212,7 +212,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                   type="text"
                   value={formData.director}
                   onChange={(e) => setFormData({ ...formData, director: e.target.value })}
-                  className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
                 />
               </div>
 
@@ -224,7 +224,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                     value={formData.duration}
                     onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
                     placeholder="01:30"
-                    className="w-full bg-[#050505] border border-white/15 px-3 py-3 text-sm text-white font-mono focus:outline-none focus:border-[#D4AF37] text-center"
+                    className="w-full lg-input rounded-xl px-3 py-3 text-sm text-white font-mono focus:outline-none focus:border-[#D4AF37] text-center"
                     dir="ltr"
                   />
                 </div>
@@ -235,7 +235,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                     value={formData.year}
                     onChange={(e) => setFormData({ ...formData, year: e.target.value })}
                     placeholder="2026"
-                    className="w-full bg-[#050505] border border-white/15 px-3 py-3 text-sm text-white font-mono focus:outline-none focus:border-[#D4AF37] text-center"
+                    className="w-full lg-input rounded-xl px-3 py-3 text-sm text-white font-mono focus:outline-none focus:border-[#D4AF37] text-center"
                     dir="ltr"
                   />
                 </div>
@@ -251,7 +251,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                   value={formData.thumbnailUrl}
                   onChange={(e) => setFormData({ ...formData, thumbnailUrl: e.target.value })}
                   placeholder="https://..."
-                  className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
+                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
                   dir="ltr"
                 />
               </div>
@@ -262,7 +262,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                   value={formData.videoUrl}
                   onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
                   placeholder="https://..."
-                  className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
+                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
                   dir="ltr"
                 />
               </div>
@@ -282,7 +282,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 placeholder="תיאור קולנועי קצר על ההפקה..."
-                className="w-full bg-[#050505] border border-white/15 p-4 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] resize-none"
+                className="w-full lg-input rounded-xl p-4 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] resize-none"
               />
             </div>
 
@@ -294,7 +294,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                   value={formData.awardsString}
                   onChange={(e) => setFormData({ ...formData, awardsString: e.target.value })}
                   placeholder="קאן ליאונז, קליו 2026"
-                  className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
                 />
               </div>
               <div className="space-y-2">
@@ -304,7 +304,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                   value={formData.tagsString}
                   onChange={(e) => setFormData({ ...formData, tagsString: e.target.value })}
                   placeholder="רכב, קולנוע, פריז"
-                  className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
                 />
               </div>
             </div>
@@ -323,7 +323,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
 
             <button
               type="submit"
-              className="w-full flex items-center justify-center gap-2 bg-[#D4AF37] hover:bg-[#e5c455] text-[#050505] font-bold py-4 transition-colors text-sm cursor-pointer"
+              className="lg-btn-gold w-full rounded-full flex items-center justify-center gap-2 font-bold py-4 text-sm cursor-pointer"
             >
               <Upload className="w-4 h-4" />
               <span>{item ? 'שמור עדכונים' : 'פרסם יצירה לגלריה'}</span>

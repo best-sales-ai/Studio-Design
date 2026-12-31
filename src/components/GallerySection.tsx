@@ -35,7 +35,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
   return (
     <section
       id="gallery"
-      className="py-24 md:py-36 bg-[#050505] border-t border-white/10"
+      className="py-24 md:py-36 bg-transparent border-t border-white/10"
       dir="rtl"
     >
       <div className="cinema-container space-y-14">
@@ -55,40 +55,34 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
             </div>
 
             <div className="lg:col-span-4 relative">
-              <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none" />
+              <Search className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none z-10" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="חיפוש לפי שם, לקוח או במאי..."
-                className="w-full bg-[#0a0a0a] border border-white/15 pr-11 pl-4 py-3 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#D4AF37] transition-colors text-right"
+                className="w-full lg-input rounded-full pr-11 pl-5 py-3 text-sm text-white placeholder-neutral-400 text-right"
               />
             </div>
           </div>
         </ScrollReveal>
 
-        {/* Crisp Architectural Category Filter Strip */}
+        {/* Liquid Glass Category Filter Bar */}
         <ScrollReveal delay={0.05}>
-          <div className="flex items-center gap-0 border-y border-white/10 overflow-x-auto scrollbar-none">
+          <div className="inline-flex max-w-full items-center gap-1 p-1.5 rounded-full lg-surface-subtle overflow-x-auto scrollbar-none">
             {CATEGORIES.map((cat) => {
               const isActive = selectedCategory === cat.id;
               return (
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`relative px-6 py-4 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  className={`relative px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all cursor-pointer ${
                     isActive
-                      ? 'text-[#D4AF37] font-bold bg-white/[0.03]'
-                      : 'text-neutral-400 hover:text-white'
+                      ? 'lg-btn-gold font-bold'
+                      : 'text-neutral-300 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   {cat.label}
-                  {isActive && (
-                    <span
-                      aria-hidden="true"
-                      className="absolute bottom-0 inset-x-0 h-[2px] bg-[#D4AF37]"
-                    />
-                  )}
                 </button>
               );
             })}
@@ -97,14 +91,14 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
 
         {/* 12-Column Asymmetric Cinema Archive Grid */}
         {filteredItems.length === 0 ? (
-          <div className="py-24 text-center border border-white/10 bg-[#0a0a0a] space-y-5">
-            <p className="text-neutral-300 text-lg">לא נמצאו סרטים התואמים את הסינון.</p>
+          <div className="py-24 text-center rounded-3xl lg-surface lg-sheen space-y-5">
+            <p className="text-neutral-200 text-lg">לא נמצאו סרטים התואמים את הסינון.</p>
             <button
               onClick={() => {
                 setSelectedCategory('All');
                 setSearchQuery('');
               }}
-              className="px-7 py-3 bg-[#D4AF37] text-[#050505] text-sm font-bold hover:bg-[#e5c455] transition-colors cursor-pointer"
+              className="lg-btn-gold rounded-full px-7 py-3 text-sm font-bold cursor-pointer"
             >
               איפוס סינון
             </button>
@@ -123,11 +117,11 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
                   <TiltCard3D
                     onClick={() => onSelectItem(item)}
                     maxTilt={isHeroFeature ? 2.5 : 4.5}
-                    className="group bg-[#0a0a0a] border border-white/10 hover:border-[#D4AF37]/60 transition-colors duration-300 cursor-pointer flex flex-col h-full"
+                    className="group p-2.5 rounded-[28px] lg-surface lg-sheen hover:border-[#D4AF37]/50 transition-colors duration-300 cursor-pointer flex flex-col h-full overflow-hidden"
                   >
                     {/* Widescreen Media Viewport */}
                     <div
-                      className={`relative overflow-hidden bg-black ${
+                      className={`relative overflow-hidden bg-black rounded-[20px] ${
                         isHeroFeature ? 'aspect-[16/9] md:aspect-[21/9]' : 'aspect-[16/9]'
                       }`}
                     >
@@ -139,13 +133,9 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
 
-                      {/* Subtle golden optical framing corners on hover */}
-                      <div className="pointer-events-none absolute top-4 right-4 w-5 h-5 border-t border-r border-[#D4AF37]/0 group-hover:border-[#D4AF37]/90 transition-colors duration-300" />
-                      <div className="pointer-events-none absolute top-4 left-4 w-5 h-5 border-t border-l border-[#D4AF37]/0 group-hover:border-[#D4AF37]/90 transition-colors duration-300" />
-
-                      {/* Centered Play Affordance */}
+                      {/* Centered Liquid Glass Play Affordance */}
                       <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <div className="w-16 h-16 bg-[#B22222] text-white flex items-center justify-center shadow-2xl transform scale-90 group-hover:scale-100 transition-transform duration-300 border border-white/25">
+                        <div className="w-16 h-16 rounded-full lg-btn-crimson flex items-center justify-center transform scale-90 group-hover:scale-100 transition-transform duration-300">
                           <Play className="w-6 h-6 fill-white mr-0.5" />
                         </div>
                       </div>

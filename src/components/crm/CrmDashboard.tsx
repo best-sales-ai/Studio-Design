@@ -136,9 +136,9 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
   ];
 
   return (
-    <div className="flex-grow bg-[#050505] text-neutral-100 flex flex-col lg:flex-row" dir="rtl">
-      {/* Persistent Right-Anchored Sidebar (Twenty CRM / Linear layout) */}
-      <aside className="lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-l border-white/10 bg-[#080808] flex flex-col justify-between">
+    <div className="flex-grow bg-transparent text-neutral-100 flex flex-col lg:flex-row gap-4 lg:gap-6 p-3 sm:p-5 lg:p-6" dir="rtl">
+      {/* Persistent Right-Anchored Liquid Glass Sidebar */}
+      <aside className="lg:w-64 shrink-0 rounded-[26px] lg-surface-strong lg-sheen flex flex-col justify-between overflow-hidden lg:self-start lg:sticky lg:top-[88px]">
         <div>
           <div className="px-6 py-6 border-b border-white/10 space-y-1.5">
             <p className="font-mono text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase" dir="ltr">
@@ -147,10 +147,10 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
             <h1 className="font-serif-editorial text-2xl font-bold text-white leading-none">
               {studioProfile.studioName}
             </h1>
-            <p className="text-[11px] text-neutral-500">{currentRole}</p>
+            <p className="text-[11px] text-neutral-400">{currentRole}</p>
           </div>
 
-          <nav className="flex lg:flex-col overflow-x-auto scrollbar-none p-2 lg:p-3 gap-1">
+          <nav className="flex lg:flex-col overflow-x-auto scrollbar-none p-2.5 gap-1.5">
             {navItems
               .filter((item) => item.visible)
               .map((item) => {
@@ -160,10 +160,10 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
                     key={item.id}
                     type="button"
                     onClick={() => setActiveTab(item.id)}
-                    className={`flex items-center justify-between gap-3 px-4 py-3 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border-r-2 ${
+                    className={`flex items-center justify-between gap-3 px-4 py-2.5 rounded-full lg:rounded-2xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-[#D4AF37]/10 border-r-[#D4AF37] text-[#D4AF37]'
-                        : 'border-r-transparent text-neutral-400 hover:text-white hover:bg-white/[0.03]'
+                        ? 'lg-btn-gold'
+                        : 'text-neutral-300 hover:text-white hover:bg-white/[0.08]'
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
@@ -171,7 +171,13 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
                       <span>{item.label}</span>
                     </span>
                     {item.badge !== undefined && (
-                      <span className="font-mono text-[10px] px-1.5 py-0.5 bg-[#D4AF37] text-[#050505] font-bold tabular-nums">
+                      <span
+                        className={`font-mono text-[10px] px-2 py-0.5 rounded-full font-bold tabular-nums ${
+                          isActive
+                            ? 'bg-[#050505]/20 text-[#050505]'
+                            : 'bg-[#D4AF37] text-[#050505]'
+                        }`}
+                      >
                         {item.badge}
                       </span>
                     )}
@@ -182,20 +188,20 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
         </div>
 
         <div className="hidden lg:block px-6 py-5 border-t border-white/10 space-y-1.5">
-          <div className="flex items-center gap-2 text-[11px] text-neutral-300 font-medium">
+          <div className="flex items-center gap-2 text-[11px] text-neutral-200 font-medium">
             <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
             <span>Google Auth פעיל</span>
           </div>
-          <p className="text-[10px] text-neutral-600 leading-relaxed">
+          <p className="text-[10px] text-neutral-400 leading-relaxed">
             גישה מוגבלת לחשבונות מורשים מאומתים בלבד עם חוקי Firestore.
           </p>
         </div>
       </aside>
 
-      {/* Main Executive Canvas */}
-      <main className="flex-grow min-w-0 p-5 sm:p-8 lg:p-10 space-y-8">
-        {/* Sharp Hairline KPI Strip */}
-        <div className="grid grid-cols-2 xl:grid-cols-4 border border-white/12 bg-[#0a0a0a] divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-white/10">
+      {/* Main Executive Glass Canvas */}
+      <main className="flex-grow min-w-0 space-y-6">
+        {/* Liquid Glass KPI Strip */}
+        <div className="relative grid grid-cols-2 xl:grid-cols-4 rounded-[26px] lg-surface lg-sheen divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-white/10 overflow-hidden">
           <div className="p-5 sm:p-6 space-y-2">
             <div className="flex items-center justify-between text-[11px] text-neutral-500">
               <span>סה״כ פניות</span>

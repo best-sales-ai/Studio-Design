@@ -11,7 +11,7 @@ export const StudioSection: React.FC<StudioSectionProps> = ({ studioProfile, tes
   return (
     <section
       id="studio"
-      className="py-24 md:py-36 bg-[#050505] border-t border-white/10"
+      className="py-24 md:py-36 bg-transparent border-t border-white/10"
       dir="rtl"
     >
       <div className="cinema-container space-y-24">
@@ -58,19 +58,19 @@ export const StudioSection: React.FC<StudioSectionProps> = ({ studioProfile, tes
           <ScrollReveal delay={0.1} className="lg:col-span-5 flex">
             <TiltCard3D
               maxTilt={3.5}
-              className="w-full bg-[#0a0a0a] border border-white/15 flex flex-col justify-between overflow-hidden"
+              className="w-full p-2.5 rounded-[28px] lg-surface lg-sheen flex flex-col justify-between overflow-hidden"
             >
-              <div className="relative aspect-[4/5] w-full overflow-hidden bg-black">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-black">
                 <img
                   src={studioProfile.founderPhotoUrl}
                   alt={studioProfile.founderName}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
               </div>
 
-              <div className="p-8 space-y-3 text-right -mt-12 relative z-10">
+              <div className="p-6 space-y-3 text-right -mt-12 relative z-10">
                 <p className="text-xs font-semibold text-[#D4AF37]">
                   {studioProfile.founderTitle}
                 </p>
@@ -93,8 +93,8 @@ export const StudioSection: React.FC<StudioSectionProps> = ({ studioProfile, tes
         {/* Monumental Full-Width Hairline Quote Band */}
         {testimonials.length > 0 && (
           <ScrollReveal>
-            <div className="border-y border-white/10 py-16 md:py-24">
-              <div className="max-w-4xl mx-auto text-center space-y-8">
+            <div className="relative rounded-[32px] lg-surface lg-sheen px-8 py-16 md:px-14 md:py-24 overflow-hidden">
+              <div className="max-w-4xl mx-auto text-center space-y-8 relative z-10">
                 <p className="font-serif-editorial text-2xl sm:text-4xl lg:text-[2.75rem] font-medium text-white leading-[1.28] text-balance">
                   "{testimonials[0].quote}"
                 </p>
@@ -103,7 +103,7 @@ export const StudioSection: React.FC<StudioSectionProps> = ({ studioProfile, tes
                     src={testimonials[0].avatarUrl}
                     alt={testimonials[0].clientName}
                     referrerPolicy="no-referrer"
-                    className="w-11 h-11 object-cover border border-[#D4AF37]/50"
+                    className="w-12 h-12 rounded-full object-cover border border-[#D4AF37]/55"
                   />
                   <div className="text-right">
                     <div className="font-heading font-bold text-white">

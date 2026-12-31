@@ -49,15 +49,15 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
 
   return (
     <div
-      className="flex-grow min-h-[calc(100dvh-72px)] bg-[#050505] flex items-center justify-center p-6"
+      className="flex-grow min-h-[calc(100dvh-72px)] bg-transparent flex items-center justify-center p-6"
       dir="rtl"
     >
-      <div className="relative w-full max-w-md bg-[#0a0a0a] border border-[#D4AF37]/35 shadow-[0_32px_90px_rgba(0,0,0,0.9)] overflow-hidden">
+      <div className="relative w-full max-w-md rounded-[30px] lg-surface-strong lg-sheen overflow-hidden">
         <div className="h-[2px] w-full bg-gradient-to-l from-[#D4AF37] via-[#B22222] to-transparent" />
 
-        <div className="p-8 sm:p-10 space-y-8 text-center">
+        <div className="p-8 sm:p-10 space-y-8 text-center relative z-10">
           <div className="space-y-4">
-            <div className="w-12 h-12 border border-[#D4AF37]/50 bg-[#D4AF37]/10 mx-auto flex items-center justify-center text-[#D4AF37]">
+            <div className="w-12 h-12 rounded-2xl border border-[#D4AF37]/45 bg-[#D4AF37]/15 mx-auto flex items-center justify-center text-[#D4AF37]">
               <Lock className="w-5 h-5" />
             </div>
             <div className="space-y-1.5">
@@ -76,9 +76,9 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
           {displayError && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 p-3.5 bg-[#B22222]/15 border border-[#B22222]/50 text-right text-xs text-red-200 leading-relaxed"
+              className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-[#B22222]/25 border border-[#B22222]/55 text-right text-xs text-red-100 leading-relaxed"
             >
-              <AlertCircle className="w-4 h-4 text-[#e05252] shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-[#f07070] shrink-0 mt-0.5" />
               <span>{displayError}</span>
             </div>
           )}
@@ -87,7 +87,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
             type="button"
             onClick={handleGoogleLogin}
             disabled={isBusy}
-            className="w-full flex items-center justify-center gap-3 bg-[#FAFAFA] hover:bg-[#D4AF37] disabled:opacity-60 disabled:cursor-not-allowed text-[#050505] font-bold py-4 px-5 transition-colors text-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37] cursor-pointer"
+            className="w-full rounded-full flex items-center justify-center gap-3 bg-white/95 hover:bg-[#D4AF37] disabled:opacity-60 disabled:cursor-not-allowed text-[#050505] font-bold py-4 px-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_30px_-10px_rgba(0,0,0,0.6)] transition-all text-sm cursor-pointer"
           >
             {isBusy ? (
               <>

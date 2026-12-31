@@ -32,16 +32,16 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({ item, onClose }) => 
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 bg-black/92"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-10 bg-black/65 backdrop-blur-xl"
     >
       <div
-        className="relative w-full max-w-5xl bg-[#0a0a0a] border border-white/20 overflow-hidden shadow-2xl flex flex-col max-h-[92vh] text-right"
+        className="relative w-full max-w-5xl rounded-[28px] lg-surface-strong lg-sheen overflow-hidden flex flex-col max-h-[92vh] text-right"
         dir="rtl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top bar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#050505]">
-          <div className="flex items-center gap-2.5 text-xs text-neutral-300">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/[0.03]">
+          <div className="flex items-center gap-2.5 text-xs text-neutral-200">
             <span className="text-[#D4AF37] font-semibold">{item.category}</span>
             <span aria-hidden="true">·</span>
             <span className="tabular-nums">{item.year}</span>
@@ -51,7 +51,7 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({ item, onClose }) => 
           <button
             onClick={onClose}
             aria-label="סגור תצוגה"
-            className="w-10 h-10 border border-white/15 hover:bg-[#B22222] hover:border-[#B22222] text-neutral-200 hover:text-white transition-colors flex items-center justify-center cursor-pointer"
+            className="w-10 h-10 rounded-full lg-btn-glass hover:bg-[#B22222] hover:border-[#B22222] text-neutral-100 hover:text-white flex items-center justify-center cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -59,7 +59,7 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({ item, onClose }) => 
 
         {/* Scrollable screening body */}
         <div className="overflow-y-auto p-6 sm:p-8 space-y-7">
-          <div className="relative aspect-video overflow-hidden bg-black border border-white/10">
+          <div className="relative aspect-video overflow-hidden rounded-2xl bg-black border border-white/12">
             <img
               src={safeThumbnailUrl}
               alt={item.title}
@@ -91,7 +91,7 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({ item, onClose }) => 
                 className="absolute inset-0 z-20 flex items-center justify-center bg-black/30 hover:bg-black/15 transition-colors"
                 aria-label="הפעל סרטון"
               >
-                <div className="w-20 h-20 bg-[#D4AF37] text-[#050505] flex items-center justify-center shadow-2xl">
+                <div className="w-20 h-20 rounded-full lg-btn-gold flex items-center justify-center">
                   <Play className="w-8 h-8 fill-[#050505] mr-1" />
                 </div>
               </a>
@@ -116,7 +116,7 @@ export const GalleryModal: React.FC<GalleryModalProps> = ({ item, onClose }) => 
                   href={safeVideoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="self-start flex items-center gap-2.5 px-5 py-3 border border-white/20 hover:bg-[#D4AF37] hover:border-[#D4AF37] text-white hover:text-[#050505] text-xs font-semibold transition-colors whitespace-nowrap"
+                  className="self-start flex items-center gap-2.5 px-5 py-2.5 rounded-full lg-btn-glass text-white hover:text-[#D4AF37] text-xs font-semibold whitespace-nowrap"
                 >
                   <span>פתח קובץ מאסטר</span>
                   <ExternalLink className="w-3.5 h-3.5" />

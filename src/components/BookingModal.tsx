@@ -94,13 +94,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
   return (
     <div
       onClick={handleClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-black/88"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-black/65 backdrop-blur-xl"
       role="dialog"
       aria-modal="true"
       aria-label="הזמנת הפקה או פרויקט"
     >
       <div
-        className="relative w-full max-w-2xl bg-[#0a0a0a] border border-[#D4AF37]/40 overflow-hidden shadow-2xl flex flex-col max-h-[90vh] text-right"
+        className="relative w-full max-w-2xl rounded-[28px] lg-surface-strong lg-sheen overflow-hidden flex flex-col max-h-[90vh] text-right"
         dir="rtl"
         onClick={(e) => e.stopPropagation()}
       >
@@ -108,21 +108,21 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
         <div className="h-[2px] w-full bg-gradient-to-l from-[#D4AF37] via-[#B22222] to-transparent" />
 
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-[#050505]">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-white/[0.03]">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 border border-[#D4AF37]/50 bg-[#D4AF37]/10 flex items-center justify-center text-[#D4AF37]">
+            <div className="w-9 h-9 rounded-xl border border-[#D4AF37]/45 bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37]">
               <Film className="w-4 h-4" />
             </div>
             <div>
               <h3 className="font-serif-editorial text-xl font-bold text-white leading-none">הזמנת הפקה או פרויקט</h3>
-              <p className="text-xs text-neutral-400 mt-1">השאר פרטים ונציג מצוות ההפקה יחזור אליך בהקדם</p>
+              <p className="text-xs text-neutral-300/80 mt-1">השאר פרטים ונציג מצוות ההפקה יחזור אליך בהקדם</p>
             </div>
           </div>
           <button
             type="button"
             onClick={handleClose}
             aria-label="סגור טופס"
-            className="w-9 h-9 border border-white/15 hover:border-[#B22222] hover:bg-[#B22222] text-neutral-300 hover:text-white flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37] cursor-pointer"
+            className="w-9 h-9 rounded-full lg-btn-glass hover:bg-[#B22222] hover:border-[#B22222] text-neutral-200 hover:text-white flex items-center justify-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -132,7 +132,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
         <div className="overflow-y-auto p-6 sm:p-8">
           {submitted ? (
             <div className="py-16 text-center space-y-5">
-              <div className="w-14 h-14 bg-[#D4AF37]/10 border border-[#D4AF37] text-[#D4AF37] flex items-center justify-center mx-auto">
+              <div className="w-14 h-14 rounded-full bg-[#D4AF37]/15 border border-[#D4AF37]/60 text-[#D4AF37] flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-7 h-7" />
               </div>
               <div className="space-y-2">
@@ -153,18 +153,18 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="ישראל ישראלי"
-                    className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-right transition-colors"
+                    className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-400/70 text-right"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[11px] font-semibold text-neutral-300 tracking-wider">כתובת אימייל *</label>
+                  <label className="text-[11px] font-semibold text-neutral-200 tracking-wider">כתובת אימייל *</label>
                   <input
                     type="email"
                     required
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="name@company.com"
-                    className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left transition-colors"
+                    className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-400/70 text-left"
                     dir="ltr"
                   />
                 </div>
@@ -172,23 +172,23 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-[11px] font-semibold text-neutral-300 tracking-wider">חברה / ארגון</label>
+                  <label className="text-[11px] font-semibold text-neutral-200 tracking-wider">חברה / ארגון</label>
                   <input
                     type="text"
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="שם החברה"
-                    className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-right transition-colors"
+                    className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-400/70 text-right"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[11px] font-semibold text-neutral-300 tracking-wider">מספר טלפון</label>
+                  <label className="text-[11px] font-semibold text-neutral-200 tracking-wider">מספר טלפון</label>
                   <input
                     type="tel"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="050-0000000"
-                    className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left transition-colors"
+                    className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-400/70 text-left"
                     dir="ltr"
                   />
                 </div>
@@ -196,49 +196,49 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-[11px] font-semibold text-neutral-300 tracking-wider">סוג הפרויקט</label>
+                  <label className="text-[11px] font-semibold text-neutral-200 tracking-wider">סוג הפרויקט</label>
                   <select
                     value={formData.projectType}
                     onChange={(e) => setFormData({ ...formData, projectType: e.target.value })}
-                    className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37] text-right transition-colors"
+                    className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white text-right"
                   >
-                    <option value="קמפיין מסחרי">קמפיין מסחרי</option>
-                    <option value="סרט עלילתי / סדרה">סרט עלילתי / סדרה</option>
-                    <option value="הפקה וירטואלית / אולפן LED">הפקה וירטואלית / אולפן LED</option>
-                    <option value="VFX ואפקטים מתקדמים">VFX ואפקטים מתקדמים</option>
-                    <option value="סרטון אופנה">סרטון אופנה</option>
-                    <option value="קליפ מוזיקה">קליפ מוזיקה</option>
+                    <option value="קמפיין מסחרי" className="bg-[#0d0d12]">קמפיין מסחרי</option>
+                    <option value="סרט עלילתי / סדרה" className="bg-[#0d0d12]">סרט עלילתי / סדרה</option>
+                    <option value="הפקה וירטואלית / אולפן LED" className="bg-[#0d0d12]">הפקה וירטואלית / אולפן LED</option>
+                    <option value="VFX ואפקטים מתקדמים" className="bg-[#0d0d12]">VFX ואפקטים מתקדמים</option>
+                    <option value="סרטון אופנה" className="bg-[#0d0d12]">סרטון אופנה</option>
+                    <option value="קליפ מוזיקה" className="bg-[#0d0d12]">קליפ מוזיקה</option>
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[11px] font-semibold text-neutral-300 tracking-wider">תקציב משוער</label>
+                  <label className="text-[11px] font-semibold text-neutral-200 tracking-wider">תקציב משוער</label>
                   <select
                     value={formData.budget}
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37] text-right transition-colors"
+                    className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white text-right"
                   >
-                    <option value="$25,000 - $50,000">$25,000 - $50,000</option>
-                    <option value="$50,000 - $100,000">$50,000 - $100,000</option>
-                    <option value="$100,000 - $250,000">$100,000 - $250,000</option>
-                    <option value="$250,000+">$250,000+</option>
+                    <option value="$25,000 - $50,000" className="bg-[#0d0d12]">$25,000 - $50,000</option>
+                    <option value="$50,000 - $100,000" className="bg-[#0d0d12]">$50,000 - $100,000</option>
+                    <option value="$100,000 - $250,000" className="bg-[#0d0d12]">$100,000 - $250,000</option>
+                    <option value="$250,000+" className="bg-[#0d0d12]">$250,000+</option>
                   </select>
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="text-[11px] font-semibold text-neutral-300 tracking-wider">פרטי הפרויקט והחזון הוויזואלי *</label>
+                <label className="text-[11px] font-semibold text-neutral-200 tracking-wider">פרטי הפרויקט והחזון הוויזואלי *</label>
                 <textarea
                   rows={4}
                   required
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="ספר לנו על לוחות הזמנים, הכיוון האמנותי והדרישות הטכניות..."
-                  className="w-full bg-[#050505] border border-white/15 p-4 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] resize-none text-right transition-colors"
+                  className="w-full lg-input rounded-xl p-4 text-sm text-white placeholder-neutral-400/70 resize-none text-right"
                 />
               </div>
 
               {submitError && (
-                <p role="alert" className="text-xs text-red-300 bg-[#B22222]/15 border border-[#B22222]/50 px-4 py-3 text-right">
+                <p role="alert" className="text-xs text-red-200 bg-[#B22222]/25 border border-[#B22222]/55 rounded-xl px-4 py-3 text-right">
                   {submitError}
                 </p>
               )}
@@ -246,7 +246,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full flex items-center justify-center gap-2.5 bg-[#D4AF37] hover:bg-[#e5c455] disabled:opacity-60 disabled:cursor-not-allowed text-[#050505] font-bold py-4 transition-colors text-sm tracking-wide focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white cursor-pointer"
+                className="lg-btn-gold w-full rounded-full flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed font-bold py-4 text-sm tracking-wide cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 <span>{submitting ? 'שולח פנייה...' : 'שלח פנייה לצוות הסטודיו'}</span>

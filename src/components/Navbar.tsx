@@ -15,10 +15,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header
-      className="sticky top-0 z-40 bg-[#050505]/95 border-b border-white/10"
+      className="sticky top-0 z-40 h-[72px] px-3 sm:px-6 flex items-center"
       dir="rtl"
     >
-      <div className="cinema-container h-[72px] flex items-center justify-between gap-8">
+      <div className="relative w-full max-w-[1400px] mx-auto h-[56px] px-4 sm:px-6 lg:px-7 rounded-full lg-surface-strong lg-sheen flex items-center justify-between gap-6">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="#top"
@@ -26,54 +26,44 @@ export const Navbar: React.FC<NavbarProps> = ({
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
-          className="flex items-center gap-3 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
+          className="relative z-10 flex items-center gap-2.5 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/70 rounded-full"
         >
           {studioProfile.logoUrl && (
             <img
               src={studioProfile.logoUrl}
               alt={studioProfile.studioName}
               referrerPolicy="no-referrer"
-              className="w-7 h-7 object-cover border border-[#D4AF37]/50"
+              className="w-7 h-7 rounded-full object-cover border border-[#D4AF37]/55 shadow-[0_0_12px_rgba(212,175,55,0.28)]"
             />
           )}
-          <span className="font-serif-editorial text-2xl font-bold tracking-[0.06em] text-white group-hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0">
+          <span className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-[0.06em] text-white group-hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0">
             {studioProfile.studioName}
           </span>
         </a>
 
         {/* Zone 2: Clean single-line typography navigation */}
-        <nav className="hidden md:flex items-center gap-10 text-[13px] font-medium text-neutral-300">
-          <a
-            href="#acts"
-            className="relative py-1 hover:text-white transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-[1px] after:bg-[#D4AF37] hover:after:w-full after:transition-all after:duration-200"
-          >
-            רצף סצנות
-          </a>
-          <a
-            href="#showreel"
-            className="relative py-1 hover:text-white transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-[1px] after:bg-[#D4AF37] hover:after:w-full after:transition-all after:duration-200"
-          >
-            שואוריל
-          </a>
-          <a
-            href="#gallery"
-            className="relative py-1 hover:text-white transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-[1px] after:bg-[#D4AF37] hover:after:w-full after:transition-all after:duration-200"
-          >
-            ארכיון סרטים
-          </a>
-          <a
-            href="#services"
-            className="relative py-1 hover:text-white transition-colors whitespace-nowrap shrink-0 after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-[1px] after:bg-[#D4AF37] hover:after:w-full after:transition-all after:duration-200"
-          >
-            יכולות
-          </a>
+        <nav className="relative z-10 hidden md:flex items-center gap-1 text-[13px] font-medium text-neutral-200">
+          {[
+            { href: '#acts', label: 'רצף סצנות' },
+            { href: '#showreel', label: 'שואוריל' },
+            { href: '#gallery', label: 'ארכיון סרטים' },
+            { href: '#services', label: 'יכולות' },
+          ].map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="px-4 py-1.5 rounded-full hover:bg-white/10 hover:text-white transition-all duration-150 whitespace-nowrap shrink-0"
+            >
+              {link.label}
+            </a>
+          ))}
         </nav>
 
-        {/* Zone 3: Single sharp architectural primary action */}
-        <div className="hidden md:flex items-center shrink-0">
+        {/* Zone 3: Single liquid gold glass primary action */}
+        <div className="relative z-10 hidden md:flex items-center shrink-0">
           <button
             onClick={onOpenBooking}
-            className="flex items-center gap-2.5 bg-[#D4AF37] hover:bg-[#e5c455] text-[#050505] font-bold px-6 py-2.5 transition-colors duration-150 text-[13px] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505]"
+            className="lg-btn-gold flex items-center gap-2 rounded-full font-bold px-5 py-2 text-[13px] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507]"
           >
             <span>הזמן הפקה</span>
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -81,33 +71,33 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Mobile menu button */}
-        <div className="flex md:hidden items-center">
+        <div className="relative z-10 flex md:hidden items-center">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="תפריט ניווט"
-            className="w-11 h-11 flex items-center justify-center text-white border border-white/15 hover:border-[#D4AF37] transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-full lg-btn-glass flex items-center justify-center text-white cursor-pointer"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile dropdown */}
+      {/* Mobile Liquid Glass Dropdown Sheet */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#050505] border-t border-white/10 px-6 py-6 space-y-5">
-          <nav className="flex flex-col divide-y divide-white/10 text-base font-medium text-neutral-200">
-            <a href="#acts" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37]">רצף סצנות</a>
-            <a href="#showreel" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37]">שואוריל</a>
-            <a href="#gallery" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37]">ארכיון סרטים</a>
-            <a href="#studio" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37]">הסטודיו</a>
-            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37]">יכולות</a>
+        <div className="md:hidden fixed top-[74px] inset-x-3 rounded-3xl lg-surface-strong lg-sheen p-5 space-y-4 z-50">
+          <nav className="relative z-10 flex flex-col divide-y divide-white/10 text-base font-medium text-neutral-100">
+            <a href="#acts" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37] transition-colors">רצף סצנות</a>
+            <a href="#showreel" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37] transition-colors">שואוריל</a>
+            <a href="#gallery" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37] transition-colors">ארכיון סרטים</a>
+            <a href="#studio" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37] transition-colors">הסטודיו</a>
+            <a href="#services" onClick={() => setMobileMenuOpen(false)} className="py-3 hover:text-[#D4AF37] transition-colors">יכולות</a>
           </nav>
           <button
             onClick={() => {
               setMobileMenuOpen(false);
               onOpenBooking();
             }}
-            className="w-full py-3.5 bg-[#D4AF37] text-[#050505] font-bold text-center text-sm"
+            className="relative z-10 w-full py-3.5 rounded-full lg-btn-gold font-bold text-center text-sm cursor-pointer"
           >
             הזמן הפקה
           </button>

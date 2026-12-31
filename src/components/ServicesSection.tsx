@@ -45,7 +45,7 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenBooking 
   return (
     <section
       id="services"
-      className="py-24 md:py-36 bg-[#050505] border-t border-white/10"
+      className="py-24 md:py-36 bg-transparent border-t border-white/10"
       dir="rtl"
     >
       <div className="cinema-container space-y-16">
@@ -72,13 +72,13 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenBooking 
           </div>
         </ScrollReveal>
 
-        {/* Full-Width Architectural Hairline Index (A1.Gallery Signature) */}
-        <div className="border-t border-white/15 divide-y divide-white/15">
+        {/* Unified Liquid Glass Services Index */}
+        <div className="relative rounded-[28px] lg-surface lg-sheen divide-y divide-white/10 overflow-hidden">
           {SERVICES.map((service, idx) => (
             <ScrollReveal key={service.index} delay={idx * 0.05}>
               <button
                 onClick={onOpenBooking}
-                className="group relative w-full text-right py-10 md:py-12 px-2 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center transition-colors duration-200 hover:bg-white/[0.025] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
+                className="group relative w-full text-right py-9 md:py-11 px-6 sm:px-9 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center transition-colors duration-200 hover:bg-white/[0.06] cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
               >
                 {/* Hover top crimson-gold hairline sweep */}
                 <span

@@ -97,16 +97,16 @@ export const Hero: React.FC<HeroProps> = ({
       ref={runwayRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative h-[205vh] lg:h-[230vh] bg-[#050505]"
+      className="relative h-[205vh] lg:h-[230vh] bg-transparent"
       dir="rtl"
     >
       {/* Sticky Live Motion Viewport (tracks dynamic mobile viewport height) */}
-      <div className="sticky top-[72px] h-[calc(100dvh-72px)] min-h-[540px] w-full overflow-hidden bg-[#050505] flex flex-col justify-between perspective-stage">
+      <div className="sticky top-[72px] h-[calc(100dvh-72px)] min-h-[540px] w-full overflow-hidden bg-transparent flex flex-col justify-between perspective-stage">
         {/* Scroll-drifting ambient golden/crimson studio light leak */}
         <motion.div
           aria-hidden="true"
           style={{ x: leakX, opacity: leakOpacity }}
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_28%_42%,rgba(212,175,55,0.09),transparent_52%),radial-gradient(ellipse_at_78%_72%,rgba(178,34,34,0.08),transparent_48%)] will-change-transform"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_28%_42%,rgba(212,175,55,0.16),transparent_52%),radial-gradient(ellipse_at_78%_72%,rgba(178,34,34,0.14),transparent_48%)] will-change-transform"
         />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 cinema-grain-overlay" />
 
@@ -126,8 +126,9 @@ export const Hero: React.FC<HeroProps> = ({
               animate={{ x: pointer.x * -0.9, y: pointer.y * -0.7 }}
               transition={{ type: 'spring', stiffness: 120, damping: 24 }}
               style={{ borderColor: primaryBorderColor }}
-              className="relative aspect-[16/9] w-full border bg-black shadow-[0_40px_90px_rgba(0,0,0,0.85)] overflow-hidden"
+              className="relative aspect-[16/9] w-full p-2 rounded-[26px] lg-surface lg-sheen overflow-hidden"
             >
+              <div className="relative w-full h-full rounded-[18px] overflow-hidden bg-black">
               <img
                 src={realCinemaHero}
                 alt="צוות צילום ומצלמת ARRI על סט אמיתי בסטודיו Maison M"
@@ -152,6 +153,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <span>STAGE A · ARRI ALEXA · 40MM</span>
                 <span className="text-[#D4AF37]">LIVE FRAME 01</span>
               </div>
+              </div>
             </motion.div>
           </motion.div>
         </div>
@@ -171,18 +173,20 @@ export const Hero: React.FC<HeroProps> = ({
             <motion.div
               animate={{ x: pointer.x * 0.65, y: pointer.y * 0.45 }}
               transition={{ type: 'spring', stiffness: 110, damping: 24 }}
-              className="relative aspect-[16/9] w-full border border-white/25 bg-black shadow-[0_40px_90px_rgba(0,0,0,0.9)] overflow-hidden"
+              className="relative aspect-[16/9] w-full p-2 rounded-[26px] lg-surface lg-sheen overflow-hidden"
             >
-              <img
-                src={realCarShoot}
-                alt="צילום רכב לילי ברחובות פריז הגשומים"
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-              <div className="absolute bottom-4 right-5 left-5 flex items-center justify-between text-[11px] text-neutral-200 font-mono" dir="ltr">
-                <span>PARIS NIGHT SHOOT · 35MM</span>
-                <span className="text-[#e05252]">LIVE FRAME 02</span>
+              <div className="relative w-full h-full rounded-[18px] overflow-hidden bg-black">
+                <img
+                  src={realCarShoot}
+                  alt="צילום רכב לילי ברחובות פריז הגשומים"
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
+                <div className="absolute bottom-4 right-5 left-5 flex items-center justify-between text-[11px] text-neutral-200 font-mono" dir="ltr">
+                  <span>PARIS NIGHT SHOOT · 35MM</span>
+                  <span className="text-[#e86b6b]">LIVE FRAME 02</span>
+                </div>
               </div>
             </motion.div>
           </motion.div>
@@ -197,23 +201,23 @@ export const Hero: React.FC<HeroProps> = ({
           }}
           className="lg:hidden pointer-events-none absolute inset-x-0 top-0 bottom-[76px] z-20 flex flex-col items-center justify-center px-6 gap-6 will-change-transform"
         >
-          <div className="relative w-full max-w-xl aspect-[16/9] border border-[#D4AF37]/65 bg-black shadow-[0_32px_70px_rgba(0,0,0,0.9)] overflow-hidden">
-            <img
-              src={realCinemaHero}
-              alt="צוות צילום ומצלמת ARRI על סט אמיתי"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15" />
-            <div className="absolute top-3 right-3 w-4 h-4 border-t border-r border-[#D4AF37]" aria-hidden="true" />
-            <div className="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-[#D4AF37]" aria-hidden="true" />
-            <div className="absolute bottom-3 right-4 left-4 flex items-center justify-between text-[10px] text-neutral-200 font-mono" dir="ltr">
-              <span>STAGE A · ARRI ALEXA</span>
-              <span className="text-[#D4AF37]">FRAME 01</span>
+          <div className="relative w-full max-w-xl aspect-[16/9] p-1.5 rounded-3xl lg-surface lg-sheen overflow-hidden">
+            <div className="relative w-full h-full rounded-[18px] overflow-hidden bg-black">
+              <img
+                src={realCinemaHero}
+                alt="צוות צילום ומצלמת ARRI על סט אמיתי"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15" />
+              <div className="absolute bottom-3 right-4 left-4 flex items-center justify-between text-[10px] text-neutral-200 font-mono" dir="ltr">
+                <span>STAGE A · ARRI ALEXA</span>
+                <span className="text-[#D4AF37]">FRAME 01</span>
+              </div>
             </div>
           </div>
 
-          <div className="text-center max-w-md space-y-2">
+          <div className="text-center max-w-md space-y-1.5 px-6 py-4 rounded-2xl lg-surface-subtle">
             <p className="text-xs font-medium text-[#D4AF37] tracking-[0.08em]">
               תנועת מצלמה חיה · פילם 35 מ״מ
             </p>
@@ -230,26 +234,26 @@ export const Hero: React.FC<HeroProps> = ({
             y: mobileStage2Y,
             scale: mobileStage2Scale,
           }}
-          className="lg:hidden pointer-events-none absolute inset-x-0 top-0 bottom-[76px] z-20 flex flex-col items-center justify-center px-6 gap-6 will-change-transform"
+          className="lg:hidden pointer-events-none absolute inset-x-0 top-0 bottom-[76px] z-20 flex flex-col items-center justify-center px-6 gap-5 will-change-transform"
         >
-          <div className="relative w-full max-w-xl aspect-[16/9] border border-white/30 bg-black shadow-[0_32px_70px_rgba(0,0,0,0.92)] overflow-hidden">
-            <img
-              src={realCarShoot}
-              alt="צילום רכב לילי ברחובות פריז הגשומים"
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15" />
-            <div className="absolute top-3 right-3 w-4 h-4 border-t border-r border-[#e05252]" aria-hidden="true" />
-            <div className="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-[#e05252]" aria-hidden="true" />
-            <div className="absolute bottom-3 right-4 left-4 flex items-center justify-between text-[10px] text-neutral-200 font-mono" dir="ltr">
-              <span>PARIS NIGHT SHOOT · 35MM</span>
-              <span className="text-[#e05252]">FRAME 02</span>
+          <div className="relative w-full max-w-xl aspect-[16/9] p-1.5 rounded-3xl lg-surface lg-sheen overflow-hidden">
+            <div className="relative w-full h-full rounded-[18px] overflow-hidden bg-black">
+              <img
+                src={realCarShoot}
+                alt="צילום רכב לילי ברחובות פריז הגשומים"
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15" />
+              <div className="absolute bottom-3 right-4 left-4 flex items-center justify-between text-[10px] text-neutral-200 font-mono" dir="ltr">
+                <span>PARIS NIGHT SHOOT · 35MM</span>
+                <span className="text-[#e86b6b]">FRAME 02</span>
+              </div>
             </div>
           </div>
 
-          <div className="text-center max-w-md space-y-2">
-            <p className="text-xs font-medium text-[#e05252] tracking-[0.08em]">
+          <div className="text-center max-w-md space-y-1.5 px-6 py-4 rounded-2xl lg-surface-subtle">
+            <p className="text-xs font-medium text-[#e86b6b] tracking-[0.08em]">
               צילום שטח · הרחבה בבינה מלאכותית
             </p>
             <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-white leading-tight">
@@ -304,7 +308,7 @@ export const Hero: React.FC<HeroProps> = ({
               >
                 <button
                   onClick={onExploreGallery}
-                  className="flex items-center justify-center gap-2.5 bg-[#D4AF37] hover:bg-[#e5c455] text-[#050505] font-semibold px-8 py-3.5 transition-colors duration-150 text-sm whitespace-nowrap cursor-pointer"
+                  className="lg-btn-gold flex items-center justify-center gap-2.5 rounded-full font-semibold px-8 py-3.5 text-sm whitespace-nowrap cursor-pointer"
                 >
                   <Play className="w-4 h-4 fill-[#050505]" />
                   <span>צפה בעבודות</span>
@@ -312,7 +316,7 @@ export const Hero: React.FC<HeroProps> = ({
 
                 <button
                   onClick={onOpenBooking}
-                  className="flex items-center justify-center gap-2.5 bg-[#B22222] hover:bg-[#c82828] text-white font-semibold px-8 py-3.5 transition-colors duration-150 text-sm whitespace-nowrap cursor-pointer"
+                  className="lg-btn-crimson flex items-center justify-center gap-2.5 rounded-full font-semibold px-8 py-3.5 text-sm whitespace-nowrap cursor-pointer"
                 >
                   <span>הזמן הפקה</span>
                   <ArrowLeft className="w-4 h-4 text-white" />
@@ -324,14 +328,16 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="lg:hidden relative">
               <motion.div
                 style={{ y: mobileThumbY, scale: mobileThumbScale }}
-                className="aspect-[16/9] w-full border border-[#D4AF37]/40 overflow-hidden bg-black will-change-transform shadow-2xl"
+                className="aspect-[16/9] w-full p-1.5 rounded-3xl lg-surface lg-sheen overflow-hidden will-change-transform"
               >
-                <img
-                  src={realCinemaHero}
-                  alt="צוות צילום ומצלמת ARRI על סט אמיתי"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
+                <div className="w-full h-full rounded-[18px] overflow-hidden bg-black">
+                  <img
+                    src={realCinemaHero}
+                    alt="צוות צילום ומצלמת ARRI על סט אמיתי"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </motion.div>
             </div>
           </div>
@@ -342,7 +348,7 @@ export const Hero: React.FC<HeroProps> = ({
           style={{ opacity: centerCaptionOpacity, y: centerCaptionY }}
           className="hidden lg:flex pointer-events-none absolute bottom-24 inset-x-0 z-30 justify-center px-6"
         >
-          <div className="text-center max-w-2xl space-y-2">
+          <div className="text-center max-w-2xl space-y-1.5 px-8 py-4 rounded-2xl lg-surface-subtle">
             <p className="text-xs font-medium text-[#D4AF37] tracking-[0.1em]">
               תנועת מצלמה חיה · פילם 35 מ״מ
             </p>
@@ -357,8 +363,8 @@ export const Hero: React.FC<HeroProps> = ({
           style={{ opacity: splitCaptionOpacity, y: splitCaptionY }}
           className="hidden lg:flex pointer-events-none absolute bottom-24 inset-x-0 z-30 justify-center px-6"
         >
-          <div className="text-center max-w-2xl space-y-2">
-            <p className="text-xs font-medium text-[#e05252] tracking-[0.1em]">
+          <div className="text-center max-w-2xl space-y-1.5 px-8 py-4 rounded-2xl lg-surface-subtle">
+            <p className="text-xs font-medium text-[#e86b6b] tracking-[0.1em]">
               צילום שטח · הרחבה בבינה מלאכותית
             </p>
             <h2 className="font-serif-editorial text-3xl xl:text-4xl font-bold text-white">
@@ -367,8 +373,8 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
         </motion.div>
 
-        {/* Bottom Architectural Metrics & Scroll Progress Strip */}
-        <div className="relative z-30 border-t border-white/12 bg-[#050505]/95">
+        {/* Bottom Liquid Glass Metrics & Scroll Progress Strip */}
+        <div className="relative z-30 lg-surface-strong border-x-0 border-b-0">
           <div className="relative h-[2px] w-full bg-white/10">
             <motion.div
               style={{ scaleX: scrubScaleX }}

@@ -60,7 +60,7 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
         <button
           type="button"
           onClick={onAddNew}
-          className="inline-flex items-center justify-center gap-2 bg-[#D4AF37] hover:bg-[#e5c455] text-[#050505] font-bold px-5 py-2.5 text-xs transition-colors cursor-pointer shrink-0 self-start sm:self-auto"
+          className="lg-btn-gold inline-flex items-center justify-center gap-2 rounded-full font-bold px-5 py-2.5 text-xs cursor-pointer shrink-0 self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           <span>הוסף יצירה חדשה</span>
@@ -70,25 +70,25 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
       {/* Search + Category Filter */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="relative w-full lg:max-w-xs">
-          <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-500" />
+          <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 z-10 pointer-events-none" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="חיפוש יצירה, לקוח או במאי..."
-            className="w-full bg-[#0a0a0a] border border-white/12 pr-10 pl-4 py-2.5 text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#D4AF37]"
+            className="w-full lg-input rounded-full pr-10 pl-4 py-2.5 text-sm text-white placeholder-neutral-400"
           />
         </div>
-        <div className="flex items-center gap-1 overflow-x-auto scrollbar-none border-b border-white/10">
+        <div className="inline-flex max-w-full items-center gap-1 p-1 rounded-full lg-surface-subtle overflow-x-auto scrollbar-none">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setCategory(cat)}
-              className={`px-3.5 py-2.5 text-xs font-semibold whitespace-nowrap border-b-2 transition-colors cursor-pointer ${
+              className={`px-3.5 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 category === cat
-                  ? 'border-[#D4AF37] text-white'
-                  : 'border-transparent text-neutral-500 hover:text-neutral-200'
+                  ? 'lg-btn-gold'
+                  : 'text-neutral-300 hover:text-white hover:bg-white/10'
               }`}
             >
               {cat === 'All' ? 'הכל' : cat}
@@ -105,9 +105,9 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
           return (
             <div
               key={item.id}
-              className="bg-[#0a0a0a] border border-white/12 hover:border-[#D4AF37]/45 transition-colors flex flex-col justify-between group"
+              className="p-2 rounded-[26px] lg-surface lg-sheen hover:border-[#D4AF37]/50 transition-colors flex flex-col justify-between group overflow-hidden"
             >
-              <div className="relative aspect-[16/9] bg-black overflow-hidden">
+              <div className="relative aspect-[16/9] rounded-[18px] bg-black overflow-hidden">
                 {safeThumb && (
                   <img
                     src={safeThumb}
@@ -122,10 +122,10 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
                   <button
                     type="button"
                     onClick={() => onToggleFeatured(item.id)}
-                    className={`flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold transition-colors cursor-pointer border ${
+                    className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
                       item.featured
-                        ? 'bg-[#D4AF37] text-[#050505] border-[#D4AF37]'
-                        : 'bg-black/75 text-neutral-300 border-white/20 hover:border-[#D4AF37]'
+                        ? 'lg-btn-gold'
+                        : 'lg-surface-strong text-neutral-100 hover:border-[#D4AF37]'
                     }`}
                     title="סמן כמומלץ בגלריה"
                   >
@@ -135,13 +135,13 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
                 </div>
 
                 <div className="absolute top-3 right-3">
-                  <span className="px-2.5 py-1 bg-black/75 text-[#D4AF37] text-[10px] font-mono border border-[#D4AF37]/30 uppercase">
+                  <span className="px-3 py-1 rounded-full lg-surface-strong text-[#D4AF37] text-[10px] font-mono border-[#D4AF37]/35 uppercase">
                     {item.category}
                   </span>
                 </div>
               </div>
 
-              <div className="p-5 space-y-4 flex flex-col flex-grow justify-between">
+              <div className="p-4 space-y-4 flex flex-col flex-grow justify-between">
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-[11px] text-neutral-500">
                     <span>{item.client}</span>
@@ -166,7 +166,7 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
                             onDeleteItem(item.id);
                             setConfirmDeleteId(null);
                           }}
-                          className="h-8 px-2.5 bg-[#B22222] text-white text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
+                          className="h-8 px-3 rounded-full lg-btn-crimson text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer"
                         >
                           <Check className="w-3.5 h-3.5" />
                           <span>מחק</span>
@@ -175,7 +175,7 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
                           type="button"
                           onClick={() => setConfirmDeleteId(null)}
                           aria-label="בטל מחיקה"
-                          className="w-8 h-8 border border-white/15 text-neutral-300 inline-flex items-center justify-center cursor-pointer"
+                          className="w-8 h-8 rounded-full lg-btn-glass text-neutral-200 inline-flex items-center justify-center cursor-pointer"
                         >
                           <X className="w-3.5 h-3.5" />
                         </button>
@@ -186,7 +186,7 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
                           type="button"
                           onClick={() => onEditItem(item)}
                           aria-label={`ערוך את ${item.title}`}
-                          className="w-8 h-8 border border-white/12 hover:border-[#D4AF37] text-neutral-300 hover:text-[#D4AF37] flex items-center justify-center transition-colors cursor-pointer"
+                          className="w-8 h-8 rounded-full lg-btn-glass text-neutral-200 hover:text-[#D4AF37] flex items-center justify-center cursor-pointer"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
@@ -194,7 +194,7 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
                           type="button"
                           onClick={() => setConfirmDeleteId(item.id)}
                           aria-label={`מחק את ${item.title}`}
-                          className="w-8 h-8 border border-white/12 hover:border-[#B22222] text-neutral-300 hover:text-[#e05252] flex items-center justify-center transition-colors cursor-pointer"
+                          className="w-8 h-8 rounded-full lg-btn-glass text-neutral-200 hover:text-[#f07070] flex items-center justify-center cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -209,7 +209,7 @@ export const GalleryManager: React.FC<GalleryManagerProps> = ({
       </div>
 
       {filtered.length === 0 && (
-        <div className="border border-white/12 bg-[#0a0a0a] py-16 text-center text-sm text-neutral-400">
+        <div className="rounded-3xl lg-surface py-16 text-center text-sm text-neutral-300">
           לא נמצאו יצירות התואמות לסינון הנוכחי.
         </div>
       )}

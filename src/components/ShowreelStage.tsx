@@ -109,7 +109,7 @@ export const ShowreelStage: React.FC<ShowreelStageProps> = ({
     <section
       ref={sectionRef}
       id="showreel"
-      className="relative py-24 md:py-36 bg-[#050505] border-t border-white/10 overflow-hidden"
+      className="relative py-24 md:py-36 bg-transparent border-t border-white/10 overflow-hidden"
       dir="rtl"
     >
       <div className="cinema-container space-y-14">
@@ -145,7 +145,7 @@ export const ShowreelStage: React.FC<ShowreelStageProps> = ({
               rotateX: stageRotateX,
               y: stageY,
             }}
-            className="relative border border-white/15 bg-black will-change-transform"
+            className="relative rounded-[28px] lg-surface lg-sheen overflow-hidden will-change-transform"
           >
             <div className="relative aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden bg-black">
               <AnimatePresence mode="sync">
@@ -215,7 +215,7 @@ export const ShowreelStage: React.FC<ShowreelStageProps> = ({
                   <button
                     onClick={() => setIsPlaying((p) => !p)}
                     aria-label={isPlaying ? 'השהה ניגון' : 'הפעל ניגון'}
-                    className="h-11 px-5 bg-[#050505]/80 hover:bg-[#D4AF37] text-white hover:text-[#050505] border border-white/25 hover:border-[#D4AF37] transition-colors flex items-center gap-2 text-xs font-semibold whitespace-nowrap cursor-pointer"
+                    className="h-11 px-5 rounded-full lg-btn-glass text-white hover:text-[#D4AF37] flex items-center gap-2 text-xs font-semibold whitespace-nowrap cursor-pointer"
                   >
                     {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
                     <span>{isPlaying ? 'השהה' : 'נגן'}</span>
@@ -224,7 +224,7 @@ export const ShowreelStage: React.FC<ShowreelStageProps> = ({
                   <button
                     onClick={() => setIsMuted((m) => !m)}
                     aria-label={isMuted ? 'הפעל שמע' : 'השתק שמע'}
-                    className="w-11 h-11 bg-[#050505]/80 hover:bg-white/15 text-white border border-white/25 transition-colors flex items-center justify-center cursor-pointer"
+                    className="w-11 h-11 rounded-full lg-btn-glass text-white hover:text-[#D4AF37] flex items-center justify-center cursor-pointer"
                   >
                     {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                   </button>
@@ -232,8 +232,8 @@ export const ShowreelStage: React.FC<ShowreelStageProps> = ({
               </div>
             </div>
 
-            {/* Razor 3-Column Chapter Switcher Bar with Animated Progress Hairline */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-white/10 bg-[#080808] divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-white/10">
+            {/* Frosted 3-Column Chapter Switcher Bar with Animated Progress Hairline */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 border-t border-white/12 bg-white/[0.02] divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-white/10">
               {SHOWREEL_CHAPTERS.map((ch, idx) => {
                 const isActive = idx === activeIndex;
                 return (
@@ -242,8 +242,8 @@ export const ShowreelStage: React.FC<ShowreelStageProps> = ({
                     onClick={() => setActiveIndex(idx)}
                     className={`relative px-6 py-5 text-right transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#101010] text-white'
-                        : 'text-neutral-400 hover:text-white hover:bg-white/[0.02]'
+                        ? 'bg-white/[0.07] text-white'
+                        : 'text-neutral-400 hover:text-white hover:bg-white/[0.035]'
                     }`}
                   >
                     {isActive && (

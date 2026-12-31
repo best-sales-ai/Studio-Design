@@ -56,7 +56,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
           </p>
         </div>
         {savedMessage && (
-          <div className="inline-flex items-center gap-2 px-4 py-2 border border-[#D4AF37]/50 bg-[#D4AF37]/10 text-[#D4AF37] text-xs font-semibold">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#D4AF37]/50 bg-[#D4AF37]/15 text-[#D4AF37] text-xs font-semibold">
             <CheckCircle2 className="w-4 h-4" />
             <span>השינויים נשמרו בהצלחה</span>
           </div>
@@ -67,11 +67,11 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
         onSubmit={handleSubmit}
         className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start"
       >
-        <div className="xl:col-span-8 bg-[#0a0a0a] border border-white/12 p-6 sm:p-8 space-y-5">
+        <div className="xl:col-span-8 rounded-[26px] lg-surface lg-sheen p-6 sm:p-8 space-y-5 overflow-hidden">
           {urlError && (
             <p
               role="alert"
-              className="text-xs text-red-300 bg-[#B22222]/15 border border-[#B22222]/50 px-4 py-3"
+              className="text-xs text-red-100 rounded-2xl bg-[#B22222]/25 border border-[#B22222]/55 px-4 py-3"
             >
               {urlError}
             </p>
@@ -85,7 +85,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
                 required
                 value={formData.studioName}
                 onChange={(e) => setFormData({ ...formData, studioName: e.target.value })}
-                className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
               />
             </div>
 
@@ -96,7 +96,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
                 value={formData.logoUrl}
                 onChange={(e) => setFormData({ ...formData, logoUrl: e.target.value })}
                 placeholder="https://..."
-                className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
+                className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
                 dir="ltr"
               />
             </div>
@@ -110,7 +110,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
                 required
                 value={formData.founderName}
                 onChange={(e) => setFormData({ ...formData, founderName: e.target.value })}
-                className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
               />
             </div>
             <div className="space-y-2">
@@ -120,7 +120,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
                 required
                 value={formData.founderTitle}
                 onChange={(e) => setFormData({ ...formData, founderTitle: e.target.value })}
-                className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
               />
             </div>
           </div>
@@ -132,7 +132,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
               value={formData.founderPhotoUrl}
               onChange={(e) => setFormData({ ...formData, founderPhotoUrl: e.target.value })}
               placeholder="https://..."
-              className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
+              className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
               dir="ltr"
             />
           </div>
@@ -145,7 +145,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-[#D4AF37] text-left"
+                className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-[#D4AF37] text-left"
                 dir="ltr"
               />
             </div>
@@ -156,7 +156,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
                 required
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-[#D4AF37] text-left"
+                className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-[#D4AF37] text-left"
                 dir="ltr"
               />
             </div>
@@ -169,7 +169,7 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
               required
               value={formData.slogan}
               onChange={(e) => setFormData({ ...formData, slogan: e.target.value })}
-              className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-[#D4AF37] font-medium focus:outline-none focus:border-[#D4AF37]"
+              className="w-full lg-input rounded-xl px-4 py-3 text-sm text-[#D4AF37] font-medium focus:outline-none focus:border-[#D4AF37]"
             />
           </div>
 
@@ -180,14 +180,14 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
               required
               value={formData.bio}
               onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-              className="w-full bg-[#050505] border border-white/15 p-4 text-sm text-white leading-relaxed focus:outline-none focus:border-[#D4AF37] resize-none"
+              className="w-full lg-input rounded-xl p-4 text-sm text-white leading-relaxed focus:outline-none focus:border-[#D4AF37] resize-none"
             />
           </div>
 
           <div className="pt-4 border-t border-white/10 flex justify-end">
             <button
               type="submit"
-              className="px-8 py-3.5 bg-[#D4AF37] hover:bg-[#e5c455] text-[#050505] font-bold text-xs transition-colors cursor-pointer"
+              className="lg-btn-gold rounded-full px-8 py-3.5 font-bold text-xs cursor-pointer"
             >
               שמור והחל באתר
             </button>
@@ -195,12 +195,12 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
         </div>
 
         {/* Live Identity Preview Card */}
-        <div className="xl:col-span-4 bg-[#0a0a0a] border border-white/12 p-6 space-y-5">
+        <div className="xl:col-span-4 rounded-[26px] lg-surface lg-sheen p-6 space-y-5 overflow-hidden">
           <p className="font-mono text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase" dir="ltr">
             LIVE PREVIEW
           </p>
           {previewFounder && (
-            <div className="aspect-[4/5] w-full overflow-hidden border border-white/12 bg-black">
+            <div className="aspect-[4/5] w-full overflow-hidden rounded-2xl border border-white/12 bg-black">
               <img
                 src={previewFounder}
                 alt={formData.founderName}

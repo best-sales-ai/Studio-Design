@@ -7,6 +7,19 @@ import {
   useMotionTemplate,
 } from 'framer-motion';
 
+/**
+ * Ambient volumetric light caustics sitting behind all Liquid Glass surfaces
+ * so translucent blur panels genuinely refract warm gold, silver, and crimson depth.
+ */
+export const LiquidGlassBackdrop: React.FC = () => (
+  <div className="lg-backdrop" aria-hidden="true">
+    <div className="lg-orb-gold" />
+    <div className="lg-orb-crimson" />
+    <div className="lg-orb-silver" />
+    <div className="absolute inset-0 cinema-grain-overlay opacity-20" />
+  </div>
+);
+
 export const ScrollProgressRail: React.FC = () => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -18,7 +31,7 @@ export const ScrollProgressRail: React.FC = () => {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 h-[2px] z-50 origin-right bg-gradient-to-l from-[#B22222] via-[#D4AF37] to-[#FAFAFA] pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[2px] z-50 origin-right bg-gradient-to-l from-[#B22222] via-[#D4AF37] to-[#FAFAFA] pointer-events-none shadow-[0_0_12px_rgba(212,175,55,0.65)]"
       style={{ scaleX }}
     />
   );
@@ -62,8 +75,8 @@ interface TiltCard3DProps {
 }
 
 /**
- * Zero-re-render 3D tilt card using Framer Motion values + spring physics.
- * Full keyboard accessibility (Enter/Space) when interactive.
+ * Zero-re-render 3D tilt card with liquid glass specular refraction sheen
+ * that glides across the surface under the cursor.
  */
 export const TiltCard3D: React.FC<TiltCard3DProps> = ({
   children,
@@ -83,7 +96,7 @@ export const TiltCard3D: React.FC<TiltCard3DProps> = ({
   const rotateY = useSpring(rawRy, { stiffness: 260, damping: 24, mass: 0.4 });
   const scale = useSpring(rawScale, { stiffness: 260, damping: 24, mass: 0.4 });
 
-  const glareBg = useMotionTemplate`radial-gradient(circle 300px at ${glareX}% ${glareY}%, rgba(212, 175, 55, 0.15), rgba(178, 34, 34, 0.05) 45%, transparent 72%)`;
+  const glareBg = useMotionTemplate`radial-gradient(circle 340px at ${glareX}% ${glareY}%, rgba(255, 255, 255, 0.16), rgba(212, 175, 55, 0.12) 32%, rgba(178, 34, 34, 0.04) 55%, transparent 74%)`;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const el = cardRef.current;
@@ -129,12 +142,12 @@ export const TiltCard3D: React.FC<TiltCard3DProps> = ({
         scale,
         transformPerspective: 1150,
       }}
-      className={`relative will-change-transform focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37] ${className}`}
+      className={`relative will-change-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/70 ${className}`}
     >
       {children}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-[inherit]"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] mix-blend-screen"
         style={{
           opacity: glareOpacity,
           background: glareBg,
@@ -156,7 +169,7 @@ export const EditorialMarquee: React.FC<EditorialMarqueeProps> = ({
   const repeated = [...items, ...items, ...items, ...items];
   return (
     <div
-      className="relative w-full overflow-hidden border-y border-white/10 bg-[#0a0a0a] py-5 select-none"
+      className="relative w-full overflow-hidden border-y border-white/12 lg-surface-subtle py-5 select-none"
       aria-hidden="true"
       dir="ltr"
     >
@@ -169,12 +182,12 @@ export const EditorialMarquee: React.FC<EditorialMarqueeProps> = ({
                   ? 'text-white'
                   : idx % 3 === 1
                     ? 'text-[#D4AF37]'
-                    : 'text-[#e05252]'
+                    : 'text-[#e86b6b]'
               }`}
             >
               {label}
             </span>
-            <span className="w-1.5 h-1.5 rotate-45 bg-[#D4AF37]/60 shrink-0" />
+            <span className="w-1.5 h-1.5 rotate-45 bg-[#D4AF37]/70 shadow-[0_0_8px_rgba(212,175,55,0.6)] shrink-0" />
           </div>
         ))}
       </div>
