@@ -43,6 +43,7 @@ import { CrmNavbar } from './components/crm/CrmNavbar';
 import { CrmDashboard } from './components/crm/CrmDashboard';
 import { ErrorBoundary } from './components/crm/ErrorBoundary';
 import { HomeDirectory } from './components/HomeDirectory';
+import { BrandIntroSplash } from './components/BrandIntroSplash';
 import { ScrollProgressRail, EditorialMarquee, LiquidGlassBackdrop } from './components/MotionPrimitives';
 import {
   GalleryItem,
@@ -127,6 +128,8 @@ function AppRoutes() {
 
   // Public content (loaded from Firestore, falling back gracefully to bundled studio defaults)
   const [studioProfile, setStudioProfile] = useState<StudioProfile>(INITIAL_STUDIO_PROFILE);
+  const [profileLoaded, setProfileLoaded] = useState(false);
+  const [showIntro, setShowIntro] = useState(() => !window.location.hash.startsWith('#/crm'));
   const [galleryItems, setGalleryItems] = useState<GalleryItem[]>(INITIAL_GALLERY_ITEMS);
 
   // Private CRM data (loaded strictly for verified authorized staff only, never cached in localStorage)
@@ -260,6 +263,8 @@ function AppRoutes() {
         }
       } catch (error) {
         console.warn('Public studio profile fetch skipped:', error);
+      } finally {
+        if (active) setProfileLoaded(true);
       }
 
       try {
@@ -698,6 +703,14 @@ function AppRoutes() {
       >
         <ScrollToTop />
         <LiquidGlassBackdrop />
+
+        {showIntro && !isCrmRoute && (
+          <BrandIntroSplash
+            studioProfile={studioProfile}
+            profileLoaded={profileLoaded}
+            onComplete={() => setShowIntro(false)}
+          />
+        )}
 
         <div className="relative z-10 flex flex-col flex-grow min-h-screen">
           <Routes>
