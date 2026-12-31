@@ -9,7 +9,6 @@ import {
   ArrowUpRight,
   Menu,
   X,
-  ShieldCheck,
 } from 'lucide-react';
 import { AdminRole, StudioProfile } from '../../types';
 import { StudioWordmark } from '../StudioWordmark';
@@ -64,33 +63,30 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
 
   return (
     <header
-      className="sticky top-0 z-40 w-full lg-surface-strong border-x-0 border-t-0 border-b border-white/12"
+      className="sticky top-0 z-40 w-full bg-[#F7F5F0]/95 backdrop-blur-md border-b border-[#DED8CE]"
       dir="rtl"
     >
       <div className="w-full max-w-[1440px] mx-auto h-16 px-4 sm:px-6 flex items-center justify-between gap-4">
-        {/* Zone 1: Dedicated CRM Console Brand */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 1: Minimal Console Wordmark */}
+        <div className="flex items-center gap-4 shrink-0">
           <Link
             to={canManageLeads ? '/crm/leads' : '/crm/gallery'}
-            className="flex items-center gap-2.5 whitespace-nowrap group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/70 rounded-lg"
+            className="flex items-center gap-3 whitespace-nowrap group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
           >
-            <div className="w-8 h-8 rounded-lg border border-[#D4AF37]/45 bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37]">
-              <ShieldCheck className="w-4 h-4" />
-            </div>
-            <div className="flex flex-col items-center leading-none">
-              <span className="font-mono text-[9px] tracking-[0.18em] text-[#D4AF37] uppercase" dir="ltr">
+            <div className="flex flex-col items-start leading-none">
+              <span className="font-mono text-[9px] tracking-[0.18em] text-[#7A736A] uppercase" dir="ltr">
                 CRM CONSOLE
               </span>
-              <StudioWordmark name={studioProfile.studioName} size="crm" className="mt-0.5" />
+              <StudioWordmark name={studioProfile.studioName} size="crm" tone="dark" className="mt-0.5" />
             </div>
           </Link>
 
-          <span className="hidden sm:block h-6 w-px bg-white/12" aria-hidden="true" />
+          <span className="hidden sm:block h-6 w-px bg-[#DED8CE]" aria-hidden="true" />
 
-          {/* Zone 2: CRM Sub-page Navigation */}
+          {/* Zone 2: Sub-page Navigation */}
           <nav
             aria-label="ניווט מערכת ניהול"
-            className="hidden lg:flex items-center gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/10 text-[13px] font-medium"
+            className="hidden lg:flex items-center gap-1 text-[13px] font-normal"
           >
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -99,10 +95,10 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
                   key={item.to}
                   to={item.to}
                   className={({ isActive }) =>
-                    `flex items-center gap-2 px-3.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition-all duration-150 ${
+                    `flex items-center gap-2 px-3.5 py-2 whitespace-nowrap shrink-0 border-b-2 transition-all duration-150 ${
                       isActive
-                        ? 'bg-[#D4AF37] text-[#050505] font-bold shadow-sm'
-                        : 'text-neutral-300 hover:text-white hover:bg-white/[0.08]'
+                        ? 'border-[#1A1918] text-[#1A1918] font-medium'
+                        : 'border-transparent text-[#6B655E] hover:text-[#1A1918] hover:border-[#DED8CE]'
                     }`
                   }
                 >
@@ -112,10 +108,10 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
                       <span>{item.label}</span>
                       {item.badge !== undefined && (
                         <span
-                          className={`font-mono text-[10px] px-1.5 py-0.5 rounded font-bold tabular-nums leading-none ${
+                          className={`font-mono text-[10px] px-1.5 py-0.5 tabular-nums leading-none border ${
                             isActive
-                              ? 'bg-[#050505]/20 text-[#050505]'
-                              : 'bg-[#D4AF37] text-[#050505]'
+                              ? 'bg-[#1A1918] text-[#F7F5F0] border-[#1A1918]'
+                              : 'bg-[#EFECE6] text-[#1A1918] border-[#DED8CE]'
                           }`}
                         >
                           {item.badge}
@@ -130,17 +126,17 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
         </div>
 
         {/* Zone 3: Staff identity & Exit / Sign Out */}
-        <div className="hidden md:flex items-center gap-2.5 shrink-0">
-          <div className="hidden xl:flex flex-col items-end leading-tight pl-3 border-l border-white/12">
-            <span className="text-[11px] font-mono text-[#D4AF37]" dir="ltr">
+        <div className="hidden md:flex items-center gap-4 shrink-0">
+          <div className="hidden xl:flex flex-col items-end leading-tight pl-4 border-l border-[#DED8CE]">
+            <span className="text-[11px] font-mono text-[#1A1918]" dir="ltr">
               {userEmail}
             </span>
-            <span className="text-[10px] text-neutral-400">{currentRole}</span>
+            <span className="text-[10px] text-[#7A736A]">{currentRole}</span>
           </div>
 
           <Link
             to="/"
-            className="lg-btn-glass flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-neutral-100 hover:text-[#D4AF37] whitespace-nowrap"
+            className="editorial-link-action flex items-center gap-1.5 text-xs font-medium text-[#1A1918] whitespace-nowrap"
           >
             <span>חזרה לאתר</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -149,7 +145,7 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
           <button
             type="button"
             onClick={onSignOut}
-            className="lg-btn-crimson flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap cursor-pointer"
+            className="editorial-btn-secondary flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium whitespace-nowrap cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span>התנתק</span>
@@ -162,7 +158,7 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
             type="button"
             onClick={() => setMobileMenuOpen((o) => !o)}
             aria-label="תפריט ניהול"
-            className="w-9 h-9 rounded-lg lg-btn-glass flex items-center justify-center text-white cursor-pointer"
+            className="w-9 h-9 border border-[#DED8CE] bg-[#FBF9F6] flex items-center justify-center text-[#1A1918] cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
@@ -170,7 +166,7 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
       </div>
 
       {/* Tablet Compact Navigation Strip */}
-      <div className="hidden md:flex lg:hidden border-t border-white/10 px-4 py-2 items-center gap-1.5 overflow-x-auto scrollbar-none">
+      <div className="hidden md:flex lg:hidden border-t border-[#DED8CE] px-4 py-2 items-center gap-1.5 overflow-x-auto scrollbar-none bg-[#EFECE6]/50">
         {navItems.map((item) => {
           const Icon = item.icon;
           return (
@@ -178,17 +174,17 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
-                `flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${
+                `flex items-center gap-2 px-3.5 py-1.5 text-xs whitespace-nowrap transition-all ${
                   isActive
-                    ? 'bg-[#D4AF37] text-[#050505] font-bold'
-                    : 'text-neutral-300 hover:text-white hover:bg-white/[0.08]'
+                    ? 'bg-[#1A1918] text-[#F7F5F0] font-medium'
+                    : 'text-[#6B655E] hover:text-[#1A1918] hover:bg-[#EFECE6]'
                 }`
               }
             >
               <Icon className="w-3.5 h-3.5" />
               <span>{item.label}</span>
               {item.badge !== undefined && (
-                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#050505]/20 font-bold tabular-nums leading-none">
+                <span className="font-mono text-[10px] px-1.5 py-0.5 bg-[#EFECE6] text-[#1A1918] border border-[#DED8CE] tabular-nums leading-none">
                   {item.badge}
                 </span>
               )}
@@ -199,15 +195,15 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
 
       {/* Mobile CRM Dropdown Sheet */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-white/10 bg-[#07070b]/95 backdrop-blur-2xl p-4 space-y-4">
-          <div className="pb-3 border-b border-white/10 text-right space-y-0.5">
-            <p className="text-xs font-mono text-[#D4AF37]" dir="ltr">
+        <div className="md:hidden border-t border-[#DED8CE] bg-[#F7F5F0] p-4 space-y-4">
+          <div className="pb-3 border-b border-[#DED8CE] text-right space-y-0.5">
+            <p className="text-xs font-mono text-[#1A1918]" dir="ltr">
               {userEmail}
             </p>
-            <p className="text-[11px] text-neutral-400">{currentRole}</p>
+            <p className="text-[11px] text-[#7A736A]">{currentRole}</p>
           </div>
 
-          <nav className="flex flex-col gap-1.5">
+          <nav className="flex flex-col divide-y divide-[#DED8CE]">
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -216,10 +212,10 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
                   to={item.to}
                   onClick={() => setMobileMenuOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center justify-between px-4 py-2.5 rounded-lg text-sm font-medium transition-all ${
+                    `flex items-center justify-between px-2 py-3 text-sm transition-all ${
                       isActive
-                        ? 'bg-[#D4AF37] text-[#050505] font-bold'
-                        : 'text-neutral-200 hover:bg-white/10'
+                        ? 'text-[#1A1918] font-medium'
+                        : 'text-[#6B655E] hover:text-[#1A1918]'
                     }`
                   }
                 >
@@ -228,7 +224,7 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
                     <span>{item.label}</span>
                   </span>
                   {item.badge !== undefined && (
-                    <span className="font-mono text-[10px] px-2 py-0.5 rounded bg-[#050505]/20 font-bold tabular-nums">
+                    <span className="font-mono text-[10px] px-2 py-0.5 bg-[#EFECE6] text-[#1A1918] border border-[#DED8CE] tabular-nums">
                       {item.badge}
                     </span>
                   )}
@@ -237,11 +233,11 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
             })}
           </nav>
 
-          <div className="grid grid-cols-2 gap-2 pt-2 border-t border-white/10">
+          <div className="grid grid-cols-2 gap-2 pt-3 border-t border-[#DED8CE]">
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="lg-btn-glass flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs font-medium text-neutral-100"
+              className="editorial-btn-secondary flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium"
             >
               <span>חזרה לאתר</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -252,7 +248,7 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
                 setMobileMenuOpen(false);
                 onSignOut();
               }}
-              className="lg-btn-crimson flex items-center justify-center gap-1.5 py-2.5 rounded-lg text-xs font-medium cursor-pointer"
+              className="editorial-btn-primary flex items-center justify-center gap-1.5 py-2.5 text-xs font-medium cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>התנתק</span>

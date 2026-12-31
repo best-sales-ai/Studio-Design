@@ -49,26 +49,24 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
 
   return (
     <main
-      className="flex-grow min-h-[100dvh] bg-transparent flex items-center justify-center p-6"
+      className="flex-grow min-h-[100dvh] bg-[#F7F5F0] text-[#1A1918] flex items-center justify-center p-6"
       dir="rtl"
     >
-      <div className="relative w-full max-w-md rounded-[30px] lg-surface-strong lg-sheen overflow-hidden">
-        <div className="h-[2px] w-full bg-gradient-to-l from-[#D4AF37] via-[#B22222] to-transparent" />
-
-        <div className="p-8 sm:p-10 space-y-8 text-center relative z-10">
+      <div className="relative w-full max-w-md editorial-surface overflow-hidden">
+        <div className="p-8 sm:p-10 space-y-8 text-center">
           <div className="space-y-4">
-            <div className="w-12 h-12 rounded-2xl border border-[#D4AF37]/45 bg-[#D4AF37]/15 mx-auto flex items-center justify-center text-[#D4AF37]">
-              <Lock className="w-5 h-5" />
+            <div className="w-11 h-11 border border-[#DED8CE] bg-[#EFECE6] mx-auto flex items-center justify-center text-[#1A1918]">
+              <Lock className="w-4 h-4" />
             </div>
             <div className="space-y-1.5">
-              <p className="font-mono text-[10px] tracking-[0.22em] text-[#D4AF37] uppercase" dir="ltr">
+              <p className="font-mono text-[10px] tracking-[0.22em] text-[#7A736A] uppercase" dir="ltr">
                 MAISON M · GOOGLE AUTH
               </p>
-              <h2 className="font-serif-editorial text-3xl font-bold text-white leading-tight">
+              <h2 className="font-serif-editorial text-3xl font-medium text-[#1A1918] leading-tight">
                 כניסת מנהלים
               </h2>
             </div>
-            <p className="text-xs text-neutral-400 leading-relaxed max-w-xs mx-auto">
+            <p className="text-xs text-[#6B655E] leading-relaxed max-w-xs mx-auto">
               הגישה למערכת הניהול מותרת לחשבונות Google מאומתים ומורשים בלבד.
             </p>
           </div>
@@ -76,9 +74,9 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
           {displayError && (
             <div
               role="alert"
-              className="flex items-start gap-2.5 p-3.5 rounded-2xl bg-[#B22222]/25 border border-[#B22222]/55 text-right text-xs text-red-100 leading-relaxed"
+              className="flex items-start gap-2.5 p-3.5 bg-[#F2E6E6] border border-[#8C2D2D]/35 text-right text-xs text-[#5C1A1A] leading-relaxed"
             >
-              <AlertCircle className="w-4 h-4 text-[#f07070] shrink-0 mt-0.5" />
+              <AlertCircle className="w-4 h-4 text-[#8C2D2D] shrink-0 mt-0.5" />
               <span>{displayError}</span>
             </div>
           )}
@@ -87,7 +85,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
             type="button"
             onClick={handleGoogleLogin}
             disabled={isBusy}
-            className="w-full rounded-full flex items-center justify-center gap-3 bg-white/95 hover:bg-[#D4AF37] disabled:opacity-60 disabled:cursor-not-allowed text-[#050505] font-bold py-4 px-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_12px_30px_-10px_rgba(0,0,0,0.6)] transition-all text-sm cursor-pointer"
+            className="w-full editorial-btn-primary flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed font-medium py-4 px-5 text-xs tracking-wider cursor-pointer"
           >
             {isBusy ? (
               <>
@@ -119,11 +117,11 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
             )}
           </button>
 
-          <div className="pt-5 border-t border-white/10">
+          <div className="pt-5 border-t border-[#DED8CE]">
             <button
               type="button"
               onClick={onBackToWebsite}
-              className="text-xs font-medium text-neutral-400 hover:text-[#D4AF37] transition-colors inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
+              className="editorial-link-action text-xs font-medium text-[#6B655E] hover:text-[#1A1918] inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
             >
               <Globe className="w-3.5 h-3.5" />
               <span>חזרה לאתר הראשי</span>

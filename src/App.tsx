@@ -45,7 +45,7 @@ import { ErrorBoundary } from './components/crm/ErrorBoundary';
 import { HomeDirectory } from './components/HomeDirectory';
 import { BrandIntroSplash } from './components/BrandIntroSplash';
 import { formatInlineStudioName } from './components/StudioWordmark';
-import { ScrollProgressRail, EditorialMarquee, LiquidGlassBackdrop } from './components/MotionPrimitives';
+import { ScrollProgressRail, EditorialMarquee } from './components/MotionPrimitives';
 import {
   GalleryItem,
   Lead,
@@ -104,17 +104,26 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
   studioProfile,
   onOpenBooking,
   onOpenPrivacy,
-}) => (
-  <>
-    <ScrollProgressRail />
-    <Navbar studioProfile={studioProfile} onOpenBooking={onOpenBooking} />
-    <main className="flex-grow flex flex-col">
-      <Outlet />
-      <Footer studioProfile={studioProfile} onOpenPrivacy={onOpenPrivacy} />
-    </main>
-    <CookieBanner onOpenPrivacy={() => onOpenPrivacy('privacy')} />
-  </>
-);
+}) => {
+  const { pathname } = useLocation();
+  const isHomeRoute = pathname === '/';
+
+  return (
+    <>
+      <ScrollProgressRail />
+      <Navbar
+        studioProfile={studioProfile}
+        onOpenBooking={onOpenBooking}
+        overlayHero={isHomeRoute}
+      />
+      <main className="flex-grow flex flex-col">
+        <Outlet />
+        <Footer studioProfile={studioProfile} onOpenPrivacy={onOpenPrivacy} />
+      </main>
+      <CookieBanner onOpenPrivacy={() => onOpenPrivacy('privacy')} />
+    </>
+  );
+};
 
 function AppRoutes() {
   const location = useLocation();
@@ -711,11 +720,10 @@ function AppRoutes() {
     <MotionConfig reducedMotion="user">
       <div
         id="top"
-        className="relative min-h-screen bg-[#050507] text-neutral-100 flex flex-col selection:bg-[#D4AF37] selection:text-black font-sans"
+        className="relative min-h-screen bg-[#F7F5F0] text-[#1A1918] flex flex-col selection:bg-[#1A1918] selection:text-[#F7F5F0] font-sans"
         dir="rtl"
       >
         <ScrollToTop />
-        <LiquidGlassBackdrop />
 
         {showIntro && !isCrmRoute && (
           <BrandIntroSplash
@@ -742,19 +750,25 @@ function AppRoutes() {
                   <>
                     <Hero
                       studioProfile={studioProfile}
+                      featuredItems={galleryItems}
                       onExploreGallery={() => navigate('/gallery')}
                       onOpenBooking={() => setBookingModalOpen(true)}
                     />
                     <EditorialMarquee
                       items={[
                         formatInlineStudioName(studioProfile.studioName),
-                        'קולנוע אקשן ב-AI',
-                        'רזולוציית IMAX 8K',
+                        'קולנוע אקשן',
                         'בימוי קולנועי',
-                        'עולמות בלתי אפשריים',
+                        'דיוקן ותנועה',
+                        'שפה חזותית',
                       ]}
                     />
-                    <HomeDirectory onOpenBooking={() => setBookingModalOpen(true)} />
+                    <HomeDirectory
+                      galleryItems={galleryItems}
+                      studioProfile={studioProfile}
+                      onSelectItem={(item) => setSelectedGalleryItem(item)}
+                      onOpenBooking={() => setBookingModalOpen(true)}
+                    />
                   </>
                 }
               />

@@ -25,18 +25,18 @@ export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
     onCompleteRef.current();
   };
 
-  // Hold the single centered wordmark briefly, then exit smoothly.
+  // Hold calmly, then dissolve smoothly into the full-screen video hero.
   useEffect(() => {
     if (exiting) return;
-    const holdMs = prefersReducedMotion ? 800 : 1900;
+    const holdMs = prefersReducedMotion ? 650 : 1450;
     const timer = window.setTimeout(() => setExiting(true), holdMs);
     return () => window.clearTimeout(timer);
   }, [exiting, prefersReducedMotion]);
 
-  // Failsafe guarantee: even if an exit animation frame is skipped or interrupted, unmount the splash cleanly.
+  // Failsafe guarantee: unmount cleanly even if transition callback is interrupted.
   useEffect(() => {
     if (!exiting) return;
-    const maxExitMs = prefersReducedMotion ? 450 : 1100;
+    const maxExitMs = prefersReducedMotion ? 400 : 950;
     const failsafeTimer = window.setTimeout(() => {
       if (completedRef.current) return;
       completedRef.current = true;
@@ -45,7 +45,7 @@ export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
     return () => window.clearTimeout(failsafeTimer);
   }, [exiting, prefersReducedMotion]);
 
-  // Prevent background scrolling only while active (immediately release when exiting starts).
+  // Prevent background scrolling only while active.
   useEffect(() => {
     if (exiting) return;
     const prevOverflow = document.body.style.overflow;
@@ -55,7 +55,7 @@ export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
     };
   }, [exiting]);
 
-  // Allow instant skip via Escape / Enter / Space.
+  // Instant skip via Escape / Enter / Space.
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') {
@@ -80,69 +80,46 @@ export const BrandIntroSplash: React.FC<BrandIntroSplashProps> = ({
           exit={{
             opacity: 0,
             transition: {
-              duration: prefersReducedMotion ? 0.2 : 0.48,
-              delay: prefersReducedMotion ? 0.08 : 0.24,
+              duration: prefersReducedMotion ? 0.2 : 0.65,
               ease: [0.22, 1, 0.36, 1],
             },
           }}
-          className={`fixed inset-0 z-[100] bg-[#050507] flex flex-col items-center justify-center px-6 select-none overflow-hidden ${
+          className={`fixed inset-0 z-[100] bg-[#F7F5F0] flex flex-col items-center justify-center px-6 select-none overflow-hidden ${
             exiting ? 'pointer-events-none' : 'cursor-pointer'
           }`}
           dir="rtl"
         >
-          {/* Ambient Studio Light Leaks */}
           <motion.div
-            aria-hidden="true"
-            initial={{ opacity: 0.65, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1.06 }}
-            exit={{
-              opacity: 0,
-              scale: 1.12,
-              transition: { duration: prefersReducedMotion ? 0.18 : 0.4 },
-            }}
-            transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_48%,rgba(212,175,55,0.22),transparent_44%),radial-gradient(circle_at_68%_65%,rgba(178,34,34,0.14),transparent_46%)]"
-          />
-
-          {/* Single Centered Two-Line Studio Wordmark Only */}
-          <motion.div
-            initial={
-              prefersReducedMotion
-                ? { opacity: 1 }
-                : { opacity: 0, scale: 0.95, y: 8 }
-            }
-            animate={{ opacity: 1, scale: 1, y: 0 }}
+            initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
             exit={
               prefersReducedMotion
-                ? { opacity: 0, transition: { duration: 0.18 } }
+                ? { opacity: 0 }
                 : {
                     opacity: 0,
-                    scale: 1.03,
-                    y: -6,
-                    transition: { duration: 0.32, delay: 0, ease: [0.22, 1, 0.36, 1] },
+                    y: -4,
+                    transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
                   }
             }
             transition={{
-              duration: prefersReducedMotion ? 0.2 : 0.5,
-              ease: [0.16, 1, 0.3, 1],
+              duration: prefersReducedMotion ? 0.2 : 0.6,
+              ease: [0.22, 1, 0.36, 1],
             }}
-            className="relative z-10 flex flex-col items-center justify-center text-center max-w-full space-y-5"
+            className="flex flex-col items-center justify-center text-center max-w-full space-y-5"
           >
             <h1 className="max-w-full">
-              <StudioWordmark name={studioProfile.studioName} size="splash" />
+              <StudioWordmark name={studioProfile.studioName} size="splash" tone="dark" />
             </h1>
 
-            {/* Hairline Golden Aperture Line */}
-            <div className="relative h-px w-36 mx-auto bg-white/12 overflow-hidden rounded-full">
+            <div className="relative h-px w-24 mx-auto bg-[#DED8CE] overflow-hidden">
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
                 transition={{
-                  duration: prefersReducedMotion ? 0.45 : 1.75,
-                  delay: 0.08,
+                  duration: prefersReducedMotion ? 0.4 : 1.3,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="h-full w-full origin-center bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent"
+                className="h-full w-full origin-center bg-[#1A1918]/55"
               />
             </div>
           </motion.div>

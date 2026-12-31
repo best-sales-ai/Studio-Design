@@ -19,31 +19,31 @@ interface ActionAct {
 const ACTION_ACTS: ActionAct[] = [
   {
     num: '01',
-    label: 'מערכה ראשונה · צילום שטח לילי',
-    title: 'לילה על השדרה בפריז',
+    label: 'מערכה ראשונה · לילה בפריז',
+    title: 'שדרות באור גשם',
     caption:
-      'רכב קופה שחור מט נוסע על מרצפות רטובות מגשם — צילום מעקב אותנטי ב-35 מ״מ משולב עם תאורת רחוב חמה והשתקפויות שני אמיתיות.',
+      'תנועת מצלמה עוקבת על אבני מרצפת רטובות — צילום שטח ב-35 מ״מ בשילוב השתקפויות טבעיות ואור רחוב מאופק.',
     meta: 'PARIS LOCATION · 35MM FILM · 24 FPS',
     imageUrl: realCarShoot,
     scrollFraction: 0.12,
   },
   {
     num: '02',
-    label: 'מערכה שנייה · אופנה באור טבעי',
-    title: 'מעיל השני בבטון חשוף',
+    label: 'מערכה שנייה · קוטור ואור',
+    title: 'סילואט בבטון חשוף',
     caption:
-      'אור שמש של שעת בין ערביים פוגש עמודי בטון ארכיטקטוניים ותנועת קשמיר אדומה — אסתטיקה נקייה של קולנוע אירופאי אמיתי.',
-    meta: 'KODAK PORTRA · GOLDEN HOUR · 8K',
+      'שעת בין ערביים אירופאית בין עמודי בטון ארכיטקטוניים ותנועת בד נקייה — קצב שקט של בית אופנה עכשווי.',
+    meta: 'NATURAL LIGHT · STUDIO ARCHITECTURE · 8K',
     imageUrl: realFashionStudio,
     scrollFraction: 0.5,
   },
   {
     num: '03',
     label: 'מערכה שלישית · חדר הצבע',
-    title: 'החתימה הקולנועית הסופית',
+    title: 'החתימה הסופית',
     caption:
-      'בחדר העריכה החשוך כל פריים מקבל עומק צבע, גרעין פילם עדין וקצב מדויק — המפגש בין במאי אנושי ליכולות הפקה מודרניות.',
-    meta: 'COLOR SUITE · HDR MASTER · SOUND DESIGN',
+      'בחדר העריכה כל פריים מתגבש לשפה צבעונית רגועה, גרעין פילם עדין וניגודיות מאוזנת המשרתת את הסיפור.',
+    meta: 'COLOR SUITE · MASTERING · SOUND DESIGN',
     imageUrl: realColoristSuite,
     scrollFraction: 0.88,
   },
@@ -58,7 +58,6 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
   const comparatorRef = useRef<HTMLDivElement | null>(null);
   const [activeActIdx, setActiveActIdx] = useState(0);
 
-  // Interactive Pre-Vis -> 8K Final Split Comparator state (physical % from left edge)
   const [compIdx, setCompIdx] = useState(0);
   const [splitPercent, setSplitPercent] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
@@ -74,7 +73,6 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
   };
 
   const handleComparatorPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    // Allow right-click context menu normally
     if (e.button !== 0 && e.pointerType === 'mouse') return;
     e.currentTarget.setPointerCapture(e.pointerId);
     setIsDragging(true);
@@ -111,30 +109,23 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
 
   const { scrollYProgress } = useScroll({
     target: pinnedContainerRef,
-    offset: ['start 72px', 'end end'],
+    offset: ['start 80px', 'end end'],
   });
 
-  // Track active act index for crisp indicator highlight & clickable timeline
   useMotionValueEvent(scrollYProgress, 'change', (latest) => {
     if (latest < 0.34) setActiveActIdx(0);
     else if (latest < 0.68) setActiveActIdx(1);
     else setActiveActIdx(2);
   });
 
-  // Act 1 compositor choreography
   const act1Opacity = useTransform(scrollYProgress, [0, 0.28, 0.42], [1, 1, 0]);
-  const act1Scale = useTransform(scrollYProgress, [0, 0.42], [1.02, 1.12]);
-  const act1TextY = useTransform(scrollYProgress, [0, 0.34], [0, -36]);
+  const act1Scale = useTransform(scrollYProgress, [0, 0.42], [1.0, 1.04]);
 
-  // Act 2 compositor choreography
   const act2Opacity = useTransform(scrollYProgress, [0.28, 0.42, 0.62, 0.76], [0, 1, 1, 0]);
-  const act2Scale = useTransform(scrollYProgress, [0.28, 0.76], [1.08, 1.0]);
-  const act2TextY = useTransform(scrollYProgress, [0.28, 0.5, 0.76], [36, 0, -36]);
+  const act2Scale = useTransform(scrollYProgress, [0.28, 0.76], [1.04, 1.0]);
 
-  // Act 3 compositor choreography
   const act3Opacity = useTransform(scrollYProgress, [0.62, 0.76, 1], [0, 1, 1]);
-  const act3Scale = useTransform(scrollYProgress, [0.62, 1], [1.08, 1.0]);
-  const act3TextY = useTransform(scrollYProgress, [0.62, 0.85], [36, 0]);
+  const act3Scale = useTransform(scrollYProgress, [0.62, 1], [1.04, 1.0]);
 
   const scrubScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
@@ -142,8 +133,8 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
     const el = pinnedContainerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
-    const docTop = window.scrollY + rect.top - 72;
-    const scrollable = Math.max(el.offsetHeight - (window.innerHeight - 72), 1);
+    const docTop = window.scrollY + rect.top - 80;
+    const scrollable = Math.max(el.offsetHeight - (window.innerHeight - 80), 1);
     window.scrollTo({
       top: Math.max(0, docTop + scrollable * fraction),
       behavior: 'smooth',
@@ -153,11 +144,10 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
   const selectedComp = ACTION_ACTS[compIdx];
 
   return (
-    <section id="acts" className="relative bg-transparent" dir="rtl">
-      {/* PART 1: Scroll-Pinned 3-Act Movie Trailer Sequence */}
-      <div ref={pinnedContainerRef} className="relative h-[260vh]">
-        <div className="sticky top-[72px] h-[calc(100dvh-72px)] min-h-[540px] w-full overflow-hidden bg-black flex flex-col">
-          {/* Layered Act Backgrounds */}
+    <section id="acts" className="bg-[#F7F5F0] text-[#1A1918]" dir="rtl">
+      {/* PART 1: Subtle Scroll-Pinned Editorial Sequence */}
+      <div ref={pinnedContainerRef} className="relative h-[220vh]">
+        <div className="sticky top-20 h-[calc(100dvh-80px)] min-h-[540px] w-full overflow-hidden bg-[#141312] flex flex-col">
           {[
             { act: ACTION_ACTS[0], opacity: act1Opacity, scale: act1Scale },
             { act: ACTION_ACTS[1], opacity: act2Opacity, scale: act2Scale },
@@ -175,53 +165,41 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center"
               />
-              {/* Measured cinematic contrast scrims */}
-              <div className="absolute inset-0 bg-gradient-to-l from-[#050505]/92 via-[#050505]/45 to-[#050505]/30" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050505]/95 via-transparent to-[#050505]/65" />
+              <div className="absolute inset-0 bg-[#141312]/48" />
             </motion.div>
           ))}
 
-          {/* Subtle CinemaScope hairlines + film grain */}
-          <div className="pointer-events-none absolute inset-0 cinema-grain-overlay z-10" aria-hidden="true" />
-          <div className="pointer-events-none absolute top-0 inset-x-0 h-[1px] bg-white/10 z-20" aria-hidden="true" />
-
-          {/* Corner optical framing brackets (subtle architectural signature) */}
-          <div className="pointer-events-none absolute top-6 right-6 lg:right-14 w-5 h-5 border-t border-r border-[#D4AF37]/50 z-20" aria-hidden="true" />
-          <div className="pointer-events-none absolute top-6 left-6 lg:left-14 w-5 h-5 border-t border-l border-[#D4AF37]/50 z-20" aria-hidden="true" />
-
           {/* Top Stage Info Row */}
-          <div className="relative z-20 cinema-container pt-8 flex items-center justify-between text-xs text-neutral-300">
-            <span className="font-semibold tracking-[0.12em] text-[#D4AF37]">
-              רצף סצנות אינטראקטיבי
-            </span>
-            <span className="font-mono tabular-nums text-white" dir="ltr">
-              ACT {ACTION_ACTS[activeActIdx].num} / 03
+          <div className="relative z-20 cinema-container pt-8 flex items-center justify-between text-xs text-[#F7F5F0]/80">
+            <span className="tracking-[0.18em] uppercase">רצף סצנות</span>
+            <span className="font-mono tabular-nums" dir="ltr">
+              {ACTION_ACTS[activeActIdx].num} / 03
             </span>
           </div>
 
-          {/* Center Act Typography (Scroll-linked crossfade & vertical settle) */}
+          {/* Center Act Typography */}
           <div className="relative z-20 cinema-container flex-grow flex items-center">
-            <div className="relative w-full max-w-2xl min-h-[240px]">
+            <div className="relative w-full max-w-2xl min-h-[220px]">
               {[
-                { act: ACTION_ACTS[0], opacity: act1Opacity, y: act1TextY },
-                { act: ACTION_ACTS[1], opacity: act2Opacity, y: act2TextY },
-                { act: ACTION_ACTS[2], opacity: act3Opacity, y: act3TextY },
-              ].map(({ act, opacity, y }) => (
+                { act: ACTION_ACTS[0], opacity: act1Opacity },
+                { act: ACTION_ACTS[1], opacity: act2Opacity },
+                { act: ACTION_ACTS[2], opacity: act3Opacity },
+              ].map(({ act, opacity }) => (
                 <motion.div
                   key={act.num}
-                  style={{ opacity, y }}
-                  className="absolute inset-x-0 top-1/2 -translate-y-1/2 space-y-5 will-change-transform"
+                  style={{ opacity }}
+                  className="absolute inset-x-0 top-1/2 -translate-y-1/2 space-y-4"
                 >
-                  <p className="text-xs sm:text-sm font-semibold text-[#D4AF37] tracking-wide">
+                  <p className="text-xs text-[#F7F5F0]/75 tracking-[0.12em]">
                     {act.label}
                   </p>
-                  <h2 className="font-serif-editorial text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.04] tracking-tight text-balance">
+                  <h2 className="font-serif-editorial text-4xl sm:text-6xl font-medium text-[#F7F5F0] leading-[1.08] tracking-tight text-balance">
                     {act.title}
                   </h2>
-                  <p className="text-sm sm:text-base lg:text-lg text-neutral-200 leading-relaxed max-w-xl">
+                  <p className="text-sm sm:text-base text-[#E5DFD5] leading-relaxed max-w-xl">
                     {act.caption}
                   </p>
-                  <p className="font-mono text-xs text-neutral-400 tracking-wide pt-1" dir="ltr">
+                  <p className="font-mono text-[11px] text-[#E5DFD5]/70 tracking-wide pt-1" dir="ltr">
                     {act.meta}
                   </p>
                 </motion.div>
@@ -229,31 +207,31 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
             </div>
           </div>
 
-          {/* Bottom Liquid Glass Timeline Scrub Bar + Clickable 3-Act Index */}
-          <div className="relative z-20 lg-surface-strong border-x-0 border-b-0">
-            {/* Continuous scroll-driven progress line */}
-            <div className="relative h-[2px] w-full bg-white/10">
+          {/* Minimal Warm Ivory Timeline Scrub Bar */}
+          <div className="relative z-20 bg-[#F7F5F0] border-t border-[#DED8CE]">
+            <div className="relative h-[1px] w-full bg-[#DED8CE]">
               <motion.div
                 style={{ scaleX: scrubScaleX }}
-                className="absolute inset-y-0 right-0 left-0 origin-right bg-gradient-to-l from-[#B22222] via-[#D4AF37] to-[#FAFAFA]"
+                className="absolute inset-y-0 right-0 left-0 origin-right bg-[#1A1918]"
               />
             </div>
 
-            <div className="cinema-container grid grid-cols-3 divide-x divide-x-reverse divide-white/10">
+            <div className="cinema-container grid grid-cols-3 divide-x divide-x-reverse divide-[#DED8CE]">
               {ACTION_ACTS.map((act, idx) => {
                 const isActive = idx === activeActIdx;
                 return (
                   <button
                     key={act.num}
+                    type="button"
                     onClick={() => jumpToAct(act.scrollFraction)}
-                    className={`py-4 px-3 sm:px-6 text-right transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37] ${
-                      isActive ? 'text-white bg-white/[0.08]' : 'text-neutral-300/80 hover:text-white hover:bg-white/[0.04]'
+                    className={`py-4 px-3 sm:px-6 text-right transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918] ${
+                      isActive ? 'bg-[#EFECE6] text-[#1A1918]' : 'text-[#7A736A] hover:text-[#1A1918]'
                     }`}
                   >
-                    <span className="block font-mono text-[11px] tabular-nums text-[#D4AF37] mb-0.5">
+                    <span className="block font-mono text-[11px] tabular-nums mb-0.5">
                       {act.num}
                     </span>
-                    <span className="block text-xs sm:text-sm font-semibold truncate">
+                    <span className="block text-xs sm:text-sm font-medium truncate">
                       {act.title}
                     </span>
                   </button>
@@ -264,31 +242,32 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
         </div>
       </div>
 
-      {/* PART 2: Interactive Pre-Vis → Final 8K AI Master Split Lab */}
-      <div className="border-t border-white/10 py-24 md:py-36 bg-transparent">
-        <div className="cinema-container space-y-14">
+      {/* PART 2: Interactive Pre-Vis -> Final Split Comparator */}
+      <div className="border-t border-[#DED8CE] py-24 md:py-36 bg-[#F7F5F0]">
+        <div className="cinema-container space-y-12">
           <ScrollReveal>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-              <div className="lg:col-span-7 space-y-4">
-                <p className="text-xs font-semibold tracking-[0.1em] text-[#D4AF37]">
-                  שקיפות יצירה · מטרום-הדמיה למאסטר
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#DED8CE] pb-8">
+              <div className="lg:col-span-7 space-y-3">
+                <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#7A736A]">
+                  מטרום-הדמיה למאסטר
                 </p>
-                <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.06] tracking-tight text-balance">
-                  גרור וראה את רגע ההיווצרות.
+                <h2 className="font-serif-editorial text-4xl sm:text-5xl font-medium text-[#1A1918] leading-[1.1] tracking-tight text-balance">
+                  תהליך בניית הפריים.
                 </h2>
               </div>
-              <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-2">
+              <div className="lg:col-span-5 flex flex-wrap lg:justify-end gap-5">
                 {ACTION_ACTS.map((item, idx) => (
                   <button
                     key={item.num}
+                    type="button"
                     onClick={() => setCompIdx(idx)}
-                    className={`px-4 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+                    className={`pb-1 text-xs border-b transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                       compIdx === idx
-                        ? 'lg-btn-gold'
-                        : 'lg-btn-glass text-neutral-200 hover:text-white'
+                        ? 'border-[#1A1918] text-[#1A1918] font-medium'
+                        : 'border-transparent text-[#7A736A] hover:text-[#1A1918]'
                     }`}
                   >
-                    <span className="font-mono ml-1.5 opacity-80">{item.num}</span>
+                    <span className="font-mono ml-1.5">{item.num}</span>
                     {item.title}
                   </button>
                 ))}
@@ -296,9 +275,8 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
             </div>
           </ScrollReveal>
 
-          <ScrollReveal delay={0.06}>
-            <div className="relative grid grid-cols-1 lg:grid-cols-12 gap-0 rounded-[28px] lg-surface lg-sheen overflow-hidden">
-              {/* Left/Main 8-col Widescreen Split Frame (physical LTR coordinates lock divider & clip-path 1:1) */}
+          <ScrollReveal>
+            <div className="grid grid-cols-1 lg:grid-cols-12 border border-[#DED8CE] bg-[#FBF9F6]">
               <div
                 ref={comparatorRef}
                 dir="ltr"
@@ -313,7 +291,7 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                 onPointerUp={handleComparatorPointerUp}
                 onPointerCancel={handleComparatorPointerUp}
                 onKeyDown={handleComparatorKeyDown}
-                className="lg:col-span-8 relative aspect-[16/9] w-full overflow-hidden bg-black select-none touch-pan-y cursor-ew-resize focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
+                className="lg:col-span-8 relative aspect-[16/9] w-full overflow-hidden bg-[#141312] select-none touch-pan-y cursor-ew-resize focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
               >
                 <img
                   key={`after-${selectedComp.num}`}
@@ -324,7 +302,6 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                   draggable={false}
                 />
 
-                {/* Pre-vis clipped monochrome wireframe frame (LEFT side: 0% -> splitPercent%) */}
                 <div
                   className="absolute inset-0 overflow-hidden pointer-events-none"
                   style={{ clipPath: `inset(0 ${100 - splitPercent}% 0 0)` }}
@@ -335,69 +312,68 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                     src={selectedComp.imageUrl}
                     alt=""
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover grayscale contrast-125 brightness-70"
+                    className="w-full h-full object-cover grayscale contrast-125 brightness-75"
                     draggable={false}
                   />
-                  <div className="absolute inset-0 previs-grid opacity-50" />
-                  <div className="absolute inset-0 bg-[#050505]/25" />
+                  <div className="absolute inset-0 previs-grid opacity-45" />
                 </div>
 
-                {/* Vertical Razor Divider Handle (locked to left: splitPercent% — matches clip-path exactly) */}
+                {/* Minimal Vertical Split Line */}
                 <div
                   className="absolute inset-y-0 z-20 pointer-events-none"
                   style={{ left: `${splitPercent}%`, transform: 'translateX(-50%)' }}
                 >
-                  <div className="w-[2px] h-full bg-gradient-to-b from-[#D4AF37] via-white to-[#B22222]" />
+                  <div className="w-[1px] h-full bg-[#F7F5F0]" />
                   <div
-                    className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full lg-surface-strong border-[#D4AF37]/75 text-[#D4AF37] flex items-center justify-center transition-transform duration-150 ${
-                      isDragging ? 'scale-110 shadow-[0_0_28px_rgba(212,175,55,0.5)]' : 'scale-100'
+                    className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-[#F7F5F0] text-[#1A1918] border border-[#DED8CE] flex items-center justify-center transition-transform duration-150 ${
+                      isDragging ? 'scale-105' : 'scale-100'
                     }`}
                   >
-                    <MoveHorizontal className="w-4 h-4" />
+                    <MoveHorizontal className="w-3.5 h-3.5" />
                   </div>
                 </div>
 
                 <span
                   dir="rtl"
-                  className="absolute top-4 left-4 sm:top-5 sm:left-5 z-10 text-[11px] font-semibold text-white lg-surface-strong rounded-full px-3.5 py-1.5 pointer-events-none"
+                  className="absolute top-4 left-4 z-10 text-[11px] text-[#F7F5F0] bg-[#141312]/65 px-3 py-1 pointer-events-none"
                 >
-                  שלב טרום-הדמיה
+                  טרום-הדמיה
                 </span>
                 <span
                   dir="rtl"
-                  className="absolute top-4 right-4 sm:top-5 sm:right-5 z-10 text-[11px] font-semibold text-[#D4AF37] lg-surface-strong border-[#D4AF37]/45 rounded-full px-3.5 py-1.5 pointer-events-none"
+                  className="absolute top-4 right-4 z-10 text-[11px] text-[#F7F5F0] bg-[#141312]/65 px-3 py-1 pointer-events-none"
                 >
-                  מאסטר AI · 8K
+                  מאסטר 8K
                 </span>
               </div>
 
-              {/* Right 4-col Razor Editorial Spec Column */}
-              <div className="lg:col-span-4 p-8 lg:p-10 flex flex-col justify-between gap-8 border-t lg:border-t-0 lg:border-r border-white/10">
+              <div className="lg:col-span-4 p-8 lg:p-10 flex flex-col justify-between gap-8 border-t lg:border-t-0 lg:border-r border-[#DED8CE]">
                 <div className="space-y-5">
-                  <div className="flex items-center justify-between text-xs text-neutral-400 border-b border-white/10 pb-4">
-                    <span className="text-[#D4AF37] font-semibold">{selectedComp.label}</span>
+                  <div className="flex items-center justify-between text-xs text-[#7A736A] border-b border-[#DED8CE] pb-4">
+                    <span>{selectedComp.label}</span>
                     <span className="font-mono tabular-nums">{selectedComp.num}</span>
                   </div>
-                  <h3 className="font-serif-editorial text-3xl font-bold text-white leading-tight">
+                  <h3 className="font-serif-editorial text-3xl font-medium text-[#1A1918] leading-tight">
                     {selectedComp.title}
                   </h3>
-                  <p className="text-sm text-neutral-300 leading-relaxed">
+                  <p className="text-sm text-[#4A4641] leading-relaxed">
                     {selectedComp.caption}
                   </p>
-                  <div className="pt-4 border-t border-white/10 space-y-2 text-xs">
-                    <span className="block text-neutral-500">מפרט אופטי ומאסטרינג</span>
-                    <span className="block font-mono text-neutral-200" dir="ltr">
+                  <div className="pt-4 border-t border-[#DED8CE] space-y-1.5 text-xs">
+                    <span className="block text-[#7A736A]">מפרט אופטי</span>
+                    <span className="block font-mono text-[#1A1918]" dir="ltr">
                       {selectedComp.meta}
                     </span>
                   </div>
                 </div>
 
                 <button
+                  type="button"
                   onClick={onOpenBooking}
-                  className="lg-btn-crimson w-full flex items-center justify-between px-6 py-4 rounded-full font-bold text-sm cursor-pointer"
+                  className="editorial-link-action self-start text-xs font-medium text-[#1A1918] cursor-pointer"
                 >
-                  <span>הפק סצנה כזו למותג שלך</span>
-                  <ArrowLeft className="w-4 h-4" />
+                  <span>הפקת פרויקט דומה</span>
+                  <ArrowLeft className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>

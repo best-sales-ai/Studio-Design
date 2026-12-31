@@ -1,13 +1,13 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { ArrowLeft, Menu, X } from 'lucide-react';
 import { StudioProfile } from '../types';
-import { StudioWordmark, formatInlineStudioName } from './StudioWordmark';
-import { sanitizeBrandImageSrc, MAX_LOGO_DATA_URL_LENGTH } from '../utils/url';
+import { StudioWordmark } from './StudioWordmark';
 
 interface NavbarProps {
   studioProfile: StudioProfile;
   onOpenBooking: () => void;
+  overlayHero?: boolean;
 }
 
 const NAV_LINKS = [
@@ -21,45 +21,62 @@ const NAV_LINKS = [
 export const Navbar: React.FC<NavbarProps> = ({
   studioProfile,
   onOpenBooking,
+  overlayHero = false,
 }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const safeLogoUrl = sanitizeBrandImageSrc(studioProfile.logoUrl, '', MAX_LOGO_DATA_URL_LENGTH);
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const isLightOverVideo = overlayHero && !scrolled && !mobileMenuOpen;
 
   return (
     <header
-      className="sticky top-0 z-40 h-[72px] px-3 sm:px-6 flex items-center"
+      className={`${
+        overlayHero ? 'fixed inset-x-0 top-0' : 'sticky top-0'
+      } z-40 h-20 transition-colors duration-300 ${
+        isLightOverVideo
+          ? 'bg-transparent border-b border-[#F7F5F0]/15'
+          : 'bg-[#F7F5F0]/95 backdrop-blur-md border-b border-[#DED8CE]'
+      }`}
       dir="rtl"
     >
-      <div className="relative w-full max-w-[1400px] mx-auto h-[56px] px-4 sm:px-6 lg:px-7 rounded-full lg-surface-strong lg-sheen flex items-center justify-between gap-6">
-        {/* Zone 1: Centered Two-Line Brand Wordmark */}
+      <div className="cinema-container h-full flex items-center justify-between gap-8">
+        {/* Zone 1: Minimal Two-Line Brand Wordmark */}
         <Link
           to="/"
           onClick={() => setMobileMenuOpen(false)}
-          className="relative z-10 flex items-center gap-2.5 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/70 rounded-full"
+          className="shrink-0 group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current"
         >
-          {safeLogoUrl && (
-            <img
-              src={safeLogoUrl}
-              alt={formatInlineStudioName(studioProfile.studioName)}
-              referrerPolicy="no-referrer"
-              className="w-8 h-8 rounded-full object-cover border border-[#D4AF37]/55 shadow-[0_0_12px_rgba(212,175,55,0.28)]"
-            />
-          )}
-          <StudioWordmark name={studioProfile.studioName} size="navbar" />
+          <StudioWordmark
+            name={studioProfile.studioName}
+            size="navbar"
+            tone={isLightOverVideo ? 'light' : 'dark'}
+          />
         </Link>
 
-        {/* Zone 2: Clean single-line multi-page navigation */}
-        <nav className="relative z-10 hidden md:flex items-center gap-1 text-[13px] font-medium">
+        {/* Zone 2: Discreet Single-Line Editorial Navigation */}
+        <nav className="hidden md:flex items-center gap-7 text-[13px] font-normal tracking-wide">
           {NAV_LINKS.map((link) => (
             <NavLink
               key={link.to}
               to={link.to}
               className={({ isActive }) =>
-                `px-4 py-1.5 rounded-full transition-all duration-150 whitespace-nowrap shrink-0 ${
-                  isActive
-                    ? 'bg-white/15 text-[#D4AF37] font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.22)]'
-                    : 'text-neutral-200 hover:bg-white/10 hover:text-white'
+                `py-1 border-b transition-all duration-200 whitespace-nowrap shrink-0 ${
+                  isLightOverVideo
+                    ? isActive
+                      ? 'border-[#F7F5F0] text-[#F7F5F0] font-medium'
+                      : 'border-transparent text-[#F7F5F0]/80 hover:text-[#F7F5F0] hover:border-[#F7F5F0]/50'
+                    : isActive
+                      ? 'border-[#1A1918] text-[#1A1918] font-medium'
+                      : 'border-transparent text-[#6B655E] hover:text-[#1A1918] hover:border-[#1A1918]/40'
                 }`
               }
             >
@@ -68,39 +85,47 @@ export const Navbar: React.FC<NavbarProps> = ({
           ))}
         </nav>
 
-        {/* Zone 3: Single liquid gold glass primary action */}
-        <div className="relative z-10 hidden md:flex items-center shrink-0">
+        {/* Zone 3: Discreet Text-Based Action */}
+        <div className="hidden md:flex items-center shrink-0">
           <button
+            type="button"
             onClick={onOpenBooking}
-            className="lg-btn-gold flex items-center gap-2 rounded-full font-bold px-5 py-2 text-[13px] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050507]"
+            className={`editorial-link-action text-[13px] font-medium tracking-wide whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-current ${
+              isLightOverVideo ? 'text-[#F7F5F0]' : 'text-[#1A1918]'
+            }`}
           >
             <span>הזמן הפקה</span>
             <ArrowLeft className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        {/* Mobile menu button */}
-        <div className="relative z-10 flex md:hidden items-center">
+        {/* Mobile menu toggle */}
+        <div className="flex md:hidden items-center">
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="תפריט ניווט"
-            className="w-10 h-10 rounded-full lg-btn-glass flex items-center justify-center text-white cursor-pointer"
+            className={`w-10 h-10 flex items-center justify-center border transition-colors cursor-pointer ${
+              isLightOverVideo
+                ? 'border-[#F7F5F0]/35 text-[#F7F5F0] hover:bg-[#F7F5F0]/10'
+                : 'border-[#DED8CE] text-[#1A1918] hover:bg-[#EFECE6]'
+            }`}
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Liquid Glass Dropdown Sheet */}
+      {/* Mobile Full-Width Editorial Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden fixed top-[74px] inset-x-3 rounded-3xl lg-surface-strong lg-sheen p-5 space-y-4 z-50">
-          <nav className="relative z-10 flex flex-col divide-y divide-white/10 text-base font-medium text-neutral-100">
+        <div className="md:hidden fixed top-20 inset-x-0 bg-[#F7F5F0] border-b border-[#DED8CE] px-6 py-8 space-y-6 z-50">
+          <nav className="flex flex-col divide-y divide-[#DED8CE] text-base font-normal text-[#1A1918]">
             <NavLink
               to="/"
               end
               onClick={() => setMobileMenuOpen(false)}
               className={({ isActive }) =>
-                `py-3 transition-colors ${isActive ? 'text-[#D4AF37] font-bold' : 'hover:text-[#D4AF37]'}`
+                `py-3.5 transition-opacity ${isActive ? 'font-medium' : 'text-[#6B655E] hover:text-[#1A1918]'}`
               }
             >
               עמוד הבית
@@ -111,19 +136,21 @@ export const Navbar: React.FC<NavbarProps> = ({
                 to={link.to}
                 onClick={() => setMobileMenuOpen(false)}
                 className={({ isActive }) =>
-                  `py-3 transition-colors ${isActive ? 'text-[#D4AF37] font-bold' : 'hover:text-[#D4AF37]'}`
+                  `py-3.5 transition-opacity ${isActive ? 'font-medium' : 'text-[#6B655E] hover:text-[#1A1918]'}`
                 }
               >
                 {link.label}
               </NavLink>
             ))}
           </nav>
+
           <button
+            type="button"
             onClick={() => {
               setMobileMenuOpen(false);
               onOpenBooking();
             }}
-            className="relative z-10 w-full py-3.5 rounded-full lg-btn-gold font-bold text-center text-sm cursor-pointer"
+            className="w-full py-3.5 editorial-btn-primary text-xs font-medium tracking-wider cursor-pointer"
           >
             הזמן הפקה
           </button>

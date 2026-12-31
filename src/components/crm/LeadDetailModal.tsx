@@ -86,34 +86,32 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xl flex justify-start"
+      className="fixed inset-0 z-50 bg-[#141312]/55 backdrop-blur-sm flex justify-start"
       role="dialog"
       aria-modal="true"
       aria-label={`פרטי פנייה: ${lead.name}`}
       dir="rtl"
     >
-      {/* Executive Liquid Glass Slide-Over Drawer */}
+      {/* Sharp Editorial Slide-Over Drawer */}
       <aside
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl h-full lg-surface-strong lg-sheen border-y-0 border-r-0 flex flex-col text-right overflow-hidden"
+        className="w-full max-w-xl h-full bg-[#F7F5F0] border-l border-[#DED8CE] flex flex-col text-right overflow-hidden text-[#1A1918]"
       >
-        <div className="h-[2px] w-full bg-gradient-to-l from-[#D4AF37] via-[#B22222] to-transparent shrink-0" />
-
         {/* Drawer Header */}
-        <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-white/10 bg-white/[0.03] shrink-0">
+        <div className="flex items-start justify-between gap-4 px-6 py-5 border-b border-[#DED8CE] bg-[#EFECE6]/70 shrink-0">
           <div className="space-y-1.5 min-w-0">
             <div className="flex items-center gap-2.5 text-xs">
-              <span className={`w-1.5 h-1.5 rounded-full ${meta.dotClass}`} />
-              <span className={`font-semibold ${meta.textClass}`}>{meta.label}</span>
-              <span className="text-neutral-500">·</span>
-              <span className="font-mono text-neutral-400 tabular-nums">
+              <span className={`w-1.5 h-1.5 ${meta.dotClass}`} />
+              <span className={`font-medium ${meta.textClass}`}>{meta.label}</span>
+              <span className="text-[#9C948A]">·</span>
+              <span className="font-mono text-[#7A736A] tabular-nums">
                 {new Date(lead.createdAt).toLocaleDateString('he-IL')}
               </span>
             </div>
-            <h3 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-white truncate">
+            <h3 className="font-serif-editorial text-2xl sm:text-3xl font-medium text-[#1A1918] truncate">
               {lead.name}
             </h3>
-            <p className="text-xs text-neutral-300/80">
+            <p className="text-xs text-[#6B655E]">
               {lead.company || 'לקוח עצמאי'} · {lead.projectType}
             </p>
           </div>
@@ -121,7 +119,7 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="סגור חלונית פרטים"
-            className="w-9 h-9 rounded-full lg-btn-glass hover:bg-[#B22222] hover:border-[#B22222] text-neutral-200 hover:text-white flex items-center justify-center shrink-0 cursor-pointer"
+            className="w-9 h-9 editorial-btn-secondary flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -131,10 +129,10 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
         <div className="overflow-y-auto p-6 space-y-7 flex-grow">
           {/* Interactive Pipeline Stage Stepper */}
           <div className="space-y-2.5">
-            <span className="block text-[11px] font-medium text-neutral-500 tracking-wider">
+            <span className="block text-[11px] font-medium text-[#7A736A] tracking-wider">
               שלב בפייפליין
             </span>
-            <div className="grid grid-cols-2 sm:grid-cols-5 p-1 rounded-2xl lg-surface-subtle gap-1">
+            <div className="grid grid-cols-2 sm:grid-cols-5 border border-[#DED8CE] bg-[#FBF9F6]">
               {PIPELINE_STEPS.map((st) => {
                 const isActive = lead.status === st;
                 return (
@@ -142,10 +140,10 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
                     key={st}
                     type="button"
                     onClick={() => onUpdateStatus(lead.id, st)}
-                    className={`py-2 px-2 rounded-xl text-[11px] font-semibold transition-all cursor-pointer whitespace-nowrap ${
+                    className={`py-2.5 px-2 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                       isActive
-                        ? 'lg-btn-gold'
-                        : 'text-neutral-300 hover:text-white hover:bg-white/10'
+                        ? 'bg-[#1A1918] text-[#F7F5F0]'
+                        : 'text-[#6B655E] hover:text-[#1A1918] hover:bg-[#EFECE6]'
                     }`}
                   >
                     {STATUS_META[st].label}
@@ -159,7 +157,7 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
           <div className="flex flex-wrap gap-2">
             <a
               href={`mailto:${lead.email}`}
-              className="lg-btn-gold inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold"
+              className="editorial-btn-primary inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium"
             >
               <Mail className="w-3.5 h-3.5" />
               <span>שלח אימייל</span>
@@ -167,7 +165,7 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
             {lead.phone && (
               <a
                 href={`tel:${lead.phone}`}
-                className="lg-btn-glass inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-neutral-100 hover:text-[#D4AF37] text-xs font-medium"
+                className="editorial-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium"
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>חייג</span>
@@ -176,11 +174,11 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="lg-btn-glass inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-neutral-200 hover:text-white text-xs font-medium cursor-pointer"
+              className="editorial-btn-secondary inline-flex items-center gap-2 px-4 py-2.5 text-xs font-medium cursor-pointer"
             >
               {copiedEmail ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  <Check className="w-3.5 h-3.5 text-[#1A1918]" />
                   <span>הועתק</span>
                 </>
               ) : (
@@ -193,29 +191,29 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
           </div>
 
           {/* Hairline Details Grid */}
-          <div className="rounded-2xl lg-surface-subtle divide-y divide-white/10 overflow-hidden">
+          <div className="editorial-surface divide-y divide-[#DED8CE] overflow-hidden">
             <div className="flex items-center justify-between px-4 py-3 text-xs">
-              <span className="text-neutral-500 flex items-center gap-2">
-                <Building className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <span className="text-[#7A736A] flex items-center gap-2">
+                <Building className="w-3.5 h-3.5 text-[#4A4641]" />
                 חברה
               </span>
-              <span className="text-white font-medium">{lead.company || 'לקוח עצמאי'}</span>
+              <span className="text-[#1A1918] font-medium">{lead.company || 'לקוח עצמאי'}</span>
             </div>
             <div className="flex items-center justify-between px-4 py-3 text-xs">
-              <span className="text-neutral-500">תקציב משוער</span>
-              <span className="text-[#D4AF37] font-mono font-medium tabular-nums" dir="ltr">
+              <span className="text-[#7A736A]">תקציב משוער</span>
+              <span className="text-[#1A1918] font-mono font-medium tabular-nums" dir="ltr">
                 {lead.budget}
               </span>
             </div>
             <div className="flex items-center justify-between px-4 py-3 text-xs">
-              <span className="text-neutral-500">אימייל</span>
-              <span className="text-neutral-200 font-mono" dir="ltr">
+              <span className="text-[#7A736A]">אימייל</span>
+              <span className="text-[#4A4641] font-mono" dir="ltr">
                 {lead.email}
               </span>
             </div>
             <div className="flex items-center justify-between px-4 py-3 text-xs">
-              <span className="text-neutral-500">טלפון</span>
-              <span className="text-neutral-200 font-mono" dir="ltr">
+              <span className="text-[#7A736A]">טלפון</span>
+              <span className="text-[#4A4641] font-mono" dir="ltr">
                 {lead.phone || 'לא צוין'}
               </span>
             </div>
@@ -223,46 +221,46 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
 
           {/* Client Brief */}
           <div className="space-y-2.5">
-            <span className="block text-[11px] font-medium text-neutral-500 tracking-wider">
+            <span className="block text-[11px] font-medium text-[#7A736A] tracking-wider">
               תיאור הפרויקט והודעת הלקוח
             </span>
-            <p className="p-5 rounded-2xl lg-surface-subtle text-neutral-200 text-sm leading-relaxed whitespace-pre-wrap">
+            <p className="p-5 editorial-surface text-[#1A1918] text-sm leading-relaxed whitespace-pre-wrap">
               {lead.message}
             </p>
           </div>
 
           {/* Internal Notes Thread */}
-          <div className="space-y-4 pt-5 border-t border-white/10">
-            <h4 className="text-xs font-semibold text-white tracking-wider flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-[#D4AF37]" />
+          <div className="space-y-4 pt-5 border-t border-[#DED8CE]">
+            <h4 className="text-xs font-medium text-[#1A1918] tracking-wider flex items-center gap-2">
+              <MessageSquare className="w-4 h-4 text-[#4A4641]" />
               <span>הערות מפיקים פנימיות</span>
-              <span className="font-mono text-neutral-500 tabular-nums">({lead.notes.length})</span>
+              <span className="font-mono text-[#7A736A] tabular-nums">({lead.notes.length})</span>
             </h4>
 
             <div className="space-y-2.5">
               {lead.notes.map((note) => (
                 <div
                   key={note.id}
-                  className="p-4 rounded-2xl lg-surface-subtle border-r-2 border-r-[#D4AF37]/70 space-y-1.5"
+                  className="p-4 bg-[#FBF9F6] border border-[#DED8CE] border-r-2 border-r-[#1A1918] space-y-1.5"
                 >
                   <div className="flex items-center justify-between text-[11px]">
-                    <strong className="text-[#D4AF37] font-semibold">{note.author}</strong>
-                    <span className="text-neutral-400 font-mono tabular-nums">{note.date}</span>
+                    <strong className="text-[#1A1918] font-medium">{note.author}</strong>
+                    <span className="text-[#7A736A] font-mono tabular-nums">{note.date}</span>
                   </div>
-                  <p className="text-sm text-neutral-100 leading-relaxed whitespace-pre-wrap">
+                  <p className="text-sm text-[#4A4641] leading-relaxed whitespace-pre-wrap">
                     {note.text}
                   </p>
                 </div>
               ))}
               {lead.notes.length === 0 && (
-                <p className="text-xs text-neutral-500 py-3">
+                <p className="text-xs text-[#7A736A] py-3">
                   אין הערות פנימיות לפנייה זו עדיין.
                 </p>
               )}
             </div>
 
             {noteError && (
-              <p role="alert" className="text-xs text-red-200 bg-[#B22222]/25 border border-[#B22222]/55 rounded-xl px-4 py-2.5">
+              <p role="alert" className="text-xs text-[#5C1A1A] bg-[#F2E6E6] border border-[#8C2D2D]/35 px-4 py-2.5">
                 {noteError}
               </p>
             )}
@@ -274,12 +272,12 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
                 onChange={(e) => setNewNote(e.target.value)}
                 placeholder="הוסף הערה פנימית או סיכום שיחה..."
                 maxLength={2000}
-                className="flex-grow lg-input rounded-full px-4 py-3 text-sm text-white placeholder-neutral-400"
+                className="flex-grow editorial-input px-4 py-3 text-sm"
               />
               <button
                 type="submit"
                 disabled={addingNote}
-                className="lg-btn-gold px-5 rounded-full font-bold flex items-center gap-1.5 shrink-0 text-xs disabled:opacity-60 cursor-pointer"
+                className="editorial-btn-primary px-5 font-medium flex items-center gap-1.5 shrink-0 text-xs disabled:opacity-60 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>{addingNote ? 'שומר...' : 'הוסף'}</span>

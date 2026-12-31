@@ -99,62 +99,61 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
 
   return (
     <div
-      className="flex-grow bg-transparent text-neutral-100 w-full max-w-[1440px] mx-auto px-3 sm:px-6 py-5 sm:py-6"
+      className="flex-grow bg-[#F7F5F0] text-[#1A1918] w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-6 sm:py-8"
       dir="rtl"
     >
-      {/* Main Full-Width Executive Glass Canvas */}
-      <main className="w-full min-w-0 space-y-6">
-        {/* Liquid Glass KPI Strip */}
-        <div className="relative grid grid-cols-2 xl:grid-cols-4 rounded-[26px] lg-surface lg-sheen divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-white/10 overflow-hidden">
+      <main className="w-full min-w-0 space-y-8">
+        {/* Hairline Monochrome KPI Strip */}
+        <div className="grid grid-cols-2 xl:grid-cols-4 editorial-surface divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-[#DED8CE]">
           <div className="p-5 sm:p-6 space-y-2">
-            <div className="flex items-center justify-between text-[11px] text-neutral-500">
+            <div className="flex items-center justify-between text-[11px] text-[#7A736A]">
               <span>סה״כ פניות</span>
-              <Users className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <Users className="w-3.5 h-3.5 text-[#4A4641]" />
             </div>
-            <div className="font-serif-editorial text-3xl font-bold text-white tabular-nums">
+            <div className="font-serif-editorial text-3xl font-medium text-[#1A1918] tabular-nums">
               {metrics.totalLeads}
             </div>
-            <p className="text-[11px] text-[#D4AF37]">
+            <p className="text-[11px] text-[#6B655E]">
               {metrics.newLeadsCount} ממתינות לטיפול
             </p>
           </div>
 
           <div className="p-5 sm:p-6 space-y-2">
-            <div className="flex items-center justify-between text-[11px] text-neutral-500">
+            <div className="flex items-center justify-between text-[11px] text-[#7A736A]">
               <span>שווי צנרת משוער</span>
-              <DollarSign className="w-3.5 h-3.5 text-[#D4AF37]" />
+              <DollarSign className="w-3.5 h-3.5 text-[#4A4641]" />
             </div>
-            <div className="font-serif-editorial text-3xl font-bold text-white tabular-nums" dir="ltr">
+            <div className="font-serif-editorial text-3xl font-medium text-[#1A1918] tabular-nums" dir="ltr">
               ${Math.round(metrics.activePipelineValue).toLocaleString('en-US')}
             </div>
-            <p className="text-[11px] text-neutral-500">פניות פעילות לא בארכיון</p>
+            <p className="text-[11px] text-[#7A736A]">פניות פעילות לא בארכיון</p>
           </div>
 
           <div className="p-5 sm:p-6 space-y-2">
-            <div className="flex items-center justify-between text-[11px] text-neutral-500">
+            <div className="flex items-center justify-between text-[11px] text-[#7A736A]">
               <span>סגירות ואחוז המרה</span>
-              <TrendingUp className="w-3.5 h-3.5 text-[#e05252]" />
+              <TrendingUp className="w-3.5 h-3.5 text-[#4A4641]" />
             </div>
             <div className="flex items-baseline gap-2.5">
-              <span className="font-serif-editorial text-3xl font-bold text-white tabular-nums">
+              <span className="font-serif-editorial text-3xl font-medium text-[#1A1918] tabular-nums">
                 {metrics.bookedLeadsCount}
               </span>
-              <span className="font-mono text-xs text-[#e05252] tabular-nums">
+              <span className="font-mono text-xs text-[#6B655E] tabular-nums">
                 {metrics.conversionRate}%
               </span>
             </div>
-            <p className="text-[11px] text-neutral-500">מיחס פנייה לסגירה</p>
+            <p className="text-[11px] text-[#7A736A]">מיחס פנייה לסגירה</p>
           </div>
 
           <div className="p-5 sm:p-6 space-y-2">
-            <div className="flex items-center justify-between text-[11px] text-neutral-500">
+            <div className="flex items-center justify-between text-[11px] text-[#7A736A]">
               <span>יצירות בגלריה</span>
-              <Film className="w-3.5 h-3.5 text-neutral-300" />
+              <Film className="w-3.5 h-3.5 text-[#4A4641]" />
             </div>
-            <div className="font-serif-editorial text-3xl font-bold text-white tabular-nums">
+            <div className="font-serif-editorial text-3xl font-medium text-[#1A1918] tabular-nums">
               {galleryItems.length}
             </div>
-            <p className="text-[11px] text-neutral-500">
+            <p className="text-[11px] text-[#7A736A]">
               {metrics.featuredCount} מסומנות כמומלצות
             </p>
           </div>

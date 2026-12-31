@@ -64,7 +64,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
         director: 'שי דיין',
         featured: false,
         awardsString: '',
-        tagsString: 'קולנוע, AI, 8K',
+        tagsString: 'קולנוע, בימוי, 8K',
       });
     }
   }, [item, isOpen]);
@@ -152,29 +152,27 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/65 backdrop-blur-xl"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#141312]/55 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-label={item ? 'עריכת יצירה בגלריה' : 'הוספת יצירה חדשה'}
       dir="rtl"
     >
       <div
-        className="relative w-full max-w-3xl rounded-[28px] lg-surface-strong lg-sheen overflow-hidden flex flex-col max-h-[90vh] text-right"
+        className="relative w-full max-w-3xl bg-[#F7F5F0] border border-[#DED8CE] overflow-hidden flex flex-col max-h-[90vh] text-right text-[#1A1918]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="h-[2px] w-full bg-gradient-to-l from-[#D4AF37] via-[#B22222] to-transparent" />
-
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-white/[0.03]">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-[#DED8CE] bg-[#EFECE6]/70">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl border border-[#D4AF37]/45 bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37]">
+            <div className="w-9 h-9 border border-[#DED8CE] bg-[#FBF9F6] flex items-center justify-center text-[#1A1918]">
               <Film className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-serif-editorial text-xl font-bold text-white leading-none">
+              <h3 className="font-serif-editorial text-xl font-medium text-[#1A1918] leading-none">
                 {item ? 'עריכת יצירה בגלריה' : 'הוספת יצירה חדשה'}
               </h3>
-              <p className="text-xs text-neutral-300/80 mt-1">
+              <p className="text-xs text-[#6B655E] mt-1">
                 השינויים מתעדכנים מיידית בארכיון הסרטים באתר
               </p>
             </div>
@@ -183,7 +181,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="סגור חלון"
-            className="w-9 h-9 rounded-full lg-btn-glass hover:bg-[#B22222] hover:border-[#B22222] text-neutral-200 hover:text-white flex items-center justify-center cursor-pointer"
+            className="w-9 h-9 editorial-btn-secondary flex items-center justify-center cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -194,74 +192,74 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-[11px] font-semibold text-neutral-300">שם היצירה *</label>
+                <label className="text-[11px] font-medium text-[#6B655E]">שם היצירה *</label>
                 <input
                   type="text"
                   required
                   value={formData.title}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="לדוגמה: לילה על השדרה"
-                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full editorial-input px-4 py-3 text-sm"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[11px] font-semibold text-neutral-300">לקוח / מותג *</label>
+                <label className="text-[11px] font-medium text-[#6B655E]">לקוח / מותג *</label>
                 <input
                   type="text"
                   required
                   value={formData.client}
                   onChange={(e) => setFormData({ ...formData, client: e.target.value })}
                   placeholder="שם המותג"
-                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full editorial-input px-4 py-3 text-sm"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="space-y-2">
-                <label className="text-[11px] font-semibold text-neutral-300">קטגוריה</label>
+                <label className="text-[11px] font-medium text-[#6B655E]">קטגוריה</label>
                 <select
                   value={formData.category}
                   onChange={(e) =>
                     setFormData({ ...formData, category: e.target.value as GalleryItem['category'] })
                   }
-                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full editorial-input px-4 py-3 text-sm"
                 >
-                  <option value="Commercial" className="bg-[#0d0d12]">Commercial</option>
-                  <option value="Narrative" className="bg-[#0d0d12]">Narrative</option>
-                  <option value="VFX & CGI" className="bg-[#0d0d12]">VFX & CGI</option>
-                  <option value="Fashion" className="bg-[#0d0d12]">Fashion</option>
-                  <option value="Music Video" className="bg-[#0d0d12]">Music Video</option>
-                  <option value="Experimental" className="bg-[#0d0d12]">Experimental</option>
+                  <option value="Commercial" className="bg-[#FBF9F6] text-[#1A1918]">Commercial</option>
+                  <option value="Narrative" className="bg-[#FBF9F6] text-[#1A1918]">Narrative</option>
+                  <option value="VFX & CGI" className="bg-[#FBF9F6] text-[#1A1918]">VFX & CGI</option>
+                  <option value="Fashion" className="bg-[#FBF9F6] text-[#1A1918]">Fashion</option>
+                  <option value="Music Video" className="bg-[#FBF9F6] text-[#1A1918]">Music Video</option>
+                  <option value="Experimental" className="bg-[#FBF9F6] text-[#1A1918]">Experimental</option>
                 </select>
               </div>
 
               <div className="space-y-2">
-                <label className="text-[11px] font-semibold text-neutral-300">במאי/ת *</label>
+                <label className="text-[11px] font-medium text-[#6B655E]">במאי/ת *</label>
                 <input
                   type="text"
                   required
                   value={formData.director}
                   onChange={(e) => setFormData({ ...formData, director: e.target.value })}
-                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full editorial-input px-4 py-3 text-sm"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-2">
-                  <label className="text-[11px] font-semibold text-neutral-300">משך *</label>
+                  <label className="text-[11px] font-medium text-[#6B655E]">משך *</label>
                   <input
                     type="text"
                     required
                     value={formData.duration}
                     onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
                     placeholder="01:30"
-                    className="w-full lg-input rounded-xl px-3 py-3 text-sm text-white font-mono focus:outline-none focus:border-[#D4AF37] text-center"
+                    className="w-full editorial-input px-3 py-3 text-sm font-mono text-center"
                     dir="ltr"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[11px] font-semibold text-neutral-300">שנה *</label>
+                  <label className="text-[11px] font-medium text-[#6B655E]">שנה *</label>
                   <input
                     type="text"
                     required
@@ -270,7 +268,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                     value={formData.year}
                     onChange={(e) => setFormData({ ...formData, year: e.target.value })}
                     placeholder="2026"
-                    className="w-full lg-input rounded-xl px-3 py-3 text-sm text-white font-mono focus:outline-none focus:border-[#D4AF37] text-center"
+                    className="w-full editorial-input px-3 py-3 text-sm font-mono text-center"
                     dir="ltr"
                   />
                 </div>
@@ -279,67 +277,67 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-[11px] font-semibold text-neutral-300">קישור לתמונת שער (URL) *</label>
+                <label className="text-[11px] font-medium text-[#6B655E]">קישור לתמונת שער (URL) *</label>
                 <input
                   type="text"
                   required
                   value={formData.thumbnailUrl}
                   onChange={(e) => setFormData({ ...formData, thumbnailUrl: e.target.value })}
                   placeholder="https://..."
-                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
+                  className="w-full editorial-input px-4 py-3 text-sm font-mono text-left"
                   dir="ltr"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[11px] font-semibold text-neutral-300">קישור לקובץ וידאו (MP4)</label>
+                <label className="text-[11px] font-medium text-[#6B655E]">קישור לקובץ וידאו (MP4)</label>
                 <input
                   type="text"
                   value={formData.videoUrl}
                   onChange={(e) => setFormData({ ...formData, videoUrl: e.target.value })}
                   placeholder="https://..."
-                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
+                  className="w-full editorial-input px-4 py-3 text-sm font-mono text-left"
                   dir="ltr"
                 />
               </div>
             </div>
 
             {urlError && (
-              <p role="alert" className="text-xs text-red-300 bg-[#B22222]/15 border border-[#B22222]/50 px-4 py-2.5">
+              <p role="alert" className="text-xs text-[#5C1A1A] bg-[#F2E6E6] border border-[#8C2D2D]/35 px-4 py-2.5">
                 {urlError}
               </p>
             )}
 
             <div className="space-y-2">
-              <label className="text-[11px] font-semibold text-neutral-300">תיאור היצירה *</label>
+              <label className="text-[11px] font-medium text-[#6B655E]">תיאור היצירה *</label>
               <textarea
                 rows={3}
                 required
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 placeholder="תיאור קולנועי קצר על ההפקה..."
-                className="w-full lg-input rounded-xl p-4 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] resize-none"
+                className="w-full editorial-input p-4 text-sm resize-none"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
-                <label className="text-[11px] font-semibold text-neutral-300">פרסים (מופרדים בפסיק)</label>
+                <label className="text-[11px] font-medium text-[#6B655E]">פרסים (מופרדים בפסיק)</label>
                 <input
                   type="text"
                   value={formData.awardsString}
                   onChange={(e) => setFormData({ ...formData, awardsString: e.target.value })}
                   placeholder="קאן ליאונז, קליו 2026"
-                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full editorial-input px-4 py-3 text-sm"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[11px] font-semibold text-neutral-300">תגיות (מופרדות בפסיק)</label>
+                <label className="text-[11px] font-medium text-[#6B655E]">תגיות (מופרדות בפסיק)</label>
                 <input
                   type="text"
                   value={formData.tagsString}
                   onChange={(e) => setFormData({ ...formData, tagsString: e.target.value })}
                   placeholder="רכב, קולנוע, פריז"
-                  className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37]"
+                  className="w-full editorial-input px-4 py-3 text-sm"
                 />
               </div>
             </div>
@@ -349,9 +347,9 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                 type="checkbox"
                 checked={formData.featured}
                 onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
-                className="w-4 h-4 accent-[#D4AF37]"
+                className="w-4 h-4 accent-[#1A1918]"
               />
-              <span className="text-xs font-medium text-neutral-300">
+              <span className="text-xs font-medium text-[#4A4641]">
                 הצג כיצירה מומלצת ומרכזית בגלריה הראשית
               </span>
             </label>
@@ -359,7 +357,7 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
             <button
               type="submit"
               disabled={saving}
-              className="lg-btn-gold w-full rounded-full flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed font-bold py-4 text-sm cursor-pointer"
+              className="editorial-btn-primary w-full flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed font-medium py-4 text-xs tracking-wider cursor-pointer"
             >
               <Upload className="w-4 h-4" />
               <span>{saving ? 'שומר...' : item ? 'שמור עדכונים' : 'פרסם יצירה לגלריה'}</span>
