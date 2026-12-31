@@ -55,11 +55,59 @@ interface ActionScrollStoryProps {
 
 export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBooking }) => {
   const pinnedContainerRef = useRef<HTMLDivElement | null>(null);
+  const comparatorRef = useRef<HTMLDivElement | null>(null);
   const [activeActIdx, setActiveActIdx] = useState(0);
 
-  // Interactive Pre-Vis -> 8K Final Split Comparator state
+  // Interactive Pre-Vis -> 8K Final Split Comparator state (physical % from left edge)
   const [compIdx, setCompIdx] = useState(0);
   const [splitPercent, setSplitPercent] = useState(50);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const updateSplitFromClientX = (clientX: number) => {
+    const el = comparatorRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0) return;
+    const rawPct = ((clientX - rect.left) / rect.width) * 100;
+    const clamped = Math.min(96, Math.max(4, rawPct));
+    setSplitPercent(clamped);
+  };
+
+  const handleComparatorPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // Allow right-click context menu normally
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setIsDragging(true);
+    updateSplitFromClientX(e.clientX);
+  };
+
+  const handleComparatorPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDragging) return;
+    updateSplitFromClientX(e.clientX);
+  };
+
+  const handleComparatorPointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    }
+    setIsDragging(false);
+  };
+
+  const handleComparatorKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      setSplitPercent((prev) => Math.max(4, prev - 4));
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      setSplitPercent((prev) => Math.min(96, prev + 4));
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      setSplitPercent(4);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      setSplitPercent(96);
+    }
+  };
 
   const { scrollYProgress } = useScroll({
     target: pinnedContainerRef,
@@ -250,20 +298,35 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
 
           <ScrollReveal delay={0.06}>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border border-white/10 bg-[#0a0a0a]">
-              {/* Left/Main 8-col Widescreen Split Frame */}
-              <div className="lg:col-span-8 relative aspect-[16/9] w-full overflow-hidden bg-black select-none">
+              {/* Left/Main 8-col Widescreen Split Frame (physical LTR coordinates lock divider & clip-path 1:1) */}
+              <div
+                ref={comparatorRef}
+                dir="ltr"
+                role="slider"
+                tabIndex={0}
+                aria-label="השוואת שלב טרום-הדמיה מול פריים קולנועי סופי"
+                aria-valuemin={4}
+                aria-valuemax={96}
+                aria-valuenow={Math.round(splitPercent)}
+                onPointerDown={handleComparatorPointerDown}
+                onPointerMove={handleComparatorPointerMove}
+                onPointerUp={handleComparatorPointerUp}
+                onPointerCancel={handleComparatorPointerUp}
+                onKeyDown={handleComparatorKeyDown}
+                className="lg:col-span-8 relative aspect-[16/9] w-full overflow-hidden bg-black select-none touch-pan-y cursor-ew-resize focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D4AF37]"
+              >
                 <img
                   key={`after-${selectedComp.num}`}
                   src={selectedComp.imageUrl}
                   alt={selectedComp.title}
                   referrerPolicy="no-referrer"
-                  className="absolute inset-0 w-full h-full object-cover"
+                  className="absolute inset-0 w-full h-full object-cover pointer-events-none"
                   draggable={false}
                 />
 
-                {/* Pre-vis clipped monochrome wireframe frame */}
+                {/* Pre-vis clipped monochrome wireframe frame (LEFT side: 0% -> splitPercent%) */}
                 <div
-                  className="absolute inset-0 overflow-hidden"
+                  className="absolute inset-0 overflow-hidden pointer-events-none"
                   style={{ clipPath: `inset(0 ${100 - splitPercent}% 0 0)` }}
                   aria-hidden="true"
                 >
@@ -279,34 +342,33 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                   <div className="absolute inset-0 bg-[#050505]/25" />
                 </div>
 
-                {/* Vertical Razor Divider Handle */}
+                {/* Vertical Razor Divider Handle (locked to left: splitPercent% — matches clip-path exactly) */}
                 <div
                   className="absolute inset-y-0 z-20 pointer-events-none"
-                  style={{ right: `${splitPercent}%`, transform: 'translateX(50%)' }}
+                  style={{ left: `${splitPercent}%`, transform: 'translateX(-50%)' }}
                 >
                   <div className="w-[2px] h-full bg-gradient-to-b from-[#D4AF37] via-white to-[#B22222]" />
-                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 bg-[#050505] border border-[#D4AF37] text-[#D4AF37] flex items-center justify-center">
+                  <div
+                    className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 bg-[#050505]/95 border border-[#D4AF37] text-[#D4AF37] flex items-center justify-center transition-transform duration-150 ${
+                      isDragging ? 'scale-110 shadow-[0_0_24px_rgba(212,175,55,0.45)]' : 'scale-100'
+                    }`}
+                  >
                     <MoveHorizontal className="w-4 h-4" />
                   </div>
                 </div>
 
-                <span className="absolute top-5 right-5 z-10 text-[11px] font-semibold text-white bg-[#050505]/80 px-3 py-1.5 pointer-events-none">
+                <span
+                  dir="rtl"
+                  className="absolute top-4 left-4 sm:top-5 sm:left-5 z-10 text-[11px] font-semibold text-white bg-[#050505]/85 border border-white/15 px-3 py-1.5 pointer-events-none"
+                >
                   שלב טרום-הדמיה
                 </span>
-                <span className="absolute top-5 left-5 z-10 text-[11px] font-semibold text-[#D4AF37] bg-[#050505]/80 px-3 py-1.5 pointer-events-none">
+                <span
+                  dir="rtl"
+                  className="absolute top-4 right-4 sm:top-5 sm:right-5 z-10 text-[11px] font-semibold text-[#D4AF37] bg-[#050505]/85 border border-[#D4AF37]/30 px-3 py-1.5 pointer-events-none"
+                >
                   מאסטר AI · 8K
                 </span>
-
-                <input
-                  type="range"
-                  min={4}
-                  max={96}
-                  value={splitPercent}
-                  onChange={(e) => setSplitPercent(Number(e.target.value))}
-                  aria-label="השוואת שלב טרום-הדמיה מול פריים קולנועי סופי"
-                  className="absolute inset-0 z-30 w-full h-full opacity-0 cursor-ew-resize"
-                  dir="rtl"
-                />
               </div>
 
               {/* Right 4-col Razor Editorial Spec Column */}
