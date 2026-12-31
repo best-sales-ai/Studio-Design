@@ -1,6 +1,8 @@
 import React from 'react';
 import { StudioProfile, Testimonial } from '../types';
 import { ScrollReveal, TiltCard3D } from './MotionPrimitives';
+import { formatInlineStudioName } from './StudioWordmark';
+import { sanitizeBrandImageSrc, MAX_FOUNDER_PHOTO_DATA_URL_LENGTH } from '../utils/url';
 
 interface StudioSectionProps {
   studioProfile: StudioProfile;
@@ -21,7 +23,7 @@ export const StudioSection: React.FC<StudioSectionProps> = ({ studioProfile, tes
           <ScrollReveal className="lg:col-span-7 flex flex-col justify-between space-y-12">
             <div className="space-y-6">
               <p className="text-xs font-semibold tracking-[0.12em] text-[#D4AF37]">
-                הפילוסופיה של {studioProfile.studioName}
+                הפילוסופיה של {formatInlineStudioName(studioProfile.studioName)}
               </p>
               <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.06] text-balance">
                 בימוי קולנועי אנושי. כוח בלתי מוגבל של בינה מלאכותית.
@@ -61,12 +63,16 @@ export const StudioSection: React.FC<StudioSectionProps> = ({ studioProfile, tes
               className="w-full p-2.5 rounded-[28px] lg-surface lg-sheen flex flex-col justify-between overflow-hidden"
             >
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-[20px] bg-black">
-                <img
-                  src={studioProfile.founderPhotoUrl}
-                  alt={studioProfile.founderName}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover object-top"
-                />
+                {sanitizeBrandImageSrc(studioProfile.founderPhotoUrl, '', MAX_FOUNDER_PHOTO_DATA_URL_LENGTH) ? (
+                  <img
+                    src={sanitizeBrandImageSrc(studioProfile.founderPhotoUrl, '', MAX_FOUNDER_PHOTO_DATA_URL_LENGTH)}
+                    alt={studioProfile.founderName}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gradient-to-br from-[#16141a] via-[#0b0b10] to-[#1a1111]" />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
               </div>
 

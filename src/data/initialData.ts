@@ -6,7 +6,7 @@ import realColoristSuite from '../assets/images/real_colorist_suite_179871854272
 import realFounderPortrait from '../assets/images/real_founder_portrait_1798718544334.jpg';
 
 export const INITIAL_STUDIO_PROFILE: StudioProfile = {
-  studioName: 'Maison M',
+  studioName: 'Maison M.\nCreative Studio',
   logoUrl: '',
   founderName: 'שי דיין',
   founderTitle: 'מייסד ובמאי ראשי',

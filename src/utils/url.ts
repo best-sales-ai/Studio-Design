@@ -50,3 +50,10 @@ export function sanitizeBrandImageSrc(
   const value = raw.trim();
   return isSafeBrandImageSrc(value, false, maxLength) ? value : fallback;
 }
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export function isValidEmailAddress(raw: string): boolean {
+  const value = raw.trim();
+  return value.length >= 3 && value.length <= 160 && EMAIL_RE.test(value);
+}

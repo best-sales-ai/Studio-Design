@@ -12,6 +12,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { AdminRole, StudioProfile } from '../../types';
+import { StudioWordmark } from '../StudioWordmark';
 
 interface CrmNavbarProps {
   studioProfile: StudioProfile;
@@ -76,13 +77,11 @@ export const CrmNavbar: React.FC<CrmNavbarProps> = ({
             <div className="w-8 h-8 rounded-lg border border-[#D4AF37]/45 bg-[#D4AF37]/15 flex items-center justify-center text-[#D4AF37]">
               <ShieldCheck className="w-4 h-4" />
             </div>
-            <div className="flex flex-col leading-none">
-              <span className="font-mono text-[10px] tracking-[0.18em] text-[#D4AF37] uppercase" dir="ltr">
+            <div className="flex flex-col items-center leading-none">
+              <span className="font-mono text-[9px] tracking-[0.18em] text-[#D4AF37] uppercase" dir="ltr">
                 CRM CONSOLE
               </span>
-              <span className="text-sm font-bold text-white group-hover:text-[#D4AF37] transition-colors mt-0.5">
-                {studioProfile.studioName}
-              </span>
+              <StudioWordmark name={studioProfile.studioName} size="crm" className="mt-0.5" />
             </div>
           </Link>
 

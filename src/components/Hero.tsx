@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { Play, ArrowLeft, ArrowDown } from 'lucide-react';
 import { StudioProfile } from '../types';
+import { formatInlineStudioName } from './StudioWordmark';
 import realCinemaHero from '../assets/images/real_cinema_hero_1798718541823.jpg';
 import realCarShoot from '../assets/images/real_car_shoot_1798718543251.jpg';
 
@@ -279,7 +280,7 @@ export const Hero: React.FC<HeroProps> = ({
                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                 className="text-xs sm:text-sm font-medium tracking-[0.08em] text-[#D4AF37]"
               >
-                {studioProfile.studioName} · בית הפקה קולנועי ווידאו בבינה מלאכותית
+                {formatInlineStudioName(studioProfile.studioName)} · בית הפקה קולנועי ווידאו בבינה מלאכותית
               </motion.p>
 
               <motion.h1

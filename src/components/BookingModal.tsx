@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { X, Send, CheckCircle2, Film } from 'lucide-react';
 import { Lead } from '../types';
+import { isValidEmailAddress } from '../utils/url';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -62,17 +63,32 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) return;
-
     setSubmitError(null);
-    setSubmitting(true);
+
     const currentName = formData.name.trim();
+    const currentEmail = formData.email.trim();
+    const currentMessage = formData.message.trim();
+
+    if (!currentName) {
+      setSubmitError('אנא הזן שם מלא.');
+      return;
+    }
+    if (!isValidEmailAddress(currentEmail)) {
+      setSubmitError('אנא הזן כתובת אימייל תקינה (לדוגמה name@company.com).');
+      return;
+    }
+    if (!currentMessage) {
+      setSubmitError('אנא ספר לנו בקצרה על הפרויקט.');
+      return;
+    }
+
+    setSubmitting(true);
     try {
       await onAddLead({
         ...formData,
         name: currentName,
-        email: formData.email.trim(),
-        message: formData.message.trim(),
+        email: currentEmail,
+        message: currentMessage,
       });
       setSubmittedName(currentName);
       setSubmitted(true);

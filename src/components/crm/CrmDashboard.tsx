@@ -30,12 +30,12 @@ interface CrmDashboardProps {
   onOpenLeadNotes?: (leadId: string) => void;
   onDeleteLead: (leadId: string) => void;
   onUpdateLeadStatus: (leadId: string, status: Lead['status']) => void;
-  onAddNoteToLead: (leadId: string, noteText: string) => void;
-  onSaveGalleryItem: (item: Omit<GalleryItem, 'id'> | GalleryItem) => void;
+  onAddNoteToLead: (leadId: string, noteText: string) => Promise<void> | void;
+  onSaveGalleryItem: (item: Omit<GalleryItem, 'id'> | GalleryItem) => Promise<void> | void;
   onDeleteGalleryItem: (itemId: string) => void;
   onToggleGalleryFeatured: (itemId: string) => void;
-  onSaveStudioProfile: (profile: StudioProfile) => void;
-  onAddTeamMember: (member: Omit<TeamMemberAuthority, 'id' | 'lastLogin'>) => void;
+  onSaveStudioProfile: (profile: StudioProfile) => Promise<void> | void;
+  onAddTeamMember: (member: Omit<TeamMemberAuthority, 'id' | 'lastLogin'>) => Promise<void> | void;
   onUpdateTeamRole: (memberId: string, role: AdminRole) => void;
   onDeleteTeamMember: (memberId: string) => void;
 }

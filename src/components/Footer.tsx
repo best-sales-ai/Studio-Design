@@ -2,6 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Instagram, Twitter, Youtube, Linkedin, Lock } from 'lucide-react';
 import { StudioProfile } from '../types';
+import { StudioWordmark, formatInlineStudioName } from './StudioWordmark';
+import { sanitizeBrandImageSrc, MAX_LOGO_DATA_URL_LENGTH } from '../utils/url';
 
 interface FooterProps {
   studioProfile: StudioProfile;
@@ -19,6 +21,8 @@ export const Footer: React.FC<FooterProps> = ({ studioProfile, onOpenPrivacy }) 
     setNewsletterEmail('');
   };
 
+  const safeLogoUrl = sanitizeBrandImageSrc(studioProfile.logoUrl, '', MAX_LOGO_DATA_URL_LENGTH);
+
   return (
     <footer className="lg-surface-strong border-x-0 border-b-0 pt-20 pb-12" dir="rtl">
       <div className="cinema-container space-y-16">
@@ -27,17 +31,15 @@ export const Footer: React.FC<FooterProps> = ({ studioProfile, onOpenPrivacy }) 
           {/* Brand Column (4 cols) */}
           <div className="md:col-span-4 space-y-5">
             <div className="flex items-center gap-3">
-              {studioProfile.logoUrl && (
+              {safeLogoUrl && (
                 <img
-                  src={studioProfile.logoUrl}
-                  alt={studioProfile.studioName}
+                  src={safeLogoUrl}
+                  alt={formatInlineStudioName(studioProfile.studioName)}
                   referrerPolicy="no-referrer"
-                  className="w-8 h-8 rounded-full object-cover border border-[#D4AF37]/50"
+                  className="w-9 h-9 rounded-full object-cover border border-[#D4AF37]/50"
                 />
               )}
-              <span className="font-serif-editorial text-2xl font-bold tracking-[0.06em] text-white">
-                {studioProfile.studioName}
-              </span>
+              <StudioWordmark name={studioProfile.studioName} size="footer" />
             </div>
             <p className="text-neutral-300/80 text-sm leading-relaxed max-w-sm">
               {studioProfile.bio}
@@ -123,7 +125,7 @@ export const Footer: React.FC<FooterProps> = ({ studioProfile, onOpenPrivacy }) 
 
         {/* Bottom End-Credits Line */}
         <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
-          <p>© {new Date().getFullYear()} {studioProfile.studioName}. כל הזכויות שמורות.</p>
+          <p>© {new Date().getFullYear()} {formatInlineStudioName(studioProfile.studioName)}. כל הזכויות שמורות.</p>
           <div className="flex flex-wrap items-center gap-6">
             <button onClick={() => onOpenPrivacy('privacy')} className="hover:text-white transition-colors cursor-pointer">
               מדיניות פרטיות

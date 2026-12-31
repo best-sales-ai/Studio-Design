@@ -3,9 +3,11 @@ import { UserPlus, Trash2, CheckCircle2, Lock, Check, X } from 'lucide-react';
 import { TeamMemberAuthority, AdminRole } from '../../types';
 import { OWNER_EMAIL } from '../../lib/firebase';
 
+import { isValidEmailAddress } from '../../utils/url';
+
 interface RolesManagerProps {
   teamMembers: TeamMemberAuthority[];
-  onAddMember: (member: Omit<TeamMemberAuthority, 'id' | 'lastLogin'>) => void;
+  onAddMember: (member: Omit<TeamMemberAuthority, 'id' | 'lastLogin'>) => Promise<void> | void;
   onUpdateRole: (memberId: string, role: AdminRole) => void;
   onDeleteMember: (memberId: string) => void;
 }
@@ -19,23 +21,49 @@ export const RolesManager: React.FC<RolesManagerProps> = ({
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
   const [role, setRole] = useState<AdminRole>('Studio Producer');
+  const [adding, setAdding] = useState(false);
   const [successMsg, setSuccessMsg] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim() || !name.trim()) return;
+    setErrorMsg(null);
+    setSuccessMsg(false);
 
-    onAddMember({
-      email: email.trim().toLowerCase(),
-      name: name.trim(),
-      role,
-      status: 'Active',
-    });
-    setEmail('');
-    setName('');
-    setSuccessMsg(true);
-    window.setTimeout(() => setSuccessMsg(false), 3000);
+    const trimmedEmail = email.trim().toLowerCase();
+    const trimmedName = name.trim();
+
+    if (!trimmedName) {
+      setErrorMsg('אנא הזן שם מלא.');
+      return;
+    }
+    if (!isValidEmailAddress(trimmedEmail)) {
+      setErrorMsg('אנא הזן כתובת אימייל Google תקינה.');
+      return;
+    }
+    if (trimmedEmail === OWNER_EMAIL) {
+      setErrorMsg('לא ניתן לערוך או להוסיף מחדש את חשבון הבעלים הראשי.');
+      return;
+    }
+
+    setAdding(true);
+    try {
+      await onAddMember({
+        email: trimmedEmail,
+        name: trimmedName,
+        role,
+        status: 'Active',
+      });
+      setEmail('');
+      setName('');
+      setSuccessMsg(true);
+      window.setTimeout(() => setSuccessMsg(false), 3000);
+    } catch {
+      setErrorMsg('הוספת איש הצוות נכשלה. בדוק את הכתובת וההרשאות ונסה שוב.');
+    } finally {
+      setAdding(false);
+    }
   };
 
   return (
@@ -66,6 +94,15 @@ export const RolesManager: React.FC<RolesManagerProps> = ({
             </span>
           )}
         </div>
+
+        {errorMsg && (
+          <p
+            role="alert"
+            className="text-xs text-red-100 rounded-2xl bg-[#B22222]/25 border border-[#B22222]/55 px-4 py-2.5"
+          >
+            {errorMsg}
+          </p>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="space-y-1.5">
@@ -105,9 +142,10 @@ export const RolesManager: React.FC<RolesManagerProps> = ({
               </select>
               <button
                 type="submit"
-                className="lg-btn-gold rounded-full px-5 font-bold text-xs shrink-0 cursor-pointer"
+                disabled={adding}
+                className="lg-btn-gold rounded-full px-5 font-bold text-xs shrink-0 disabled:opacity-60 cursor-pointer"
               >
-                הוסף
+                {adding ? 'מוסיף...' : 'הוסף'}
               </button>
             </div>
           </div>

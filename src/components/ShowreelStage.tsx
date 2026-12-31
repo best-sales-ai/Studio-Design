@@ -2,6 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { Play, Pause, Volume2, VolumeX, ArrowLeft } from 'lucide-react';
 import { StudioProfile } from '../types';
+import { formatInlineStudioName } from './StudioWordmark';
 import realCarShoot from '../assets/images/real_car_shoot_1798718543251.jpg';
 import realFashionStudio from '../assets/images/real_fashion_studio_1798718543204.jpg';
 import realColoristSuite from '../assets/images/real_colorist_suite_1798718542727.jpg';
@@ -74,12 +75,15 @@ export const ShowreelStage: React.FC<ShowreelStageProps> = ({
   const stageRotateX = useTransform(scrollYProgress, [0, 0.42, 0.86], [11, 0, -4]);
   const stageY = useTransform(scrollYProgress, [0, 0.5, 1], [44, 0, -32]);
 
+  const isPlayingRef = useRef(isPlaying);
+  isPlayingRef.current = isPlaying;
+
   useEffect(() => {
     setVideoReady(false);
     const v = videoRef.current;
     if (v) {
       v.load();
-      if (isPlaying) {
+      if (isPlayingRef.current) {
         v.play().catch(() => {});
       }
     }
@@ -117,7 +121,7 @@ export const ShowreelStage: React.FC<ShowreelStageProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
           <div className="lg:col-span-8 space-y-4">
             <p className="text-xs font-semibold tracking-[0.12em] text-[#D4AF37]">
-              חדר ההקרנה · {studioProfile.studioName}
+              חדר ההקרנה · {formatInlineStudioName(studioProfile.studioName)}
             </p>
             <h2 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight leading-[1.06] text-balance">
               שואוריל בפורמט רחב.

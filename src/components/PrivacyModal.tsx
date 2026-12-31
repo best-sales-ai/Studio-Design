@@ -1,13 +1,21 @@
 import React, { useEffect } from 'react';
 import { X, ShieldCheck } from 'lucide-react';
+import { formatInlineStudioName } from './StudioWordmark';
 
 interface PrivacyModalProps {
   isOpen: boolean;
   onClose: () => void;
   type: 'privacy' | 'terms';
+  studioName?: string;
 }
 
-export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose, type }) => {
+export const PrivacyModal: React.FC<PrivacyModalProps> = ({
+  isOpen,
+  onClose,
+  type,
+  studioName = 'Maison M.\nCreative Studio',
+}) => {
+  const inlineBrand = formatInlineStudioName(studioName);
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -57,7 +65,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose, typ
           {type === 'privacy' ? (
             <>
               <p>
-                בסטודיו Maison M אנו מתחייבים להגן על פרטיות הלקוחות והמבקרים באתר שלנו. מדיניות פרטיות זו מתארת כיצד אנו אוספים, משתמשים ושומרים על המידע האישי שלך.
+                בסטודיו {inlineBrand} אנו מתחייבים להגן על פרטיות הלקוחות והמבקרים באתר שלנו. מדיניות פרטיות זו מתארת כיצד אנו אוספים, משתמשים ושומרים על המידע האישי שלך.
               </p>
               <h4 className="font-bold text-white text-base pt-2">1. איסוף מידע</h4>
               <p>
@@ -75,7 +83,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose, typ
           ) : (
             <>
               <p>
-                ברוכים הבאים לאתר Maison M. השימוש באתר זה ובשירותי הסטודיו כפוף לתנאים הבאים.
+                ברוכים הבאים לאתר {inlineBrand}. השימוש באתר זה ובשירותי הסטודיו כפוף לתנאים הבאים.
               </p>
               <h4 className="font-bold text-white text-base pt-2">1. זכויות יוצרים וקניין רוחני</h4>
               <p>

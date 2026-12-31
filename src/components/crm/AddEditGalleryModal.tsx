@@ -7,7 +7,7 @@ interface AddEditGalleryModalProps {
   item: GalleryItem | null;
   isOpen: boolean;
   onClose: () => void;
-  onSave: (itemData: Omit<GalleryItem, 'id'> | GalleryItem) => void;
+  onSave: (itemData: Omit<GalleryItem, 'id'> | GalleryItem) => Promise<void> | void;
 }
 
 export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
@@ -31,9 +31,11 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
     tagsString: '',
   });
   const [urlError, setUrlError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     setUrlError(null);
+    setSaving(false);
     if (item) {
       setFormData({
         title: item.title,
@@ -78,26 +80,47 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setUrlError(null);
-    if (!formData.title.trim() || !formData.client.trim() || !formData.thumbnailUrl.trim()) return;
-    if (!isSafeUrl(formData.thumbnailUrl, false) || !isSafeUrl(formData.videoUrl, true)) {
+
+    const title = formData.title.trim().slice(0, 160);
+    const client = formData.client.trim().slice(0, 140);
+    const director = formData.director.trim().slice(0, 120);
+    const duration = formData.duration.trim().slice(0, 20);
+    const year = formData.year.trim().slice(0, 10);
+    const description = formData.description.trim().slice(0, 2000);
+    const thumbnailUrl = formData.thumbnailUrl.trim();
+    const videoUrl = formData.videoUrl.trim();
+
+    if (!title || !client || !director || !duration || !description) {
+      setUrlError('נא למלא את כל שדות החובה (שם, לקוח, במאי/ת, משך ותיאור).');
+      return;
+    }
+    if (year.length < 4 || year.length > 10) {
+      setUrlError('שנה חייבת להכיל 4 ספרות לפחות (לדוגמה 2026).');
+      return;
+    }
+    if (!isSafeUrl(thumbnailUrl, false) || !isSafeUrl(videoUrl, true)) {
       setUrlError('כתובות מדיה חייבות להתחיל ב-https://, http:// או נתיב יחסי /.');
+      return;
+    }
+    if (thumbnailUrl.length > 800 || videoUrl.length > 800) {
+      setUrlError('כתובת המדיה ארוכה מדי (עד 800 תווים).');
       return;
     }
 
     const payload = {
       ...(item ? { id: item.id } : {}),
-      title: formData.title.trim().slice(0, 160),
-      client: formData.client.trim().slice(0, 140),
+      title,
+      client,
       category: formData.category,
-      thumbnailUrl: formData.thumbnailUrl.trim().slice(0, 800),
-      videoUrl: formData.videoUrl.trim().slice(0, 800),
-      duration: formData.duration.trim().slice(0, 20),
-      year: formData.year.trim().slice(0, 10),
-      description: formData.description.trim().slice(0, 2000),
-      director: formData.director.trim().slice(0, 120),
+      thumbnailUrl,
+      videoUrl,
+      duration,
+      year,
+      description,
+      director,
       featured: formData.featured,
       awards: formData.awardsString
         ? formData.awardsString
@@ -115,8 +138,15 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
         : ['קולנוע'],
     };
 
-    onSave(payload as Omit<GalleryItem, 'id'> | GalleryItem);
-    onClose();
+    setSaving(true);
+    try {
+      await onSave(payload as Omit<GalleryItem, 'id'> | GalleryItem);
+      onClose();
+    } catch {
+      setUrlError('שמירת היצירה נכשלה. בדוק את הערכים וההרשאות ונסה שוב.');
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -207,9 +237,10 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
               </div>
 
               <div className="space-y-2">
-                <label className="text-[11px] font-semibold text-neutral-300">במאי/ת</label>
+                <label className="text-[11px] font-semibold text-neutral-300">במאי/ת *</label>
                 <input
                   type="text"
+                  required
                   value={formData.director}
                   onChange={(e) => setFormData({ ...formData, director: e.target.value })}
                   className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
@@ -218,9 +249,10 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
 
               <div className="grid grid-cols-2 gap-2">
                 <div className="space-y-2">
-                  <label className="text-[11px] font-semibold text-neutral-300">משך</label>
+                  <label className="text-[11px] font-semibold text-neutral-300">משך *</label>
                   <input
                     type="text"
+                    required
                     value={formData.duration}
                     onChange={(e) => setFormData({ ...formData, duration: e.target.value })}
                     placeholder="01:30"
@@ -229,9 +261,12 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[11px] font-semibold text-neutral-300">שנה</label>
+                  <label className="text-[11px] font-semibold text-neutral-300">שנה *</label>
                   <input
                     type="text"
+                    required
+                    minLength={4}
+                    maxLength={10}
                     value={formData.year}
                     onChange={(e) => setFormData({ ...formData, year: e.target.value })}
                     placeholder="2026"
@@ -323,10 +358,11 @@ export const AddEditGalleryModal: React.FC<AddEditGalleryModalProps> = ({
 
             <button
               type="submit"
-              className="lg-btn-gold w-full rounded-full flex items-center justify-center gap-2 font-bold py-4 text-sm cursor-pointer"
+              disabled={saving}
+              className="lg-btn-gold w-full rounded-full flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed font-bold py-4 text-sm cursor-pointer"
             >
               <Upload className="w-4 h-4" />
-              <span>{item ? 'שמור עדכונים' : 'פרסם יצירה לגלריה'}</span>
+              <span>{saving ? 'שומר...' : item ? 'שמור עדכונים' : 'פרסם יצירה לגלריה'}</span>
             </button>
           </form>
         </div>

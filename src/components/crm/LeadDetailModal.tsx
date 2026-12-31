@@ -16,7 +16,7 @@ interface LeadDetailModalProps {
   lead: Lead | null;
   onClose: () => void;
   onUpdateStatus: (leadId: string, status: Lead['status']) => void;
-  onAddNote: (leadId: string, noteText: string) => void;
+  onAddNote: (leadId: string, noteText: string) => Promise<void> | void;
 }
 
 const PIPELINE_STEPS: Lead['status'][] = [
@@ -35,6 +35,14 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
 }) => {
   const [newNote, setNewNote] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [addingNote, setAddingNote] = useState(false);
+  const [noteError, setNoteError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setNewNote('');
+    setCopiedEmail(false);
+    setNoteError(null);
+  }, [lead?.id]);
 
   useEffect(() => {
     if (!lead) return;
@@ -49,11 +57,20 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
 
   const meta = STATUS_META[lead.status];
 
-  const handleAddNoteSubmit = (e: React.FormEvent) => {
+  const handleAddNoteSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newNote.trim()) return;
-    onAddNote(lead.id, newNote.trim());
-    setNewNote('');
+    const trimmed = newNote.trim();
+    if (!trimmed || addingNote) return;
+    setNoteError(null);
+    setAddingNote(true);
+    try {
+      await onAddNote(lead.id, trimmed);
+      setNewNote('');
+    } catch {
+      setNoteError('שמירת ההערה נכשלה. נסה שוב.');
+    } finally {
+      setAddingNote(false);
+    }
   };
 
   const handleCopyEmail = async () => {
@@ -244,6 +261,12 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
               )}
             </div>
 
+            {noteError && (
+              <p role="alert" className="text-xs text-red-200 bg-[#B22222]/25 border border-[#B22222]/55 rounded-xl px-4 py-2.5">
+                {noteError}
+              </p>
+            )}
+
             <form onSubmit={handleAddNoteSubmit} className="flex gap-2 pt-1">
               <input
                 type="text"
@@ -255,10 +278,11 @@ export const LeadDetailModal: React.FC<LeadDetailModalProps> = ({
               />
               <button
                 type="submit"
-                className="lg-btn-gold px-5 rounded-full font-bold flex items-center gap-1.5 shrink-0 text-xs cursor-pointer"
+                disabled={addingNote}
+                className="lg-btn-gold px-5 rounded-full font-bold flex items-center gap-1.5 shrink-0 text-xs disabled:opacity-60 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
-                <span>הוסף</span>
+                <span>{addingNote ? 'שומר...' : 'הוסף'}</span>
               </button>
             </form>
           </div>

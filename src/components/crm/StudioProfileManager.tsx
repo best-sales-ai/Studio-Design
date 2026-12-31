@@ -4,10 +4,12 @@ import { StudioProfile } from '../../types';
 import {
   isSafeBrandImageSrc,
   sanitizeBrandImageSrc,
+  isValidEmailAddress,
   MAX_LOGO_DATA_URL_LENGTH,
   MAX_FOUNDER_PHOTO_DATA_URL_LENGTH,
 } from '../../utils/url';
 import { ImageUploadField } from './ImageUploadField';
+import { StudioWordmark, formatInlineStudioName } from '../StudioWordmark';
 
 interface StudioProfileManagerProps {
   profile: StudioProfile;
@@ -32,6 +34,26 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
     setFormError(null);
     setSavedMessage(false);
 
+    const studioName = formData.studioName.trim().slice(0, 100);
+    const founderName = formData.founderName.trim().slice(0, 100);
+    const founderTitle = formData.founderTitle.trim().slice(0, 120);
+    const slogan = formData.slogan.trim().slice(0, 240);
+    const bio = formData.bio.trim().slice(0, 2000);
+    const email = formData.email.trim().slice(0, 160);
+    const phone = formData.phone.trim().slice(0, 40);
+
+    if (!studioName || !founderName || !founderTitle || !slogan || !bio) {
+      setFormError('נא למלא את כל שדות הטקסט הנדרשים של הסטודיו.');
+      return;
+    }
+    if (!isValidEmailAddress(email)) {
+      setFormError('כתובת האימייל אינה תקינה.');
+      return;
+    }
+    if (phone.length < 3 || phone.length > 40) {
+      setFormError('מספר הטלפון חייב להכיל בין 3 ל-40 תווים.');
+      return;
+    }
     if (!isSafeBrandImageSrc(formData.logoUrl, true, MAX_LOGO_DATA_URL_LENGTH)) {
       setFormError('קובץ או קישור הלוגו אינו תקין. העלה JPG/PNG/WebP או קישור https:// תקין.');
       return;
@@ -44,15 +66,15 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
     setSaving(true);
     try {
       await onSaveProfile({
-        studioName: formData.studioName.trim().slice(0, 100),
+        studioName,
         logoUrl: formData.logoUrl.trim(),
-        founderName: formData.founderName.trim().slice(0, 100),
-        founderTitle: formData.founderTitle.trim().slice(0, 120),
+        founderName,
+        founderTitle,
         founderPhotoUrl: formData.founderPhotoUrl.trim(),
-        slogan: formData.slogan.trim().slice(0, 240),
-        bio: formData.bio.trim().slice(0, 2000),
-        email: formData.email.trim().slice(0, 160),
-        phone: formData.phone.trim().slice(0, 40),
+        slogan,
+        bio,
+        email,
+        phone,
       });
       setSavedMessage(true);
       window.setTimeout(() => setSavedMessage(false), 3000);
@@ -131,13 +153,16 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-white/10">
             <div className="space-y-2">
-              <label className="text-[11px] font-semibold text-neutral-300">שם הסטודיו</label>
-              <input
-                type="text"
+              <label className="text-[11px] font-semibold text-neutral-300">
+                שם הסטודיו (Enter לשורה חדשה)
+              </label>
+              <textarea
+                rows={2}
                 required
                 value={formData.studioName}
                 onChange={(e) => setFormData({ ...formData, studioName: e.target.value })}
-                className="w-full lg-input rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+                className="w-full lg-input rounded-xl px-4 py-2.5 text-sm text-white text-center font-serif-editorial focus:outline-none focus:border-[#D4AF37] resize-none"
+                dir="ltr"
               />
             </div>
 
@@ -233,14 +258,12 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
               {previewLogo && (
                 <img
                   src={previewLogo}
-                  alt={formData.studioName}
+                  alt={formatInlineStudioName(formData.studioName)}
                   referrerPolicy="no-referrer"
-                  className="w-7 h-7 rounded-full object-cover border border-[#D4AF37]/50 bg-black"
+                  className="w-8 h-8 rounded-full object-cover border border-[#D4AF37]/50 bg-black"
                 />
               )}
-              <span className="font-serif-editorial text-sm font-bold text-white">
-                {formData.studioName}
-              </span>
+              <StudioWordmark name={formData.studioName} size="crm" />
             </div>
           </div>
 

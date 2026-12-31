@@ -2,6 +2,8 @@ import React from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { ArrowLeft, Menu, X } from 'lucide-react';
 import { StudioProfile } from '../types';
+import { StudioWordmark, formatInlineStudioName } from './StudioWordmark';
+import { sanitizeBrandImageSrc, MAX_LOGO_DATA_URL_LENGTH } from '../utils/url';
 
 interface NavbarProps {
   studioProfile: StudioProfile;
@@ -22,29 +24,29 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
+  const safeLogoUrl = sanitizeBrandImageSrc(studioProfile.logoUrl, '', MAX_LOGO_DATA_URL_LENGTH);
+
   return (
     <header
       className="sticky top-0 z-40 h-[72px] px-3 sm:px-6 flex items-center"
       dir="rtl"
     >
       <div className="relative w-full max-w-[1400px] mx-auto h-[56px] px-4 sm:px-6 lg:px-7 rounded-full lg-surface-strong lg-sheen flex items-center justify-between gap-6">
-        {/* Zone 1: Single-line Brand Wordmark */}
+        {/* Zone 1: Centered Two-Line Brand Wordmark */}
         <Link
           to="/"
           onClick={() => setMobileMenuOpen(false)}
           className="relative z-10 flex items-center gap-2.5 whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/70 rounded-full"
         >
-          {studioProfile.logoUrl && (
+          {safeLogoUrl && (
             <img
-              src={studioProfile.logoUrl}
-              alt={studioProfile.studioName}
+              src={safeLogoUrl}
+              alt={formatInlineStudioName(studioProfile.studioName)}
               referrerPolicy="no-referrer"
-              className="w-7 h-7 rounded-full object-cover border border-[#D4AF37]/55 shadow-[0_0_12px_rgba(212,175,55,0.28)]"
+              className="w-8 h-8 rounded-full object-cover border border-[#D4AF37]/55 shadow-[0_0_12px_rgba(212,175,55,0.28)]"
             />
           )}
-          <span className="font-serif-editorial text-xl sm:text-2xl font-bold tracking-[0.06em] text-white group-hover:text-[#D4AF37] transition-colors whitespace-nowrap shrink-0">
-            {studioProfile.studioName}
-          </span>
+          <StudioWordmark name={studioProfile.studioName} size="navbar" />
         </Link>
 
         {/* Zone 2: Clean single-line multi-page navigation */}

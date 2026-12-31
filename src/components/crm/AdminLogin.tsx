@@ -48,7 +48,7 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
   const isBusy = signingIn || checkingAccess;
 
   return (
-    <div
+    <main
       className="flex-grow min-h-[100dvh] bg-transparent flex items-center justify-center p-6"
       dir="rtl"
     >
@@ -131,6 +131,6 @@ export const AdminLogin: React.FC<AdminLoginProps> = ({
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 };

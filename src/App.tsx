@@ -44,6 +44,7 @@ import { CrmDashboard } from './components/crm/CrmDashboard';
 import { ErrorBoundary } from './components/crm/ErrorBoundary';
 import { HomeDirectory } from './components/HomeDirectory';
 import { BrandIntroSplash } from './components/BrandIntroSplash';
+import { formatInlineStudioName } from './components/StudioWordmark';
 import { ScrollProgressRail, EditorialMarquee, LiquidGlassBackdrop } from './components/MotionPrimitives';
 import {
   GalleryItem,
@@ -67,6 +68,7 @@ import {
 import {
   isSafeUrl,
   isSafeBrandImageSrc,
+  isValidEmailAddress,
   MAX_LOGO_DATA_URL_LENGTH,
   MAX_FOUNDER_PHOTO_DATA_URL_LENGTH,
 } from './utils/url';
@@ -242,8 +244,12 @@ function AppRoutes() {
         const profileSnap = await getDoc(doc(db, 'studioProfile', 'main'));
         if (active && profileSnap.exists()) {
           const data = profileSnap.data() as Partial<StudioProfile>;
-          setStudioProfile((prev) => ({
-            studioName: data.studioName || prev.studioName,
+          setStudioProfile((prev) => {
+            const rawName = data.studioName?.trim();
+            const isLegacyDefault =
+              !rawName || rawName === 'Maison M' || rawName === 'Maison M.\nCreation Studio.';
+            return {
+              studioName: isLegacyDefault ? prev.studioName : data.studioName!,
             logoUrl:
               data.logoUrl && isSafeBrandImageSrc(data.logoUrl, true, MAX_LOGO_DATA_URL_LENGTH)
                 ? data.logoUrl
@@ -257,9 +263,10 @@ function AppRoutes() {
                 : prev.founderPhotoUrl,
             slogan: data.slogan || prev.slogan,
             bio: data.bio || prev.bio,
-            email: data.email || prev.email,
-            phone: data.phone || prev.phone,
-          }));
+              email: data.email || prev.email,
+              phone: data.phone || prev.phone,
+            };
+          });
         }
       } catch (error) {
         console.warn('Public studio profile fetch skipped:', error);
@@ -491,7 +498,7 @@ function AppRoutes() {
     const itemId = isEdit ? itemData.id : makeDocId('art');
     const path = `galleryItems/${itemId}`;
     if (!isSafeUrl(itemData.thumbnailUrl, false) || !isSafeUrl(itemData.videoUrl, true)) {
-      return;
+      throw new Error('Invalid media URL.');
     }
     const payload = {
       title: itemData.title.trim().slice(0, 160),
@@ -603,7 +610,9 @@ function AppRoutes() {
   ) => {
     if (!isSuperAdmin) return;
     const emailId = memberData.email.trim().toLowerCase();
-    if (!emailId) return;
+    if (!isValidEmailAddress(emailId) || emailId === OWNER_EMAIL) {
+      throw new Error('Invalid team member email.');
+    }
     const path = `teamMembers/${emailId}`;
     try {
       await setDoc(doc(db, 'teamMembers', emailId), {
@@ -735,7 +744,7 @@ function AppRoutes() {
                     />
                     <EditorialMarquee
                       items={[
-                        studioProfile.studioName,
+                        formatInlineStudioName(studioProfile.studioName),
                         'קולנוע אקשן ב-AI',
                         'רזולוציית IMAX 8K',
                         'בימוי קולנועי',
@@ -852,6 +861,7 @@ function AppRoutes() {
           <PrivacyModal
             isOpen={privacyModalState.isOpen}
             type={privacyModalState.type}
+            studioName={studioProfile.studioName}
             onClose={() => setPrivacyModalState({ ...privacyModalState, isOpen: false })}
           />
         </div>
@@ -862,8 +872,10 @@ function AppRoutes() {
 
 export default function App() {
   return (
-    <HashRouter>
-      <AppRoutes />
-    </HashRouter>
+    <ErrorBoundary>
+      <HashRouter>
+        <AppRoutes />
+      </HashRouter>
+    </ErrorBoundary>
   );
 }
