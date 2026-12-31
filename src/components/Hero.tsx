@@ -31,7 +31,7 @@ export const Hero: React.FC<HeroProps> = ({
     mass: 0.35,
   });
 
-  // --- First Real-Life Image: Follows scroll LEFT -> CENTER -> RIGHT ---
+  // --- Desktop First Real-Life Image: Follows scroll LEFT -> CENTER -> RIGHT ---
   const primaryX = useTransform(smoothProgress, [0, 0.42, 0.78, 1], ['-25%', '0%', '22%', '24%']);
   const primaryY = useTransform(smoothProgress, [0, 0.42, 0.78, 1], ['2%', '-2%', '5%', '4%']);
   const primaryScale = useTransform(smoothProgress, [0, 0.42, 0.78, 1], [0.76, 1.0, 0.68, 0.66]);
@@ -48,31 +48,41 @@ export const Hero: React.FC<HeroProps> = ({
   const leakX = useTransform(smoothProgress, [0, 1], ['-15%', '25%']);
   const leakOpacity = useTransform(smoothProgress, [0, 0.45, 1], [0.45, 0.8, 0.35]);
 
-  // --- Second Real-Life Image: Enters from LEFT to meet the gliding Hero Image ---
+  // --- Desktop Second Real-Life Image: Enters from LEFT to meet the gliding Hero Image ---
   const secondOpacity = useTransform(smoothProgress, [0.5, 0.74, 1], [0, 1, 1]);
   const secondX = useTransform(smoothProgress, [0.5, 0.8, 1], ['-52%', '-22%', '-20%']);
   const secondY = useTransform(smoothProgress, [0.5, 0.8, 1], ['16%', '-3%', '-4%']);
   const secondScale = useTransform(smoothProgress, [0.5, 0.85, 1], [0.82, 0.94, 0.94]);
   const secondRotateZ = useTransform(smoothProgress, [0.5, 0.85, 1], [-2, -0.6, -0.6]);
 
-  // --- Opening Hero Copy (Right-anchored at 0%, glides out as photo claims center) ---
-  const heroCopyOpacity = useTransform(smoothProgress, [0, 0.22, 0.38], [1, 1, 0]);
-  const heroCopyY = useTransform(smoothProgress, [0, 0.38], [0, -48]);
-  const heroCopyPointer = useTransform(smoothProgress, (v) => (v > 0.36 ? 'none' : 'auto'));
+  // --- Opening Hero Copy (visible 0 -> 0.30, fades as interactive scroll stage takes over) ---
+  const heroCopyOpacity = useTransform(smoothProgress, [0, 0.2, 0.36], [1, 1, 0]);
+  const heroCopyY = useTransform(smoothProgress, [0, 0.36], [0, -40]);
+  const heroCopyPointer = useTransform(smoothProgress, (v) => (v > 0.34 ? 'none' : 'auto'));
 
-  // --- Center Takeover Caption ---
+  // --- Mobile/Tablet Stage B (Frame 01 rises to center, never leaves a black screen!) ---
+  const mobileStage1Opacity = useTransform(smoothProgress, [0.24, 0.36, 0.64, 0.76], [0, 1, 1, 0]);
+  const mobileStage1Y = useTransform(smoothProgress, [0.24, 0.4, 0.76], [36, 0, -24]);
+  const mobileStage1Scale = useTransform(smoothProgress, [0.24, 0.46, 0.76], [0.92, 1, 0.96]);
+
+  // --- Mobile/Tablet Stage C (Frame 02 pairs with Frame 01 and closes the runway) ---
+  const mobileStage2Opacity = useTransform(smoothProgress, [0.6, 0.74, 1], [0, 1, 1]);
+  const mobileStage2Y = useTransform(smoothProgress, [0.6, 0.78, 1], [36, 0, 0]);
+  const mobileStage2Scale = useTransform(smoothProgress, [0.6, 0.82, 1], [0.93, 1, 1]);
+
+  // --- Center Takeover Caption (Desktop) ---
   const centerCaptionOpacity = useTransform(smoothProgress, [0.28, 0.42, 0.56, 0.68], [0, 1, 1, 0]);
   const centerCaptionY = useTransform(smoothProgress, [0.28, 0.42, 0.68], [24, 0, -24]);
 
-  // --- Split Finale Caption ---
+  // --- Split Finale Caption (Desktop) ---
   const splitCaptionOpacity = useTransform(smoothProgress, [0.68, 0.82, 1], [0, 1, 1]);
   const splitCaptionY = useTransform(smoothProgress, [0.68, 0.84], [24, 0]);
 
   const scrubScaleX = useTransform(smoothProgress, [0, 1], [0, 1]);
 
-  // --- Mobile-friendly vertical glide for primary photo ---
-  const mobileImgY = useTransform(smoothProgress, [0, 0.5, 1], ['0%', '-10%', '-18%']);
-  const mobileImgScale = useTransform(smoothProgress, [0, 0.5, 1], [1, 1.06, 0.96]);
+  // --- Mobile opening thumbnail subtle parallax ---
+  const mobileThumbY = useTransform(smoothProgress, [0, 0.36], ['0%', '-10%']);
+  const mobileThumbScale = useTransform(smoothProgress, [0, 0.36], [1, 1.05]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const x = (e.clientX / window.innerWidth - 0.5) * 14;
@@ -87,11 +97,11 @@ export const Hero: React.FC<HeroProps> = ({
       ref={runwayRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative h-[230vh] bg-[#050505]"
+      className="relative h-[205vh] lg:h-[230vh] bg-[#050505]"
       dir="rtl"
     >
-      {/* Sticky Live Motion Viewport */}
-      <div className="sticky top-[72px] h-[calc(100svh-72px)] w-full overflow-hidden bg-[#050505] flex flex-col justify-between perspective-stage">
+      {/* Sticky Live Motion Viewport (tracks dynamic mobile viewport height) */}
+      <div className="sticky top-[72px] h-[calc(100dvh-72px)] min-h-[540px] w-full overflow-hidden bg-[#050505] flex flex-col justify-between perspective-stage">
         {/* Scroll-drifting ambient golden/crimson studio light leak */}
         <motion.div
           aria-hidden="true"
@@ -100,7 +110,7 @@ export const Hero: React.FC<HeroProps> = ({
         />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 cinema-grain-overlay" />
 
-        {/* === DESKTOP LIVE SCROLL-FOLLOWING PRIMARY IMAGE (outer owns scroll, inner owns pointer!) === */}
+        {/* === DESKTOP LIVE SCROLL-FOLLOWING PRIMARY IMAGE (outer owns scroll, inner owns pointer) === */}
         <div className="hidden lg:flex pointer-events-none absolute inset-0 items-center justify-center z-10">
           <motion.div
             style={{
@@ -178,6 +188,76 @@ export const Hero: React.FC<HeroProps> = ({
           </motion.div>
         </div>
 
+        {/* === MOBILE/TABLET LIVE SCROLL STAGE B: Frame 01 Center Takeover === */}
+        <motion.div
+          style={{
+            opacity: mobileStage1Opacity,
+            y: mobileStage1Y,
+            scale: mobileStage1Scale,
+          }}
+          className="lg:hidden pointer-events-none absolute inset-x-0 top-0 bottom-[76px] z-20 flex flex-col items-center justify-center px-6 gap-6 will-change-transform"
+        >
+          <div className="relative w-full max-w-xl aspect-[16/9] border border-[#D4AF37]/65 bg-black shadow-[0_32px_70px_rgba(0,0,0,0.9)] overflow-hidden">
+            <img
+              src={realCinemaHero}
+              alt="צוות צילום ומצלמת ARRI על סט אמיתי"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15" />
+            <div className="absolute top-3 right-3 w-4 h-4 border-t border-r border-[#D4AF37]" aria-hidden="true" />
+            <div className="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-[#D4AF37]" aria-hidden="true" />
+            <div className="absolute bottom-3 right-4 left-4 flex items-center justify-between text-[10px] text-neutral-200 font-mono" dir="ltr">
+              <span>STAGE A · ARRI ALEXA</span>
+              <span className="text-[#D4AF37]">FRAME 01</span>
+            </div>
+          </div>
+
+          <div className="text-center max-w-md space-y-2">
+            <p className="text-xs font-medium text-[#D4AF37] tracking-[0.08em]">
+              תנועת מצלמה חיה · פילם 35 מ״מ
+            </p>
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-white leading-tight">
+              כל פריים מתחיל בעין אנושית של במאי אמיתי.
+            </h2>
+          </div>
+        </motion.div>
+
+        {/* === MOBILE/TABLET LIVE SCROLL STAGE C: Frame 02 Paris Night Takeover === */}
+        <motion.div
+          style={{
+            opacity: mobileStage2Opacity,
+            y: mobileStage2Y,
+            scale: mobileStage2Scale,
+          }}
+          className="lg:hidden pointer-events-none absolute inset-x-0 top-0 bottom-[76px] z-20 flex flex-col items-center justify-center px-6 gap-6 will-change-transform"
+        >
+          <div className="relative w-full max-w-xl aspect-[16/9] border border-white/30 bg-black shadow-[0_32px_70px_rgba(0,0,0,0.92)] overflow-hidden">
+            <img
+              src={realCarShoot}
+              alt="צילום רכב לילי ברחובות פריז הגשומים"
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15" />
+            <div className="absolute top-3 right-3 w-4 h-4 border-t border-r border-[#e05252]" aria-hidden="true" />
+            <div className="absolute bottom-3 left-3 w-4 h-4 border-b border-l border-[#e05252]" aria-hidden="true" />
+            <div className="absolute bottom-3 right-4 left-4 flex items-center justify-between text-[10px] text-neutral-200 font-mono" dir="ltr">
+              <span>PARIS NIGHT SHOOT · 35MM</span>
+              <span className="text-[#e05252]">FRAME 02</span>
+            </div>
+          </div>
+
+          <div className="text-center max-w-md space-y-2">
+            <p className="text-xs font-medium text-[#e05252] tracking-[0.08em]">
+              צילום שטח · הרחבה בבינה מלאכותית
+            </p>
+            <h2 className="font-serif-editorial text-2xl sm:text-3xl font-bold text-white leading-tight">
+              מצלמות על האספלט של פריז. דמיון ללא גבולות בעריכה.
+            </h2>
+          </div>
+        </motion.div>
+
         {/* === PHASE A: Opening Hero Typography === */}
         <motion.div
           style={{
@@ -185,10 +265,10 @@ export const Hero: React.FC<HeroProps> = ({
             y: heroCopyY,
             pointerEvents: heroCopyPointer,
           }}
-          className="relative z-30 cinema-container flex-grow flex items-center py-8 lg:py-16"
+          className="relative z-30 cinema-container flex-grow flex items-center py-6 lg:py-16"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 w-full gap-8 items-center">
-            <div className="lg:col-span-6 space-y-6 lg:space-y-8 text-right">
+          <div className="grid grid-cols-1 lg:grid-cols-12 w-full gap-6 lg:gap-8 items-center">
+            <div className="lg:col-span-6 space-y-5 lg:space-y-8 text-right">
               <motion.p
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -220,7 +300,7 @@ export const Hero: React.FC<HeroProps> = ({
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1"
+                className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1"
               >
                 <button
                   onClick={onExploreGallery}
@@ -240,10 +320,10 @@ export const Hero: React.FC<HeroProps> = ({
               </motion.div>
             </div>
 
-            {/* Mobile/Tablet Real-Life Scroll-Following Photo */}
-            <div className="lg:hidden relative mt-2">
+            {/* Mobile/Tablet Opening Photo */}
+            <div className="lg:hidden relative">
               <motion.div
-                style={{ y: mobileImgY, scale: mobileImgScale }}
+                style={{ y: mobileThumbY, scale: mobileThumbScale }}
                 className="aspect-[16/9] w-full border border-[#D4AF37]/40 overflow-hidden bg-black will-change-transform shadow-2xl"
               >
                 <img
@@ -257,7 +337,7 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
         </motion.div>
 
-        {/* === PHASE B: Center-Stage Caption === */}
+        {/* === PHASE B: Center-Stage Caption (Desktop) === */}
         <motion.div
           style={{ opacity: centerCaptionOpacity, y: centerCaptionY }}
           className="hidden lg:flex pointer-events-none absolute bottom-24 inset-x-0 z-30 justify-center px-6"
@@ -272,7 +352,7 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
         </motion.div>
 
-        {/* === PHASE C: Split-Frame Caption === */}
+        {/* === PHASE C: Split-Frame Caption (Desktop) === */}
         <motion.div
           style={{ opacity: splitCaptionOpacity, y: splitCaptionY }}
           className="hidden lg:flex pointer-events-none absolute bottom-24 inset-x-0 z-30 justify-center px-6"
@@ -288,7 +368,7 @@ export const Hero: React.FC<HeroProps> = ({
         </motion.div>
 
         {/* Bottom Architectural Metrics & Scroll Progress Strip */}
-        <div className="relative z-30 border-t border-white/12 bg-[#050505]/90">
+        <div className="relative z-30 border-t border-white/12 bg-[#050505]/95">
           <div className="relative h-[2px] w-full bg-white/10">
             <motion.div
               style={{ scaleX: scrubScaleX }}
@@ -296,16 +376,16 @@ export const Hero: React.FC<HeroProps> = ({
             />
           </div>
 
-          <div className="cinema-container py-4 flex items-center justify-between gap-6">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-10 flex-grow text-right">
+          <div className="cinema-container py-3 sm:py-4 pl-16 sm:pl-10 lg:pl-14 flex items-center justify-between gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 sm:gap-10 flex-grow text-right">
               <div>
-                <span className="font-serif-editorial font-bold text-xl sm:text-2xl text-[#D4AF37] tabular-nums">
+                <span className="font-serif-editorial font-bold text-lg sm:text-2xl text-[#D4AF37] tabular-nums">
                   24+
                 </span>
                 <span className="block text-[11px] text-neutral-400">פרסים בינלאומיים</span>
               </div>
               <div>
-                <span className="font-serif-editorial font-bold text-xl sm:text-2xl text-white tabular-nums">
+                <span className="font-serif-editorial font-bold text-lg sm:text-2xl text-white tabular-nums">
                   180+
                 </span>
                 <span className="block text-[11px] text-neutral-400">הפקות ומותגים</span>

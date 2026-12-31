@@ -108,7 +108,7 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
     <section id="acts" className="relative bg-[#050505]" dir="rtl">
       {/* PART 1: Scroll-Pinned 3-Act Movie Trailer Sequence (A1.Gallery inspired) */}
       <div ref={pinnedContainerRef} className="relative h-[260vh]">
-        <div className="sticky top-[72px] h-[calc(100svh-72px)] w-full overflow-hidden bg-black flex flex-col">
+        <div className="sticky top-[72px] h-[calc(100dvh-72px)] min-h-[540px] w-full overflow-hidden bg-black flex flex-col">
           {/* Layered Act Backgrounds */}
           {[
             { act: ACTION_ACTS[0], opacity: act1Opacity, scale: act1Scale },
