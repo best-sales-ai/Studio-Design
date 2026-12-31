@@ -1,0 +1,71 @@
+import React from 'react';
+import { X, ShieldCheck } from 'lucide-react';
+
+interface PrivacyModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  type: 'privacy' | 'terms';
+}
+
+export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose, type }) => {
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fade-in">
+      <div className="w-full max-w-2xl bg-[#0b0f19] border border-white/15 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[85vh] text-right" dir="rtl">
+        {/* Header */}
+        <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-white/[0.02]">
+          <div className="flex items-center gap-2.5">
+            <ShieldCheck className="w-5 h-5 text-amber-400" />
+            <h3 className="font-heading text-lg font-bold text-white">
+              {type === 'privacy' ? 'מדיניות פרטיות והגנה על מידע' : 'תנאי שימוש באתר'}
+            </h3>
+          </div>
+          <button
+            onClick={onClose}
+            className="p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 transition-colors"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Content */}
+        <div className="overflow-y-auto p-6 sm:p-8 space-y-4 text-slate-300 text-sm leading-relaxed">
+          {type === 'privacy' ? (
+            <>
+              <p>
+                בסטודיו LUMEN & MOTION אנו מתחייבים להגן על פרטיות הלקוחות והמבקרים באתר שלנו. מדיניות פרטיות זו מתארת כיצד אנו אוספים, משתמשים ושומרים על המידע האישי שלך.
+              </p>
+              <h4 className="font-bold text-white text-base pt-2">1. איסוף מידע</h4>
+              <p>
+                אנו עשויים לאסוף מידע אישי כגון שם, כתובת אימייל, מספר טלפון ופרטי פרויקט כאשר אתה ממלא את טופס יצירת הקשר או הפנייה באתר שלנו.
+              </p>
+              <h4 className="font-bold text-white text-base pt-2">2. שימוש במידע</h4>
+              <p>
+                המידע משמש אך ורק למענה על פניותיך, מתן הצעות מחיר, ניהול קשרי הלקוחות (CRM) של הסטודיו ושיפור חווית המשתמש באתר. איננו מעבירים מידע אישי לצדדים שלישיים.
+              </p>
+              <h4 className="font-bold text-white text-base pt-2">3. עוגיות (Cookies)</h4>
+              <p>
+                האתר עושה שימוש בעוגיות (Cookies) חיוניות לצורך תפעול תקין, אבטחת מידע ושיפור חווית הגלישה. באפשרותך לחסום עוגיות דרך הגדרות הדפדפן שלך.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                ברוכים הבאים לאתר LUMEN & MOTION. השימוש באתר זה ובשירותי הסטודיו כפוף לתנאים הבאים.
+              </p>
+              <h4 className="font-bold text-white text-base pt-2">1. זכויות יוצרים וקניין רוחני</h4>
+              <p>
+                כל תכני הווידאו, התמונות, המותגים, והיצירות המוצגות בגלריה ובאתר הסטודיו מוגנים בזכויות יוצרים ואין להעתיקם או לעשות בהם שימוש ללא אישור בכתב.
+              </p>
+              <h4 className="font-bold text-white text-base pt-2">2. הגבלת אחריות</h4>
+              <p>
+                החומרים והסרטונים באתר מוצגים לצורכי הצגת תיק עבודות ושירותי הסטודיו. הסטודיו אינו אחראי לנזקים ישירים או עקיפים הנובעים מהשימוש באתר.
+              </p>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

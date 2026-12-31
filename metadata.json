@@ -1,0 +1,6 @@
+{
+  "name": "LUMEN & MOTION — Video Production Studio & CRM",
+  "description": "An elite cinematic video content creation studio website with an integrated CRM and gallery management dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
