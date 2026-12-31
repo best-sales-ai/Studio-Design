@@ -50,7 +50,9 @@ export default function App() {
   // Persistent studio profile state (safely refreshes legacy default text & photo)
   const [studioProfile, setStudioProfile] = useState<StudioProfile>(() => {
     const parsed = safeReadJson<StudioProfile>('maison_m_profile', INITIAL_STUDIO_PROFILE);
-    const needsPhotoRefresh = parsed.founderPhotoUrl?.includes('maison_founder_portrait_');
+    const needsPhotoRefresh =
+      parsed.founderPhotoUrl?.includes('maison_founder_portrait_') ||
+      parsed.founderPhotoUrl?.startsWith('/src/assets/images/');
     const needsCopyRefresh = parsed.slogan === 'היכן שאור פוגש נשמה קולנועית.';
     if (needsPhotoRefresh || needsCopyRefresh) {
       return {
@@ -71,7 +73,7 @@ export default function App() {
     return Array.isArray(parsed) ? parsed : INITIAL_TEAM_MEMBERS;
   });
 
-  // Persistent gallery items state (safely refreshes legacy or previous synthetic seeds)
+  // Persistent gallery items state (safely refreshes legacy or unbundled root-relative seeds)
   const [galleryItems, setGalleryItems] = useState<GalleryItem[]>(() => {
     const parsed = safeReadJson<GalleryItem[]>('maison_m_gallery', INITIAL_GALLERY_ITEMS);
     if (!Array.isArray(parsed) || parsed.length === 0) return INITIAL_GALLERY_ITEMS;
@@ -79,7 +81,8 @@ export default function App() {
       (item) =>
         item.thumbnailUrl.includes('maison_art_') ||
         item.thumbnailUrl.includes('maison_ai_') ||
-        item.thumbnailUrl.includes('cinema_action_')
+        item.thumbnailUrl.includes('cinema_action_') ||
+        item.thumbnailUrl.startsWith('/src/assets/images/')
     );
     return hasOldSeed ? INITIAL_GALLERY_ITEMS : parsed;
   });

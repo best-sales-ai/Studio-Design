@@ -2,6 +2,8 @@ import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { Play, ArrowLeft, ArrowDown } from 'lucide-react';
 import { StudioProfile } from '../types';
+import realCinemaHero from '../assets/images/real_cinema_hero_1798718541823.jpg';
+import realCarShoot from '../assets/images/real_car_shoot_1798718543251.jpg';
 
 interface HeroProps {
   studioProfile: StudioProfile;
@@ -117,7 +119,7 @@ export const Hero: React.FC<HeroProps> = ({
               className="relative aspect-[16/9] w-full border bg-black shadow-[0_40px_90px_rgba(0,0,0,0.85)] overflow-hidden"
             >
               <img
-                src="/src/assets/images/real_cinema_hero_1798718541823.jpg"
+                src={realCinemaHero}
                 alt="צוות צילום ומצלמת ARRI על סט אמיתי בסטודיו Maison M"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
@@ -162,7 +164,7 @@ export const Hero: React.FC<HeroProps> = ({
               className="relative aspect-[16/9] w-full border border-white/25 bg-black shadow-[0_40px_90px_rgba(0,0,0,0.9)] overflow-hidden"
             >
               <img
-                src="/src/assets/images/real_car_shoot_1798718543251.jpg"
+                src={realCarShoot}
                 alt="צילום רכב לילי ברחובות פריז הגשומים"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
@@ -245,7 +247,7 @@ export const Hero: React.FC<HeroProps> = ({
                 className="aspect-[16/9] w-full border border-[#D4AF37]/40 overflow-hidden bg-black will-change-transform shadow-2xl"
               >
                 <img
-                  src="/src/assets/images/real_cinema_hero_1798718541823.jpg"
+                  src={realCinemaHero}
                   alt="צוות צילום ומצלמת ARRI על סט אמיתי"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"

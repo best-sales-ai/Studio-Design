@@ -2,6 +2,9 @@ import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useMotionValueEvent } from 'framer-motion';
 import { MoveHorizontal, ArrowLeft } from 'lucide-react';
 import { ScrollReveal } from './MotionPrimitives';
+import realCarShoot from '../assets/images/real_car_shoot_1798718543251.jpg';
+import realFashionStudio from '../assets/images/real_fashion_studio_1798718543204.jpg';
+import realColoristSuite from '../assets/images/real_colorist_suite_1798718542727.jpg';
 
 interface ActionAct {
   num: string;
@@ -21,7 +24,7 @@ const ACTION_ACTS: ActionAct[] = [
     caption:
       'רכב קופה שחור מט נוסע על מרצפות רטובות מגשם — צילום מעקב אותנטי ב-35 מ״מ משולב עם תאורת רחוב חמה והשתקפויות שני אמיתיות.',
     meta: 'PARIS LOCATION · 35MM FILM · 24 FPS',
-    imageUrl: '/src/assets/images/real_car_shoot_1798718543251.jpg',
+    imageUrl: realCarShoot,
     scrollFraction: 0.12,
   },
   {
@@ -31,7 +34,7 @@ const ACTION_ACTS: ActionAct[] = [
     caption:
       'אור שמש של שעת בין ערביים פוגש עמודי בטון ארכיטקטוניים ותנועת קשמיר אדומה — אסתטיקה נקייה של קולנוע אירופאי אמיתי.',
     meta: 'KODAK PORTRA · GOLDEN HOUR · 8K',
-    imageUrl: '/src/assets/images/real_fashion_studio_1798718543204.jpg',
+    imageUrl: realFashionStudio,
     scrollFraction: 0.5,
   },
   {
@@ -41,7 +44,7 @@ const ACTION_ACTS: ActionAct[] = [
     caption:
       'בחדר העריכה החשוך כל פריים מקבל עומק צבע, גרעין פילם עדין וקצב מדויק — המפגש בין במאי אנושי ליכולות הפקה מודרניות.',
     meta: 'COLOR SUITE · HDR MASTER · SOUND DESIGN',
-    imageUrl: '/src/assets/images/real_colorist_suite_1798718542727.jpg',
+    imageUrl: realColoristSuite,
     scrollFraction: 0.88,
   },
 ];

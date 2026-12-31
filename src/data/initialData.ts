@@ -1,11 +1,16 @@
 import { GalleryItem, Lead, StudioProfile, TeamMemberAuthority, Testimonial } from '../types';
+import realCinemaHero from '../assets/images/real_cinema_hero_1798718541823.jpg';
+import realCarShoot from '../assets/images/real_car_shoot_1798718543251.jpg';
+import realFashionStudio from '../assets/images/real_fashion_studio_1798718543204.jpg';
+import realColoristSuite from '../assets/images/real_colorist_suite_1798718542727.jpg';
+import realFounderPortrait from '../assets/images/real_founder_portrait_1798718544334.jpg';
 
 export const INITIAL_STUDIO_PROFILE: StudioProfile = {
   studioName: 'Maison M',
   logoUrl: '',
   founderName: 'שי דיין',
   founderTitle: 'מייסד ובמאי ראשי',
-  founderPhotoUrl: '/src/assets/images/real_founder_portrait_1798718544334.jpg',
+  founderPhotoUrl: realFounderPortrait,
   slogan: 'דמיון אנושי. קולנוע שנוצר בבינה מלאכותית.',
   bio: 'Maison M הוא בית הפקה קולנועי ומעבדת וידאו בבינה מלאכותית המשלבת בימוי אנושי, צילום פילם אותנטי והפקה מתקדמת לקמפיינים מסחריים, אופנה וסרטי מותג.',
   email: 'contact@maisonm.studio',
@@ -45,7 +50,7 @@ export const INITIAL_GALLERY_ITEMS: GalleryItem[] = [
     title: 'לילה על השדרה: מרדף פריזאי',
     client: 'אפקס מוטורס אירופה',
     category: 'Commercial',
-    thumbnailUrl: '/src/assets/images/real_car_shoot_1798718543251.jpg',
+    thumbnailUrl: realCarShoot,
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
     duration: '01:45',
     year: '2026',
@@ -60,7 +65,7 @@ export const INITIAL_GALLERY_ITEMS: GalleryItem[] = [
     title: 'מעיל השני: קולקציית חורף',
     client: 'בית האופנה נואר פריז',
     category: 'Fashion',
-    thumbnailUrl: '/src/assets/images/real_fashion_studio_1798718543204.jpg',
+    thumbnailUrl: realFashionStudio,
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
     duration: '02:05',
     year: '2026',
@@ -75,7 +80,7 @@ export const INITIAL_GALLERY_ITEMS: GalleryItem[] = [
     title: 'מאחורי העדשה: במה A',
     client: 'Maison M Originals',
     category: 'Narrative',
-    thumbnailUrl: '/src/assets/images/real_cinema_hero_1798718541823.jpg',
+    thumbnailUrl: realCinemaHero,
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
     duration: '02:40',
     year: '2026',
@@ -90,7 +95,7 @@ export const INITIAL_GALLERY_ITEMS: GalleryItem[] = [
     title: 'חדר הצבע: חתימה ויזואלית',
     client: 'Maison M Labs',
     category: 'VFX & CGI',
-    thumbnailUrl: '/src/assets/images/real_colorist_suite_1798718542727.jpg',
+    thumbnailUrl: realColoristSuite,
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
     duration: '01:55',
     year: '2026',
@@ -127,6 +132,6 @@ export const TESTIMONIALS: Testimonial[] = [
     clientName: 'ארתור פנדלטון',
     clientTitle: 'סמנכ״ל שיווק ראשי',
     company: 'אפקס מוטורס אירופה',
-    avatarUrl: '/src/assets/images/real_founder_portrait_1798718544334.jpg'
+    avatarUrl: realFounderPortrait
   }
 ];

@@ -2,6 +2,9 @@ import React, { useRef, useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { Play, Pause, Volume2, VolumeX, ArrowLeft } from 'lucide-react';
 import { StudioProfile } from '../types';
+import realCarShoot from '../assets/images/real_car_shoot_1798718543251.jpg';
+import realFashionStudio from '../assets/images/real_fashion_studio_1798718543204.jpg';
+import realColoristSuite from '../assets/images/real_colorist_suite_1798718542727.jpg';
 
 interface ShowreelChapter {
   id: string;
@@ -19,7 +22,7 @@ const SHOWREEL_CHAPTERS: ShowreelChapter[] = [
     label: '01 · מסחרי ורכב',
     title: 'לילה על השדרה בפריז',
     subtitle: 'צילום מעקב 35 מ״מ · גשם, פנסי שני ואור רחוב חם',
-    imageUrl: '/src/assets/images/real_car_shoot_1798718543251.jpg',
+    imageUrl: realCarShoot,
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
     timecode: '00:00:14:08',
   },
@@ -28,7 +31,7 @@ const SHOWREEL_CHAPTERS: ShowreelChapter[] = [
     label: '02 · אופנה ויוקרה',
     title: 'מעיל השני בבטון חשוף',
     subtitle: 'אור בין ערביים טבעי · צילום פילם קולנועי',
-    imageUrl: '/src/assets/images/real_fashion_studio_1798718543204.jpg',
+    imageUrl: realFashionStudio,
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
     timecode: '00:00:42:19',
   },
@@ -37,7 +40,7 @@ const SHOWREEL_CHAPTERS: ShowreelChapter[] = [
     label: '03 · גימור וצבע',
     title: 'חדר הצבע והמאסטר',
     subtitle: 'פוסט-פרודקשן ודירוג צבע בסטנדרט קולנועי מלא',
-    imageUrl: '/src/assets/images/real_colorist_suite_1798718542727.jpg',
+    imageUrl: realColoristSuite,
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
     timecode: '00:01:18:03',
   },
