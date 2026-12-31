@@ -1,45 +1,121 @@
-import React from 'react';
-import { ArrowLeft } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowLeft, Play } from 'lucide-react';
 import { ScrollReveal } from './MotionPrimitives';
+import realCinemaHero from '../assets/images/real_cinema_hero_1798718541823.jpg';
+import realFashionStudio from '../assets/images/real_fashion_studio_1798718543204.jpg';
+import realCarShoot from '../assets/images/real_car_shoot_1798718543251.jpg';
+import realColoristSuite from '../assets/images/real_colorist_suite_1798718542727.jpg';
 
 interface ServicesSectionProps {
   onOpenBooking: () => void;
 }
 
-const SERVICES = [
+interface CraftChapter {
+  index: string;
+  discipline: string;
+  title: string;
+  narrative: string;
+  craftNote: string;
+  imageUrl: string;
+  videoUrl: string;
+  aspectClass: string;
+  reverse?: boolean;
+}
+
+const CRAFT_CHAPTERS: CraftChapter[] = [
   {
     index: '01',
-    label: 'בימוי והפקה',
-    title: 'סרטי מותג וקמפיינים בקולנוע עכשווי',
-    description:
-      'הפקות וידאו מלאות המשלבות בימוי מדויק ויצירת שפה ויזואלית עקבית — בקצב וגמישות מותאמים להשקות בינלאומיות.',
-    deliverable: '4K · 8K HDR',
+    discipline: 'בימוי וקונספט',
+    title: 'שפה קולנועית אחת, מהרעיון ועד הסט.',
+    narrative:
+      'כל הפקה מתחילה בקו מחשבה אמנותי צלול: תסריט מאופק, קצב נשימה מדויק וגיבוש זהות חזותית שנשארת נאמנה לאופיו של המותג לאורך כל הפריימים.',
+    craftNote: 'Art Direction · Narrative Structure · Casting',
+    imageUrl: realCinemaHero,
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
+    aspectClass: 'aspect-[16/10]',
+    reverse: false,
   },
   {
     index: '02',
-    label: 'ארכיטקטורת אור',
-    title: 'בניית עולמות וחללים ויזואליים',
-    description:
-      'סביבות מינימליסטיות, אדריכלות אירופאית ותנועת מצלמה מוקפדת המותאמת במדויק לאופי הקולקציה או המוצר.',
-    deliverable: 'Pre-Vis + Master',
+    discipline: 'אופנה ותנועה',
+    title: 'בד, פורטרט ונוכחות אנושית.',
+    narrative:
+      'העמדה תנועתית רכה ותשומת לב לפרטים הקטנים של טקסטיל, תנועה וקווי מתאר — בגישה המאפיינת צילומי אופנה ומגזינים אירופאיים עכשוויים.',
+    craftNote: 'Fashion Films · Tactile Detail · Portraiture',
+    imageUrl: realFashionStudio,
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+    aspectClass: 'aspect-[4/5]',
+    reverse: true,
   },
   {
     index: '03',
-    label: 'אופנה ויוקרה',
-    title: 'טקסטיל, תנועה ודיוק חומרי',
-    description:
-      'תנועת בד רכה, השתקפויות זכוכית וצילום פורטרטים בשפה המזוהה עם בתי אופנה ובשמים בינלאומיים.',
-    deliverable: 'Brand Consistency',
+    discipline: 'אדריכלות אור ולוקיישן',
+    title: 'תאורה טבעית ועולמות בתנועה.',
+    narrative:
+      'שילוב מדויק בין צילומי חוץ אותנטיים להרחבות סביבה חכמות — כדי לברוא חללים, תנאי תאורה ואווירה מדויקת מבלי להתפשר על תחושת המציאות.',
+    craftNote: '35mm Perspective · Set Extension · Location',
+    imageUrl: realCarShoot,
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+    aspectClass: 'aspect-[16/10]',
+    reverse: false,
   },
   {
     index: '04',
-    label: 'פוסט וגימור',
-    title: 'עריכה, צבע ועיצוב פסקול',
-    description:
-      'קצב עריכה מאופק, דירוג צבע ניטרלי וחם ועיצוב סאונד מרחבי להקרנות, תערוכות ופלטפורמות דיגיטליות.',
-    deliverable: 'Campaign Ready',
+    discipline: 'עריכה, צבע ופסקול',
+    title: 'איפוק בגימור הסופי.',
+    narrative:
+      'בחדר העריכה נבנה הקצב השקט של הסרט: מעברים מדודים, פלטת צבעים ניטרלית ומאוזנת ועיצוב סאונד מרחבי המעניק עומק לכל הקרנה.',
+    craftNote: 'Color Grading · Soundscapes · Master Delivery',
+    imageUrl: realColoristSuite,
+    videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+    aspectClass: 'aspect-[4/3]',
+    reverse: true,
   },
 ];
+
+const CraftPlate: React.FC<{ chapter: CraftChapter }> = ({ chapter }) => {
+  const [hovered, setHovered] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+
+  return (
+    <div
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => {
+        setHovered(false);
+        setVideoReady(false);
+      }}
+      className={`relative w-full overflow-hidden bg-[#141312] ${chapter.aspectClass}`}
+    >
+      <img
+        src={chapter.imageUrl}
+        alt={chapter.title}
+        loading="lazy"
+        referrerPolicy="no-referrer"
+        className={`w-full h-full object-cover transition-all duration-700 ease-out ${
+          hovered ? 'scale-[1.02]' : 'scale-100'
+        } ${hovered && videoReady ? 'opacity-0' : 'opacity-100'}`}
+      />
+      {hovered && (
+        <video
+          src={chapter.videoUrl}
+          poster={chapter.imageUrl}
+          autoPlay
+          loop
+          muted
+          playsInline
+          onCanPlay={() => setVideoReady(true)}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
+            videoReady ? 'opacity-100' : 'opacity-0'
+          }`}
+        />
+      )}
+      <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-1.5 text-[#F7F5F0] text-[11px] tracking-wider opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+        <Play className="w-3 h-3 fill-[#F7F5F0]" />
+        <span>תצוגה בתנועה</span>
+      </div>
+    </div>
+  );
+};
 
 export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenBooking }) => {
   return (
@@ -48,19 +124,22 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenBooking 
       className="py-20 md:py-32 bg-[#F7F5F0] text-[#1A1918]"
       dir="rtl"
     >
-      <div className="cinema-container space-y-16">
-        {/* 12-Col Section Header */}
+      <div className="cinema-container space-y-20 md:space-y-28">
+        {/* Editorial Intro Thesis */}
         <ScrollReveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#DED8CE] pb-10">
-            <div className="lg:col-span-8 space-y-3">
-              <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#7A736A]">
-                יכולות הפקה ויצירה
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#DED8CE] pb-12">
+            <div className="lg:col-span-7 space-y-4">
+              <p className="text-[11px] font-normal tracking-[0.2em] uppercase text-[#7A736A]">
+                תהליך היצירה והאמנות
               </p>
-              <h1 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-medium text-[#1A1918] tracking-tight leading-[1.08] text-balance">
+              <h1 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#1A1918] tracking-tight leading-[1.06] text-balance">
                 מהקונספט ועד המאסטר.
               </h1>
             </div>
-            <div className="lg:col-span-4 flex lg:justify-end">
+            <div className="lg:col-span-5 space-y-5">
+              <p className="text-sm sm:text-base text-[#4A4641] leading-relaxed">
+                הטכנולוגיה היא שיטת העבודה שלנו — היצירה הקולנועית היא התוצאה. כל פרויקט נבנה כיחידה אמנותית שלמה, מהתסריט ועד לדירוג הצבע.
+              </p>
               <button
                 type="button"
                 onClick={onOpenBooking}
@@ -73,50 +152,76 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({ onOpenBooking 
           </div>
         </ScrollReveal>
 
-        {/* Crisp Architectural Services Index */}
+        {/* Asymmetrical Visual Storytelling Chapters */}
         <div className="divide-y divide-[#DED8CE] border-b border-[#DED8CE]">
-          {SERVICES.map((service, idx) => (
-            <ScrollReveal key={service.index} delay={idx * 0.05}>
-              <button
-                type="button"
-                onClick={onOpenBooking}
-                className="group w-full text-right py-9 md:py-11 px-2 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center transition-colors duration-200 hover:bg-[#EFECE6]/60 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
-              >
-                <div className="lg:col-span-1 flex items-center justify-between lg:block">
-                  <span className="font-mono text-xs text-[#7A736A] tabular-nums">
-                    {service.index}
-                  </span>
-                  <span className="lg:hidden text-xs text-[#7A736A]">
-                    {service.label}
-                  </span>
+          {CRAFT_CHAPTERS.map((chapter) => (
+            <ScrollReveal key={chapter.index}>
+              <article className="group py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+                {/* Media Plate */}
+                <div
+                  className={
+                    chapter.reverse
+                      ? 'lg:col-span-6 lg:order-2'
+                      : 'lg:col-span-7'
+                  }
+                >
+                  <CraftPlate chapter={chapter} />
                 </div>
 
-                <div className="lg:col-span-4 space-y-1.5">
-                  <span className="hidden lg:block text-xs text-[#7A736A]">
-                    {service.label}
-                  </span>
-                  <h2 className="font-serif-editorial text-2xl sm:text-3xl font-medium text-[#1A1918] group-hover:opacity-70 transition-opacity">
-                    {service.title}
+                {/* Editorial Story Column */}
+                <div
+                  className={`space-y-6 text-right ${
+                    chapter.reverse
+                      ? 'lg:col-span-6 lg:order-1'
+                      : 'lg:col-span-5'
+                  }`}
+                >
+                  <div className="flex items-center gap-3 text-xs text-[#7A736A]">
+                    <span className="font-mono tabular-nums" dir="ltr">
+                      {chapter.index}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span className="tracking-wide">{chapter.discipline}</span>
+                  </div>
+
+                  <h2 className="font-serif-editorial text-3xl sm:text-4xl font-normal text-[#1A1918] leading-[1.15] text-balance">
+                    {chapter.title}
                   </h2>
-                </div>
 
-                <p className="lg:col-span-5 text-sm sm:text-base text-[#4A4641] leading-relaxed">
-                  {service.description}
-                </p>
+                  <p className="text-sm sm:text-base text-[#4A4641] leading-relaxed">
+                    {chapter.narrative}
+                  </p>
 
-                <div className="lg:col-span-2 flex items-center justify-between lg:flex-col lg:items-end gap-2">
-                  <span className="text-xs text-[#7A736A] font-mono" dir="ltr">
-                    {service.deliverable}
-                  </span>
-                  <span className="inline-flex items-center gap-2 text-xs font-medium text-[#1A1918]">
-                    <span>תיאום הפקה</span>
-                    <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-1" />
-                  </span>
+                  <p className="pt-4 border-t border-[#DED8CE] font-mono text-xs text-[#7A736A]" dir="ltr">
+                    {chapter.craftNote}
+                  </p>
                 </div>
-              </button>
+              </article>
             </ScrollReveal>
           ))}
         </div>
+
+        {/* Quiet Editorial Closing Invitation */}
+        <ScrollReveal>
+          <div className="py-12 md:py-20 text-center max-w-2xl mx-auto space-y-6">
+            <h3 className="font-serif-editorial text-3xl sm:text-4xl font-normal text-[#1A1918]">
+              פרויקט בהתאמה אישית לבית המותג.
+            </h3>
+            <p className="text-sm text-[#6B655E] leading-relaxed">
+              לתיאום שיחת היכרות והצגת תיק עבודות פרטי עם הבמאי והצוות.
+            </p>
+            <div>
+              <button
+                type="button"
+                onClick={onOpenBooking}
+                className="editorial-link-action text-sm font-medium text-[#1A1918] cursor-pointer"
+              >
+                <span>הזמנת הפקה</span>
+                <ArrowLeft className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

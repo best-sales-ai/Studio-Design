@@ -11,8 +11,8 @@ export const INITIAL_STUDIO_PROFILE: StudioProfile = {
   founderName: 'שי דיין',
   founderTitle: 'מייסד ובמאי ראשי',
   founderPhotoUrl: realFounderPortrait,
-  slogan: 'דמיון אנושי. קולנוע שנוצר בבינה מלאכותית.',
-  bio: 'Maison M הוא בית הפקה קולנועי ומעבדת וידאו בבינה מלאכותית המשלבת בימוי אנושי, צילום פילם אותנטי והפקה מתקדמת לקמפיינים מסחריים, אופנה וסרטי מותג.',
+  slogan: 'קולנוע עכשווי. איפוק, אור ותנועה.',
+  bio: 'Maison M. Creative Studio הוא בית הפקה ובימוי עצמאי היוצר סרטי אופנה, קמפיינים ודיוקנאות בתנועה עבור מותגים ומוסדות תרבות — מתוך דיאלוג בין צילום פילם אותנטי, אדריכלות אור וכלים דיגיטליים מתקדמים.',
   email: 'contact@maisonm.studio',
   phone: '+972-3-5550192'
 };
@@ -54,8 +54,8 @@ export const INITIAL_GALLERY_ITEMS: GalleryItem[] = [
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
     duration: '01:45',
     year: '2026',
-    description: 'סרט השקה שצולם והורחב בבינה מלאכותית ברחובות פריז הגשומים: אבני מרצפת רטובות, השתקפות פנסי שני אמיתית ותאורת רחוב חמה ממצלמת מעקב 35 מ״מ.',
-    awards: ['קאן ליאונז - זהב בצילום', 'פרס קליו 2026'],
+    description: 'סרט השקה שצולם ברחובות פריז הגשומים: אבני מרצפת רטובות, השתקפויות רכות ותנועת מצלמה עוקבת ב-35 מ״מ בקצב אירופאי מאופק.',
+    awards: ['קאן ליאונז — זהב בצילום', 'פרס קליו 2026'],
     featured: true,
     director: 'שי דיין',
     tags: ['רכב', 'קולנוע', 'פריז']
@@ -69,8 +69,8 @@ export const INITIAL_GALLERY_ITEMS: GalleryItem[] = [
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
     duration: '02:05',
     year: '2026',
-    description: 'קמפיין אופנה עילית באור שמש טבעי של שעת בין ערביים בין עמודי בטון חשופים — צילום פילם אותנטי ושזירת סצנות המשך בבינה מלאכותית.',
-    awards: ['פסטיבל סרטי האופנה פריז - הבימוי הטוב ביותר'],
+    description: 'קמפיין אופנה עילית באור שמש טבעי של שעת בין ערביים בין עמודי בטון חשופים — מחקר של תנועת בד, צללים ארוכים ושקט חזותי.',
+    awards: ['פסטיבל סרטי האופנה פריז — הבימוי הטוב ביותר'],
     featured: true,
     director: 'אריה צ׳ן',
     tags: ['אופנה', 'פילם 35 מ״מ', 'אור טבעי']
@@ -78,14 +78,14 @@ export const INITIAL_GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'art-3',
     title: 'מאחורי העדשה: במה A',
-    client: 'Maison M Originals',
+    client: 'Maison M. Originals',
     category: 'Narrative',
     thumbnailUrl: realCinemaHero,
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
     duration: '02:40',
     year: '2026',
-    description: 'סרט דוקו-מותג מתוך סט הצילום של הסטודיו: מצלמת ARRI על מסילת דולי, וילון קטיפה שני ושילוב מדויק בין צוות אנושי למנועי וידאו מתקדמים.',
-    awards: ['פסטיבל ברלין - צילום תיעודי'],
+    description: 'מבט אינטימי אל תוך חלל הצילום של הסטודיו: עדשות אנמורפיות על מסילת דולי, אור טבעי מדוד ושיתוף פעולה קפדני של צוות הבימוי והצילום.',
+    awards: ['פסטיבל ברלין — צילום תיעודי'],
     featured: true,
     director: 'שי דיין',
     tags: ['מאחורי הקלעים', 'אנמורפי', 'סטודיו']
@@ -93,17 +93,17 @@ export const INITIAL_GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'art-4',
     title: 'חדר הצבע: חתימה ויזואלית',
-    client: 'Maison M Labs',
+    client: 'Maison M. Atelier',
     category: 'VFX & CGI',
     thumbnailUrl: realColoristSuite,
     videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
     duration: '01:55',
     year: '2026',
-    description: 'תהליך דירוג הצבע והגימור הסופי בחדר העריכה שלנו — מראה פילם חם, שחורים עמוקים ושפה צבעונית עקבית לכל אורך הקמפיין.',
+    description: 'תהליך דירוג הצבע והגימור הסופי בחדר העריכה שלנו — טקסטורת פילם חמה, טווח טונאלי מאוזן ושפה ויזואלית על-זמנית.',
     awards: ['פרס איגוד העורכים 2026'],
     featured: false,
     director: 'אלנה רוסטובה',
-    tags: ['דירוג צבע', 'פוסט-פרודקשן', 'HDR']
+    tags: ['דירוג צבע', 'פוסט-פרודקשן', 'פילם']
   }
 ];
 
@@ -116,7 +116,7 @@ export const INITIAL_LEADS: Lead[] = [
     phone: '+1 (555) 382-9102',
     projectType: 'קמפיין מסחרי',
     budget: '$150,000 - $300,000',
-    message: 'אנו משיקים את דגם הקופה החדש שלנו ברבעון 3 ומחפשים הפקת וידאו קולנועית המשלבת צילומי חוץ ו-AI.',
+    message: 'אנו משיקים את דגם הקופה החדש שלנו ברבעון 3 ומחפשים הפקת וידאו קולנועית המשלבת צילומי חוץ ואדריכלות אור.',
     status: 'Proposal Sent',
     createdAt: '2026-12-28T10:30:00Z',
     notes: [
@@ -128,7 +128,7 @@ export const INITIAL_LEADS: Lead[] = [
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: 't-1',
-    quote: 'Maison M הביאו איתם עין של במאי קולנוע אמיתי ויכולות הפקה מודרניות שהפכו את הקמפיין שלנו לבלתי נשכח.',
+    quote: 'Maison M. הביאו איתם עין של במאי קולנוע אירופי ואיפוק אמנותי שהפכו את הקמפיין שלנו ליצירה בלתי נשכחת.',
     clientName: 'ארתור פנדלטון',
     clientTitle: 'סמנכ״ל שיווק ראשי',
     company: 'אפקס מוטורס אירופה',

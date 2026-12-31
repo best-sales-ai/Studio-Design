@@ -137,7 +137,7 @@ export const Footer: React.FC<FooterProps> = ({ studioProfile, onOpenPrivacy }) 
 
         {/* Bottom End-Credits Line */}
         <div className="pt-8 border-t border-[#DED8CE] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#7A736A]">
-          <p>© {new Date().getFullYear()} {formatInlineStudioName(studioProfile.studioName)}. כל הזכויות שמורות.</p>
+          <p>© {new Date().getFullYear()} {formatInlineStudioName(studioProfile.studioName)}.</p>
           <div className="flex flex-wrap items-center gap-6">
             <button type="button" onClick={() => onOpenPrivacy('privacy')} className="hover:text-[#1A1918] transition-colors cursor-pointer">
               מדיניות פרטיות
@@ -145,7 +145,6 @@ export const Footer: React.FC<FooterProps> = ({ studioProfile, onOpenPrivacy }) 
             <button type="button" onClick={() => onOpenPrivacy('terms')} className="hover:text-[#1A1918] transition-colors cursor-pointer">
               תנאי שימוש
             </button>
-            <span className="font-mono">WCAG 2.1</span>
             <Link
               to="/crm"
               className="flex items-center gap-1.5 text-[#6B655E] hover:text-[#1A1918] transition-colors"

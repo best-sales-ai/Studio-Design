@@ -217,10 +217,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, onA
                     className="w-full editorial-input px-4 py-3 text-sm text-right"
                   >
                     <option value="קמפיין מסחרי">קמפיין מסחרי</option>
-                    <option value="סרט עלילתי / סדרה">סרט עלילתי / סדרה</option>
-                    <option value="הפקה וירטואלית / אולפן LED">הפקה וירטואלית / אולפן LED</option>
-                    <option value="VFX ואפקטים מתקדמים">VFX ואפקטים מתקדמים</option>
                     <option value="סרטון אופנה">סרטון אופנה</option>
+                    <option value="סרט תדמית ומותג">סרט תדמית ומותג</option>
+                    <option value="סרט עלילתי / סדרה">סרט עלילתי / סדרה</option>
+                    <option value="אדריכלות ותנועה">אדריכלות ותנועה</option>
                     <option value="קליפ מוזיקה">קליפ מוזיקה</option>
                   </select>
                 </div>

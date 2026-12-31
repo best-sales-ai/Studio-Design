@@ -45,7 +45,7 @@ import { ErrorBoundary } from './components/crm/ErrorBoundary';
 import { HomeDirectory } from './components/HomeDirectory';
 import { BrandIntroSplash } from './components/BrandIntroSplash';
 import { formatInlineStudioName } from './components/StudioWordmark';
-import { ScrollProgressRail, EditorialMarquee } from './components/MotionPrimitives';
+import { ScrollProgressRail, PageTransition } from './components/MotionPrimitives';
 import {
   GalleryItem,
   Lead,
@@ -117,7 +117,9 @@ const PublicLayout: React.FC<PublicLayoutProps> = ({
         overlayHero={isHomeRoute}
       />
       <main className="flex-grow flex flex-col">
-        <Outlet />
+        <PageTransition routeKey={pathname}>
+          <Outlet />
+        </PageTransition>
         <Footer studioProfile={studioProfile} onOpenPrivacy={onOpenPrivacy} />
       </main>
       <CookieBanner onOpenPrivacy={() => onOpenPrivacy('privacy')} />
@@ -754,15 +756,6 @@ function AppRoutes() {
                       onExploreGallery={() => navigate('/gallery')}
                       onOpenBooking={() => setBookingModalOpen(true)}
                     />
-                    <EditorialMarquee
-                      items={[
-                        formatInlineStudioName(studioProfile.studioName),
-                        'קולנוע אקשן',
-                        'בימוי קולנועי',
-                        'דיוקן ותנועה',
-                        'שפה חזותית',
-                      ]}
-                    />
                     <HomeDirectory
                       galleryItems={galleryItems}
                       studioProfile={studioProfile}
@@ -796,20 +789,7 @@ function AppRoutes() {
               />
               <Route
                 path="/studio"
-                element={
-                  <>
-                    <StudioSection studioProfile={studioProfile} testimonials={TESTIMONIALS} />
-                    <EditorialMarquee
-                      reverse
-                      items={[
-                        'דמיון אנושי',
-                        'וידאו גנרטיבי 8K',
-                        'סימולציית אור וחומר',
-                        'עיצוב סאונד מרחבי',
-                      ]}
-                    />
-                  </>
-                }
+                element={<StudioSection studioProfile={studioProfile} testimonials={TESTIMONIALS} />}
               />
               <Route
                 path="/services"

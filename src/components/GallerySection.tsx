@@ -14,7 +14,7 @@ const CATEGORIES = [
   { id: 'All', label: 'הכל' },
   { id: 'Commercial', label: 'מסחרי' },
   { id: 'Narrative', label: 'קולנועי' },
-  { id: 'VFX & CGI', label: 'VFX ואפקטים' },
+  { id: 'VFX & CGI', label: 'פוסט וצבע' },
   { id: 'Fashion', label: 'אופנה' },
   { id: 'Music Video', label: 'קליפים' },
   { id: 'Experimental', label: 'ניסיוני' },
@@ -46,10 +46,10 @@ const FlagshipStageCard: React.FC<{
       }}
       role="button"
       tabIndex={0}
-      className="group cursor-pointer border-b border-[#DED8CE] pb-12 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
+      className="group cursor-pointer border-b border-[#DED8CE] pb-14 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
-        {/* Widescreen Video Stage (8 cols) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-end">
+        {/* Widescreen Unobstructed Video Plate (8 cols) */}
         <div className="lg:col-span-8">
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#141312]">
             {safeThumb ? (
@@ -82,26 +82,24 @@ const FlagshipStageCard: React.FC<{
               />
             )}
 
-            <div className="pointer-events-none absolute inset-0 bg-[#141312]/15 group-hover:bg-transparent transition-colors duration-500" />
-
-            <div className="pointer-events-none absolute bottom-5 left-5 flex items-center gap-2 text-[#F7F5F0] bg-[#141312]/70 px-3.5 py-2 text-[11px] tracking-wider opacity-90 group-hover:opacity-100 transition-opacity">
+            <div className="pointer-events-none absolute bottom-5 left-5 flex items-center gap-2 text-[#F7F5F0] text-xs tracking-wider opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <Play className="w-3 h-3 fill-[#F7F5F0]" />
               <span>הקרנה מלאה</span>
             </div>
           </div>
         </div>
 
-        {/* Clean Minimal Editorial Credits (4 cols) */}
+        {/* Clean Unboxed Editorial Credits (4 cols) */}
         <div className="lg:col-span-4 space-y-6 text-right">
           <div className="space-y-3">
             <div className="flex items-center justify-between text-xs text-[#7A736A] border-b border-[#DED8CE] pb-3">
-              <span className="tracking-wider uppercase">הקרנת הדגל</span>
+              <span className="tracking-[0.16em] uppercase">הקרנת הדגל</span>
               <span className="font-mono tabular-nums" dir="ltr">
                 {item.year} · {item.duration}
               </span>
             </div>
 
-            <h3 className="font-serif-editorial text-3xl sm:text-4xl font-medium text-[#1A1918] group-hover:opacity-70 transition-opacity leading-[1.14] text-balance">
+            <h3 className="font-serif-editorial text-3xl sm:text-4xl font-normal text-[#1A1918] group-hover:opacity-65 transition-opacity leading-[1.12] text-balance">
               {item.title}
             </h3>
 
@@ -141,9 +139,10 @@ const EditorialGalleryCard: React.FC<{
   index: number;
   spanClass: string;
   aspectClass: string;
+  staggerClass: string;
   onSelect: (item: GalleryItem) => void;
   reducedMotion: boolean;
-}> = ({ item, index, spanClass, aspectClass, onSelect, reducedMotion }) => {
+}> = ({ item, index, spanClass, aspectClass, staggerClass, onSelect, reducedMotion }) => {
   const [hovered, setHovered] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
 
@@ -158,8 +157,8 @@ const EditorialGalleryCard: React.FC<{
       whileInView={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, transition: { duration: 0.2 } }}
       viewport={{ once: true, amount: 'some' }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      className={spanClass}
+      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      className={`${spanClass} ${staggerClass}`}
     >
       <article
         onMouseEnter={() => setHovered(true)}
@@ -176,7 +175,7 @@ const EditorialGalleryCard: React.FC<{
         }}
         role="button"
         tabIndex={0}
-        className="group cursor-pointer flex flex-col space-y-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
+        className="group cursor-pointer flex flex-col space-y-5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
       >
         <div className={`relative overflow-hidden bg-[#141312] ${aspectClass}`}>
           {safeThumb ? (
@@ -210,7 +209,7 @@ const EditorialGalleryCard: React.FC<{
             />
           )}
 
-          <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-1.5 text-[#F7F5F0] bg-[#141312]/70 px-3 py-1 text-[11px] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-1.5 text-[#F7F5F0] text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-300">
             <Play className="w-3 h-3 fill-[#F7F5F0]" />
             <span>נגן</span>
           </div>
@@ -232,7 +231,7 @@ const EditorialGalleryCard: React.FC<{
             </span>
           </div>
 
-          <h3 className="font-serif-editorial text-2xl sm:text-3xl font-medium text-[#1A1918] group-hover:opacity-70 transition-opacity leading-snug">
+          <h3 className="font-serif-editorial text-2xl sm:text-3xl font-normal text-[#1A1918] group-hover:opacity-65 transition-opacity leading-snug">
             {item.title}
           </h3>
 
@@ -264,7 +263,7 @@ const FilmstripIndexRow: React.FC<{
       viewport={{ once: true, amount: 'some' }}
       transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
       onClick={() => onSelect(item)}
-      className="group w-full text-right py-6 px-2 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center hover:bg-[#EFECE6]/70 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
+      className="group w-full text-right py-7 px-2 grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-center hover:bg-[#EFECE6]/70 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1A1918]"
     >
       <div className="md:col-span-3 aspect-[16/9] overflow-hidden bg-[#141312] relative">
         {safeThumb ? (
@@ -292,7 +291,7 @@ const FilmstripIndexRow: React.FC<{
           <span aria-hidden="true">·</span>
           <span>במאי: {item.director}</span>
         </div>
-        <h3 className="font-serif-editorial text-2xl sm:text-3xl font-medium text-[#1A1918] group-hover:opacity-70 transition-opacity">
+        <h3 className="font-serif-editorial text-2xl sm:text-3xl font-normal text-[#1A1918] group-hover:opacity-65 transition-opacity">
           {item.title}
         </h3>
         <p className="text-sm text-[#4A4641] line-clamp-2 leading-relaxed">
@@ -356,18 +355,18 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
         <ScrollReveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#DED8CE] pb-10">
             <div className="lg:col-span-7 space-y-3">
-              <div className="flex items-center gap-3 text-[11px] font-medium tracking-[0.18em] uppercase text-[#7A736A]">
+              <div className="flex items-center gap-3 text-[11px] font-normal tracking-[0.2em] uppercase text-[#7A736A]">
                 <span>ארכיון הסרטים</span>
                 <span aria-hidden="true">·</span>
                 <span className="font-mono tabular-nums" dir="ltr">
-                  {String(filteredItems.length).padStart(2, '0')} REELS
+                  {String(filteredItems.length).padStart(2, '0')} FILMS
                 </span>
               </div>
-              <h1 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-medium text-[#1A1918] tracking-tight leading-[1.08] text-balance">
+              <h1 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#1A1918] tracking-tight leading-[1.06] text-balance">
                 עבודות נבחרות.
               </h1>
               <p className="text-[#4A4641] text-sm sm:text-base max-w-xl leading-relaxed">
-                סרטי תדמית, אופנה וקולנוע עכשווי — עברו עם הסמן לתצוגה חיה או בחרו יצירה להקרנה מלאה.
+                סרטי אופנה, מסחר ובימוי עכשווי — עברו עם הסמן לתצוגה חיה או בחרו יצירה להקרנה מלאה.
               </p>
             </div>
 
@@ -485,7 +484,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
             </AnimatePresence>
           </div>
         ) : (
-          <div className="space-y-14">
+          <div className="space-y-16 md:space-y-24">
             {flagshipItem && (
               <FlagshipStageCard
                 item={flagshipItem}
@@ -496,7 +495,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
             {gridItems.length > 0 && (
               <motion.div
                 layout
-                className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-14 items-start"
+                className="grid grid-cols-1 md:grid-cols-12 gap-x-10 gap-y-16 items-start"
               >
                 <AnimatePresence mode="popLayout">
                   {gridItems.map((item, idx) => {
@@ -508,6 +507,8 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
 
                     let spanClass = 'md:col-span-6';
                     let aspectClass = 'aspect-[16/10]';
+                    let staggerClass = '';
+
                     if (isOnlyOrLastOdd) {
                       spanClass = 'md:col-span-12';
                       aspectClass = 'aspect-[16/9] md:aspect-[21/9]';
@@ -515,12 +516,14 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
                       spanClass = isFirstInPair
                         ? 'md:col-span-6 lg:col-span-7'
                         : 'md:col-span-6 lg:col-span-5';
-                      aspectClass = isFirstInPair ? 'aspect-[16/10]' : 'aspect-[4/3]';
+                      aspectClass = isFirstInPair ? 'aspect-[16/10]' : 'aspect-[4/5]';
+                      staggerClass = isFirstInPair ? '' : 'md:mt-16';
                     } else {
                       spanClass = isFirstInPair
                         ? 'md:col-span-6 lg:col-span-5'
                         : 'md:col-span-6 lg:col-span-7';
-                      aspectClass = isFirstInPair ? 'aspect-[4/3]' : 'aspect-[16/10]';
+                      aspectClass = isFirstInPair ? 'aspect-[4/5]' : 'aspect-[16/10]';
+                      staggerClass = isFirstInPair ? 'md:mt-16' : '';
                     }
 
                     return (
@@ -530,6 +533,7 @@ export const GallerySection: React.FC<GallerySectionProps> = ({ items, onSelectI
                         index={globalIdx}
                         spanClass={spanClass}
                         aspectClass={aspectClass}
+                        staggerClass={staggerClass}
                         onSelect={onSelectItem}
                         reducedMotion={prefersReducedMotion}
                       />

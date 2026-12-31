@@ -6,19 +6,36 @@ export const LiquidGlassBackdrop: React.FC = () => null;
 export const ScrollProgressRail: React.FC = () => {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 160,
-    damping: 32,
+    stiffness: 150,
+    damping: 34,
     restDelta: 0.001,
   });
 
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 h-[1px] z-50 origin-right bg-[#1A1918]/75 pointer-events-none"
+      className="fixed top-0 left-0 right-0 h-[1px] z-50 origin-right bg-[#1A1918]/70 pointer-events-none"
       style={{ scaleX }}
     />
   );
 };
+
+interface PageTransitionProps {
+  children: React.ReactNode;
+  routeKey: string;
+}
+
+export const PageTransition: React.FC<PageTransitionProps> = ({ children, routeKey }) => (
+  <motion.div
+    key={routeKey}
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+    className="flex-grow flex flex-col"
+  >
+    {children}
+  </motion.div>
+);
 
 interface ScrollRevealProps {
   children: React.ReactNode;

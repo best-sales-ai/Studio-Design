@@ -110,10 +110,10 @@ export const ShowreelStage: React.FC<ShowreelStageProps> = ({
         <ScrollReveal>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#DED8CE] pb-10">
             <div className="lg:col-span-8 space-y-3">
-              <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#7A736A]">
+              <p className="text-[11px] font-normal tracking-[0.2em] uppercase text-[#7A736A]">
                 חדר ההקרנה · {formatInlineStudioName(studioProfile.studioName)}
               </p>
-              <h1 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-medium text-[#1A1918] tracking-tight leading-[1.08] text-balance">
+              <h1 className="font-serif-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#1A1918] tracking-tight leading-[1.06] text-balance">
                 שואוריל בפורמט רחב.
               </h1>
               <p className="text-sm sm:text-base text-[#4A4641] max-w-xl leading-relaxed">
@@ -133,10 +133,11 @@ export const ShowreelStage: React.FC<ShowreelStageProps> = ({
           </div>
         </ScrollReveal>
 
-        {/* Clean Architectural Video Stage */}
+        {/* Unobstructed Cinema Screen + Quiet Ivory Credits Below */}
         <ScrollReveal>
           <div className="border border-[#DED8CE] bg-[#FBF9F6]">
-            <div className="relative aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden bg-[#141312]">
+            {/* Pure Video Viewport */}
+            <div className="group relative aspect-[16/9] md:aspect-[21/9] w-full overflow-hidden bg-[#141312]">
               <AnimatePresence mode="sync">
                 <motion.img
                   key={activeChapter.id}
@@ -167,52 +168,42 @@ export const ShowreelStage: React.FC<ShowreelStageProps> = ({
                 }`}
               />
 
-              <div className="pointer-events-none absolute inset-0 bg-[#141312]/25" />
+              {/* Subtle playback controls in lower corner only */}
+              <div className="absolute bottom-5 left-5 flex items-center gap-2 z-20 opacity-85 group-hover:opacity-100 transition-opacity">
+                <button
+                  type="button"
+                  onClick={() => setIsPlaying((p) => !p)}
+                  aria-label={isPlaying ? 'השהה ניגון' : 'הפעל ניגון'}
+                  className="h-9 px-3.5 border border-[#F7F5F0]/40 bg-[#141312]/60 text-[#F7F5F0] hover:bg-[#141312]/85 flex items-center gap-2 text-xs tracking-wide whitespace-nowrap transition-colors cursor-pointer"
+                >
+                  {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
+                  <span>{isPlaying ? 'השהה' : 'נגן'}</span>
+                </button>
 
-              {/* Top quiet timecode readout */}
-              <div className="absolute top-5 left-6 right-6 flex items-center justify-between text-xs text-[#F7F5F0]/85 pointer-events-none">
-                <div className="flex items-center gap-2.5">
-                  <span>{isPlaying ? 'מנגן' : 'מושהה'}</span>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-mono tabular-nums" dir="ltr">
-                    {activeChapter.timecode}
-                  </span>
-                </div>
-                <span className="hidden sm:inline text-[#F7F5F0]/75">
+                <button
+                  type="button"
+                  onClick={() => setIsMuted((m) => !m)}
+                  aria-label={isMuted ? 'הפעל שמע' : 'השתק שמע'}
+                  className="w-9 h-9 border border-[#F7F5F0]/40 bg-[#141312]/60 text-[#F7F5F0] hover:bg-[#141312]/85 flex items-center justify-center transition-colors cursor-pointer"
+                >
+                  {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
+                </button>
+              </div>
+            </div>
+
+            {/* Clean Active Film Metadata Row */}
+            <div className="px-6 py-5 border-t border-[#DED8CE] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-0.5">
+                <h2 className="font-serif-editorial text-2xl sm:text-3xl font-normal text-[#1A1918]">
+                  {activeChapter.title}
+                </h2>
+                <p className="text-xs text-[#6B655E]">
                   {activeChapter.subtitle}
-                </span>
+                </p>
               </div>
-
-              {/* Bottom title & understated text controls */}
-              <div className="absolute bottom-6 left-6 right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div className="space-y-1">
-                  <p className="text-xs text-[#F7F5F0]/75">{activeChapter.label}</p>
-                  <h2 className="font-serif-editorial text-2xl sm:text-4xl font-medium text-[#F7F5F0]">
-                    {activeChapter.title}
-                  </h2>
-                </div>
-
-                <div className="flex items-center gap-3 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setIsPlaying((p) => !p)}
-                    aria-label={isPlaying ? 'השהה ניגון' : 'הפעל ניגון'}
-                    className="h-10 px-4 border border-[#F7F5F0]/40 bg-[#141312]/55 text-[#F7F5F0] hover:bg-[#141312]/80 flex items-center gap-2 text-xs tracking-wide whitespace-nowrap transition-colors cursor-pointer"
-                  >
-                    {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 fill-current" />}
-                    <span>{isPlaying ? 'השהה' : 'נגן'}</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setIsMuted((m) => !m)}
-                    aria-label={isMuted ? 'הפעל שמע' : 'השתק שמע'}
-                    className="w-10 h-10 border border-[#F7F5F0]/40 bg-[#141312]/55 text-[#F7F5F0] hover:bg-[#141312]/80 flex items-center justify-center transition-colors cursor-pointer"
-                  >
-                    {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                  </button>
-                </div>
-              </div>
+              <span className="font-mono text-xs text-[#7A736A] tabular-nums shrink-0" dir="ltr">
+                {activeChapter.timecode}
+              </span>
             </div>
 
             {/* Clean 3-Column Chapter Index */}
@@ -245,7 +236,7 @@ export const ShowreelStage: React.FC<ShowreelStageProps> = ({
                     <span className="block font-mono text-[11px] text-[#7A736A] mb-1">
                       {ch.label}
                     </span>
-                    <span className="block font-serif-editorial text-lg font-medium truncate">
+                    <span className="block font-serif-editorial text-lg font-normal truncate">
                       {ch.title}
                     </span>
                   </button>

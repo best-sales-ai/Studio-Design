@@ -33,7 +33,7 @@ const ACTION_ACTS: ActionAct[] = [
     title: 'סילואט בבטון חשוף',
     caption:
       'שעת בין ערביים אירופאית בין עמודי בטון ארכיטקטוניים ותנועת בד נקייה — קצב שקט של בית אופנה עכשווי.',
-    meta: 'NATURAL LIGHT · STUDIO ARCHITECTURE · 8K',
+    meta: 'NATURAL LIGHT · STUDIO ARCHITECTURE',
     imageUrl: realFashionStudio,
     scrollFraction: 0.5,
   },
@@ -43,7 +43,7 @@ const ACTION_ACTS: ActionAct[] = [
     title: 'החתימה הסופית',
     caption:
       'בחדר העריכה כל פריים מתגבש לשפה צבעונית רגועה, גרעין פילם עדין וניגודיות מאוזנת המשרתת את הסיפור.',
-    meta: 'COLOR SUITE · MASTERING · SOUND DESIGN',
+    meta: 'COLOR SUITE · FILM FINISH · SOUND DESIGN',
     imageUrl: realColoristSuite,
     scrollFraction: 0.88,
   },
@@ -119,13 +119,13 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
   });
 
   const act1Opacity = useTransform(scrollYProgress, [0, 0.28, 0.42], [1, 1, 0]);
-  const act1Scale = useTransform(scrollYProgress, [0, 0.42], [1.0, 1.04]);
+  const act1Scale = useTransform(scrollYProgress, [0, 0.42], [1.0, 1.03]);
 
   const act2Opacity = useTransform(scrollYProgress, [0.28, 0.42, 0.62, 0.76], [0, 1, 1, 0]);
-  const act2Scale = useTransform(scrollYProgress, [0.28, 0.76], [1.04, 1.0]);
+  const act2Scale = useTransform(scrollYProgress, [0.28, 0.76], [1.03, 1.0]);
 
   const act3Opacity = useTransform(scrollYProgress, [0.62, 0.76, 1], [0, 1, 1]);
-  const act3Scale = useTransform(scrollYProgress, [0.62, 1], [1.04, 1.0]);
+  const act3Scale = useTransform(scrollYProgress, [0.62, 1], [1.03, 1.0]);
 
   const scrubScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
@@ -146,7 +146,7 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
   return (
     <section id="acts" className="bg-[#F7F5F0] text-[#1A1918]" dir="rtl">
       {/* PART 1: Subtle Scroll-Pinned Editorial Sequence */}
-      <div ref={pinnedContainerRef} className="relative h-[220vh]">
+      <div ref={pinnedContainerRef} className="relative h-[205vh]">
         <div className="sticky top-20 h-[calc(100dvh-80px)] min-h-[540px] w-full overflow-hidden bg-[#141312] flex flex-col">
           {[
             { act: ACTION_ACTS[0], opacity: act1Opacity, scale: act1Scale },
@@ -165,13 +165,13 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover object-center"
               />
-              <div className="absolute inset-0 bg-[#141312]/48" />
+              <div className="absolute inset-0 bg-[#141312]/42" />
             </motion.div>
           ))}
 
           {/* Top Stage Info Row */}
           <div className="relative z-20 cinema-container pt-8 flex items-center justify-between text-xs text-[#F7F5F0]/80">
-            <span className="tracking-[0.18em] uppercase">רצף סצנות</span>
+            <span className="tracking-[0.2em] uppercase">רצף סצנות</span>
             <span className="font-mono tabular-nums" dir="ltr">
               {ACTION_ACTS[activeActIdx].num} / 03
             </span>
@@ -190,16 +190,16 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                   style={{ opacity }}
                   className="absolute inset-x-0 top-1/2 -translate-y-1/2 space-y-4"
                 >
-                  <p className="text-xs text-[#F7F5F0]/75 tracking-[0.12em]">
+                  <p className="text-xs text-[#F7F5F0]/80 tracking-[0.14em]">
                     {act.label}
                   </p>
-                  <h2 className="font-serif-editorial text-4xl sm:text-6xl font-medium text-[#F7F5F0] leading-[1.08] tracking-tight text-balance">
+                  <h2 className="font-serif-editorial text-4xl sm:text-6xl font-normal text-[#F7F5F0] leading-[1.06] tracking-tight text-balance">
                     {act.title}
                   </h2>
                   <p className="text-sm sm:text-base text-[#E5DFD5] leading-relaxed max-w-xl">
                     {act.caption}
                   </p>
-                  <p className="font-mono text-[11px] text-[#E5DFD5]/70 tracking-wide pt-1" dir="ltr">
+                  <p className="font-mono text-[11px] text-[#E5DFD5]/75 tracking-wide pt-1" dir="ltr">
                     {act.meta}
                   </p>
                 </motion.div>
@@ -242,16 +242,16 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
         </div>
       </div>
 
-      {/* PART 2: Interactive Pre-Vis -> Final Split Comparator */}
+      {/* PART 2: Interactive Study Sketch -> Final Frame Comparator */}
       <div className="border-t border-[#DED8CE] py-24 md:py-36 bg-[#F7F5F0]">
         <div className="cinema-container space-y-12">
           <ScrollReveal>
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end border-b border-[#DED8CE] pb-8">
               <div className="lg:col-span-7 space-y-3">
-                <p className="text-[11px] font-medium tracking-[0.18em] uppercase text-[#7A736A]">
-                  מטרום-הדמיה למאסטר
+                <p className="text-[11px] font-normal tracking-[0.2em] uppercase text-[#7A736A]">
+                  ממתווה בימוי למאסטר
                 </p>
-                <h2 className="font-serif-editorial text-4xl sm:text-5xl font-medium text-[#1A1918] leading-[1.1] tracking-tight text-balance">
+                <h2 className="font-serif-editorial text-4xl sm:text-5xl font-normal text-[#1A1918] leading-[1.08] tracking-tight text-balance">
                   תהליך בניית הפריים.
                 </h2>
               </div>
@@ -282,7 +282,7 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                 dir="ltr"
                 role="slider"
                 tabIndex={0}
-                aria-label="השוואת שלב טרום-הדמיה מול פריים קולנועי סופי"
+                aria-label="השוואת מתווה בימוי מול פריים קולנועי סופי"
                 aria-valuemin={4}
                 aria-valuemax={96}
                 aria-valuenow={Math.round(splitPercent)}
@@ -315,7 +315,7 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                     className="w-full h-full object-cover grayscale contrast-125 brightness-75"
                     draggable={false}
                   />
-                  <div className="absolute inset-0 previs-grid opacity-45" />
+                  <div className="absolute inset-0 previs-grid opacity-40" />
                 </div>
 
                 {/* Minimal Vertical Split Line */}
@@ -337,13 +337,13 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                   dir="rtl"
                   className="absolute top-4 left-4 z-10 text-[11px] text-[#F7F5F0] bg-[#141312]/65 px-3 py-1 pointer-events-none"
                 >
-                  טרום-הדמיה
+                  מתווה בימוי
                 </span>
                 <span
                   dir="rtl"
                   className="absolute top-4 right-4 z-10 text-[11px] text-[#F7F5F0] bg-[#141312]/65 px-3 py-1 pointer-events-none"
                 >
-                  מאסטר 8K
+                  מאסטר סופי
                 </span>
               </div>
 
@@ -353,7 +353,7 @@ export const ActionScrollStory: React.FC<ActionScrollStoryProps> = ({ onOpenBook
                     <span>{selectedComp.label}</span>
                     <span className="font-mono tabular-nums">{selectedComp.num}</span>
                   </div>
-                  <h3 className="font-serif-editorial text-3xl font-medium text-[#1A1918] leading-tight">
+                  <h3 className="font-serif-editorial text-3xl font-normal text-[#1A1918] leading-tight">
                     {selectedComp.title}
                   </h3>
                   <p className="text-sm text-[#4A4641] leading-relaxed">
