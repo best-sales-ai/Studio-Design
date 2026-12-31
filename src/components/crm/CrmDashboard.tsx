@@ -1,6 +1,20 @@
-import React, { useState } from 'react';
-import { Users, Film, DollarSign, TrendingUp, Sparkles, UserCheck, Shield } from 'lucide-react';
-import { Lead, GalleryItem, StudioProfile, TeamMemberAuthority, AdminRole } from '../../types';
+import React, { useState, useMemo } from 'react';
+import {
+  Users,
+  Film,
+  DollarSign,
+  TrendingUp,
+  UserCheck,
+  Shield,
+  ShieldCheck,
+} from 'lucide-react';
+import {
+  Lead,
+  GalleryItem,
+  StudioProfile,
+  TeamMemberAuthority,
+  AdminRole,
+} from '../../types';
 import { LeadsTable } from './LeadsTable';
 import { GalleryManager } from './GalleryManager';
 import { StudioProfileManager } from './StudioProfileManager';
@@ -26,6 +40,15 @@ interface CrmDashboardProps {
   onAddTeamMember: (member: Omit<TeamMemberAuthority, 'id' | 'lastLogin'>) => void;
   onUpdateTeamRole: (memberId: string, role: AdminRole) => void;
   onDeleteTeamMember: (memberId: string) => void;
+}
+
+function parseBudgetMidpoint(budget: string): number {
+  const nums = budget.match(/[\d,]+/g);
+  if (!nums || nums.length === 0) return 0;
+  const parsed = nums.map((n) => Number(n.replace(/,/g, ''))).filter((n) => Number.isFinite(n));
+  if (parsed.length === 0) return 0;
+  if (parsed.length === 1) return parsed[0];
+  return (parsed[0] + parsed[1]) / 2;
 }
 
 export const CrmDashboard: React.FC<CrmDashboardProps> = ({
@@ -54,145 +77,180 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
   );
   const [selectedLeadId, setSelectedLeadId] = useState<string | null>(null);
   const selectedLeadForModal = leads.find((l) => l.id === selectedLeadId) ?? null;
-  
-  // Gallery CMS Modal state
+
   const [galleryModalOpen, setGalleryModalOpen] = useState(false);
   const [editingGalleryItem, setEditingGalleryItem] = useState<GalleryItem | null>(null);
 
-  // Compute metrics
-  const totalLeads = leads.length;
-  const newLeadsCount = leads.filter(l => l.status === 'New').length;
-  const bookedLeadsCount = leads.filter(l => l.status === 'Booked').length;
-  const totalGalleryCount = galleryItems.length;
+  const metrics = useMemo(() => {
+    const totalLeads = leads.length;
+    const newLeadsCount = leads.filter((l) => l.status === 'New').length;
+    const bookedLeadsCount = leads.filter((l) => l.status === 'Booked').length;
+    const activePipelineValue = leads
+      .filter((l) => l.status !== 'Archived')
+      .reduce((sum, l) => sum + parseBudgetMidpoint(l.budget), 0);
+    const featuredCount = galleryItems.filter((g) => g.featured).length;
+    const conversionRate =
+      totalLeads > 0 ? Math.round((bookedLeadsCount / totalLeads) * 100) : 0;
+    return {
+      totalLeads,
+      newLeadsCount,
+      bookedLeadsCount,
+      activePipelineValue,
+      featuredCount,
+      conversionRate,
+    };
+  }, [leads, galleryItems]);
+
+  const navItems: Array<{
+    id: 'leads' | 'cms' | 'profile' | 'roles';
+    label: string;
+    icon: React.ReactNode;
+    badge?: number;
+    visible: boolean;
+  }> = [
+    {
+      id: 'leads',
+      label: 'פניות ופייפליין',
+      icon: <Users className="w-4 h-4" />,
+      badge: metrics.newLeadsCount > 0 ? metrics.newLeadsCount : undefined,
+      visible: canManageLeads,
+    },
+    {
+      id: 'cms',
+      label: 'גלריית יצירות',
+      icon: <Film className="w-4 h-4" />,
+      visible: true,
+    },
+    {
+      id: 'profile',
+      label: 'פרופיל ומותג',
+      icon: <UserCheck className="w-4 h-4" />,
+      visible: isSuperAdmin,
+    },
+    {
+      id: 'roles',
+      label: 'הרשאות וצוות',
+      icon: <Shield className="w-4 h-4" />,
+      visible: isSuperAdmin,
+    },
+  ];
 
   return (
-    <div className="min-h-screen bg-[#070a12] py-10 px-4 sm:px-6 lg:px-8" dir="rtl">
-      <div className="max-w-7xl mx-auto space-y-8">
-        {/* CRM Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 bg-[#0b0f19] border border-white/10 p-8 rounded-3xl shadow-xl">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-semibold">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>ניהול הסטודיו ו-CRM</span>
-            </div>
-            <h1 className="font-heading text-3xl sm:text-4xl font-bold text-white tracking-tight">
-              לוח בקרה ניהולי
+    <div className="flex-grow bg-[#050505] text-neutral-100 flex flex-col lg:flex-row" dir="rtl">
+      {/* Persistent Right-Anchored Sidebar (Twenty CRM / Linear layout) */}
+      <aside className="lg:w-64 shrink-0 border-b lg:border-b-0 lg:border-l border-white/10 bg-[#080808] flex flex-col justify-between">
+        <div>
+          <div className="px-6 py-6 border-b border-white/10 space-y-1.5">
+            <p className="font-mono text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase" dir="ltr">
+              CRM WORKSPACE
+            </p>
+            <h1 className="font-serif-editorial text-2xl font-bold text-white leading-none">
+              {studioProfile.studioName}
             </h1>
-            <p className="text-slate-400 text-sm">
-              ניהול פניות לקוחות, גלריית יצירות, פרופיל המותג, והרשאות Google וגישת צוות.
+            <p className="text-[11px] text-neutral-500">{currentRole}</p>
+          </div>
+
+          <nav className="flex lg:flex-col overflow-x-auto scrollbar-none p-2 lg:p-3 gap-1">
+            {navItems
+              .filter((item) => item.visible)
+              .map((item) => {
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveTab(item.id)}
+                    className={`flex items-center justify-between gap-3 px-4 py-3 text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer border-r-2 ${
+                      isActive
+                        ? 'bg-[#D4AF37]/10 border-r-[#D4AF37] text-[#D4AF37]'
+                        : 'border-r-transparent text-neutral-400 hover:text-white hover:bg-white/[0.03]'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      {item.icon}
+                      <span>{item.label}</span>
+                    </span>
+                    {item.badge !== undefined && (
+                      <span className="font-mono text-[10px] px-1.5 py-0.5 bg-[#D4AF37] text-[#050505] font-bold tabular-nums">
+                        {item.badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+          </nav>
+        </div>
+
+        <div className="hidden lg:block px-6 py-5 border-t border-white/10 space-y-1.5">
+          <div className="flex items-center gap-2 text-[11px] text-neutral-300 font-medium">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#D4AF37]" />
+            <span>Google Auth פעיל</span>
+          </div>
+          <p className="text-[10px] text-neutral-600 leading-relaxed">
+            גישה מוגבלת לחשבונות מורשים מאומתים בלבד עם חוקי Firestore.
+          </p>
+        </div>
+      </aside>
+
+      {/* Main Executive Canvas */}
+      <main className="flex-grow min-w-0 p-5 sm:p-8 lg:p-10 space-y-8">
+        {/* Sharp Hairline KPI Strip */}
+        <div className="grid grid-cols-2 xl:grid-cols-4 border border-white/12 bg-[#0a0a0a] divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-white/10">
+          <div className="p-5 sm:p-6 space-y-2">
+            <div className="flex items-center justify-between text-[11px] text-neutral-500">
+              <span>סה״כ פניות</span>
+              <Users className="w-3.5 h-3.5 text-[#D4AF37]" />
+            </div>
+            <div className="font-serif-editorial text-3xl font-bold text-white tabular-nums">
+              {metrics.totalLeads}
+            </div>
+            <p className="text-[11px] text-[#D4AF37]">
+              {metrics.newLeadsCount} ממתינות לטיפול
             </p>
           </div>
 
-          {/* Navigation tabs */}
-          <div className="flex items-center gap-2 bg-white/5 p-1.5 rounded-2xl border border-white/10 shrink-0 overflow-x-auto">
-            {canManageLeads && (
-              <button
-                onClick={() => setActiveTab('leads')}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap ${
-                  activeTab === 'leads'
-                    ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
-                    : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                <Users className="w-4 h-4" />
-                <span>פניות לידים ({totalLeads})</span>
-                {newLeadsCount > 0 && (
-                  <span className="w-5 h-5 bg-slate-950 text-amber-400 text-xs rounded-full flex items-center justify-center font-bold">
-                    {newLeadsCount}
-                  </span>
-                )}
-              </button>
-            )}
-            <button
-              onClick={() => setActiveTab('cms')}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap ${
-                activeTab === 'cms'
-                  ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
-                  : 'text-slate-300 hover:text-white'
-              }`}
-            >
-              <Film className="w-4 h-4" />
-              <span>גלריית יצירות ({totalGalleryCount})</span>
-            </button>
-            {isSuperAdmin && (
-              <button
-                onClick={() => setActiveTab('profile')}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap ${
-                  activeTab === 'profile'
-                    ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
-                    : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                <UserCheck className="w-4 h-4" />
-                <span>פרופיל ומותג</span>
-              </button>
-            )}
-            {isSuperAdmin && (
-              <button
-                onClick={() => setActiveTab('roles')}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-all whitespace-nowrap ${
-                  activeTab === 'roles'
-                    ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
-                    : 'text-slate-300 hover:text-white'
-                }`}
-              >
-                <Shield className="w-4 h-4" />
-                <span>הרשאות ו-Google</span>
-              </button>
-            )}
+          <div className="p-5 sm:p-6 space-y-2">
+            <div className="flex items-center justify-between text-[11px] text-neutral-500">
+              <span>שווי צנרת משוער</span>
+              <DollarSign className="w-3.5 h-3.5 text-[#D4AF37]" />
+            </div>
+            <div className="font-serif-editorial text-3xl font-bold text-white tabular-nums" dir="ltr">
+              ${Math.round(metrics.activePipelineValue).toLocaleString('en-US')}
+            </div>
+            <p className="text-[11px] text-neutral-500">פניות פעילות לא בארכיון</p>
+          </div>
+
+          <div className="p-5 sm:p-6 space-y-2">
+            <div className="flex items-center justify-between text-[11px] text-neutral-500">
+              <span>סגירות ואחוז המרה</span>
+              <TrendingUp className="w-3.5 h-3.5 text-[#e05252]" />
+            </div>
+            <div className="flex items-baseline gap-2.5">
+              <span className="font-serif-editorial text-3xl font-bold text-white tabular-nums">
+                {metrics.bookedLeadsCount}
+              </span>
+              <span className="font-mono text-xs text-[#e05252] tabular-nums">
+                {metrics.conversionRate}%
+              </span>
+            </div>
+            <p className="text-[11px] text-neutral-500">מיחס פנייה לסגירה</p>
+          </div>
+
+          <div className="p-5 sm:p-6 space-y-2">
+            <div className="flex items-center justify-between text-[11px] text-neutral-500">
+              <span>יצירות בגלריה</span>
+              <Film className="w-3.5 h-3.5 text-neutral-300" />
+            </div>
+            <div className="font-serif-editorial text-3xl font-bold text-white tabular-nums">
+              {galleryItems.length}
+            </div>
+            <p className="text-[11px] text-neutral-500">
+              {metrics.featuredCount} מסומנות כמומלצות
+            </p>
           </div>
         </div>
 
-        {/* Metrics Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="bg-[#111827] border border-white/10 rounded-3xl p-6 space-y-2 shadow-xl">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-400">סה״כ פניות</span>
-              <div className="w-10 h-10 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-400">
-                <Users className="w-5 h-5" />
-              </div>
-            </div>
-            <div className="font-heading text-3xl font-bold text-white tabular-nums">{totalLeads}</div>
-            <p className="text-xs text-amber-400 font-medium">+{newLeadsCount} ממתינות למענה</p>
-          </div>
-
-          <div className="bg-[#111827] border border-white/10 rounded-3xl p-6 space-y-2 shadow-xl">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-400">פרויקטים שנסגרו</span>
-              <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400">
-                <DollarSign className="w-5 h-5" />
-              </div>
-            </div>
-            <div className="font-heading text-3xl font-bold text-white tabular-nums">{bookedLeadsCount}</div>
-            <p className="text-xs text-emerald-400 font-medium">בצנרת הפקה פעילה</p>
-          </div>
-
-          <div className="bg-[#111827] border border-white/10 rounded-3xl p-6 space-y-2 shadow-xl">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-400">יצירות בגלריה</span>
-              <div className="w-10 h-10 rounded-2xl bg-indigo-500/10 flex items-center justify-center text-indigo-400">
-                <Film className="w-5 h-5" />
-              </div>
-            </div>
-            <div className="font-heading text-3xl font-bold text-white tabular-nums">{totalGalleryCount}</div>
-            <p className="text-xs text-indigo-400 font-medium">מוצגות באתר הראשי</p>
-          </div>
-
-          <div className="bg-[#111827] border border-white/10 rounded-3xl p-6 space-y-2 shadow-xl">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-slate-400">אחוז המרה</span>
-              <div className="w-10 h-10 rounded-2xl bg-purple-500/10 flex items-center justify-center text-purple-400">
-                <TrendingUp className="w-5 h-5" />
-              </div>
-            </div>
-            <div className="font-heading text-3xl font-bold text-white tabular-nums">
-              {totalLeads > 0 ? Math.round((bookedLeadsCount / totalLeads) * 100) : 0}%
-            </div>
-            <p className="text-xs text-purple-400 font-medium">מיחס פנייה לסגירה</p>
-          </div>
-        </div>
-
-        {/* Tab Content */}
+        {/* Active Workspace View */}
         {activeTab === 'leads' && canManageLeads && (
           <LeadsTable
             leads={leads}
@@ -237,23 +295,23 @@ export const CrmDashboard: React.FC<CrmDashboardProps> = ({
             onDeleteMember={onDeleteTeamMember}
           />
         )}
+      </main>
 
-        {/* Lead Detail Modal */}
-        <LeadDetailModal
-          lead={selectedLeadForModal}
-          onClose={() => setSelectedLeadId(null)}
-          onUpdateStatus={onUpdateLeadStatus}
-          onAddNote={onAddNoteToLead}
-        />
+      {/* Executive Lead Detail Slide-Over Drawer */}
+      <LeadDetailModal
+        lead={selectedLeadForModal}
+        onClose={() => setSelectedLeadId(null)}
+        onUpdateStatus={onUpdateLeadStatus}
+        onAddNote={onAddNoteToLead}
+      />
 
-        {/* Add/Edit Gallery Modal */}
-        <AddEditGalleryModal
-          isOpen={galleryModalOpen}
-          item={editingGalleryItem}
-          onClose={() => setGalleryModalOpen(false)}
-          onSave={onSaveGalleryItem}
-        />
-      </div>
+      {/* Add/Edit Gallery Item Modal */}
+      <AddEditGalleryModal
+        isOpen={galleryModalOpen}
+        item={editingGalleryItem}
+        onClose={() => setGalleryModalOpen(false)}
+        onSave={onSaveGalleryItem}
+      />
     </div>
   );
 };

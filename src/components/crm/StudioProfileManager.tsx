@@ -1,17 +1,24 @@
-import React, { useState } from 'react';
-import { User, Image, FileText, CheckCircle2, Building, Sparkles, Mail, Phone, ShieldCheck } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 import { StudioProfile } from '../../types';
-import { isSafeUrl } from '../../utils/url';
+import { isSafeUrl, sanitizeUrl } from '../../utils/url';
 
 interface StudioProfileManagerProps {
   profile: StudioProfile;
   onSaveProfile: (updated: StudioProfile) => void;
 }
 
-export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({ profile, onSaveProfile }) => {
+export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({
+  profile,
+  onSaveProfile,
+}) => {
   const [formData, setFormData] = useState<StudioProfile>(profile);
   const [savedMessage, setSavedMessage] = useState(false);
   const [urlError, setUrlError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setFormData(profile);
+  }, [profile]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,170 +39,185 @@ export const StudioProfileManager: React.FC<StudioProfileManagerProps> = ({ prof
       phone: formData.phone.trim().slice(0, 40),
     });
     setSavedMessage(true);
-    setTimeout(() => setSavedMessage(false), 3000);
+    window.setTimeout(() => setSavedMessage(false), 3000);
   };
+
+  const previewFounder = sanitizeUrl(formData.founderPhotoUrl);
 
   return (
     <div className="space-y-6" dir="rtl">
-      <div className="flex items-center justify-between bg-[#111827] border border-white/10 p-6 rounded-3xl shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-semibold">
-            <ShieldCheck className="w-3.5 h-3.5" />
-            <span>סופר אדמין — הגדרת בעל/ת הסטודיו והמותג</span>
-          </div>
-          <h3 className="font-heading text-xl font-bold text-white">ניהול בעל/ת הסטודיו וזהות האתר</h3>
-          <p className="text-xs text-slate-400">כסופר אדמין, קבע כאן את שם בעל/ת הסטודיו, התמונה האישית, הסלוגן, הביוגרפיה ופרטי הקשר שיוצגו לכל מבקרי האתר.</p>
+          <h3 className="font-serif-editorial text-2xl font-bold text-white">
+            פרופיל הסטודיו והמותג
+          </h3>
+          <p className="text-xs text-neutral-400">
+            עריכת שם המותג, פרטי הבמאי הראשי, הסלוגן, הביוגרפיה ופרטי הקשר המוצגים באתר.
+          </p>
         </div>
         {savedMessage && (
-          <div className="flex items-center gap-2 px-4 py-2 bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 rounded-2xl text-xs font-semibold animate-pulse">
+          <div className="inline-flex items-center gap-2 px-4 py-2 border border-[#D4AF37]/50 bg-[#D4AF37]/10 text-[#D4AF37] text-xs font-semibold">
             <CheckCircle2 className="w-4 h-4" />
-            <span>פרטי בעל/ת הסטודיו עודכנו בהצלחה!</span>
+            <span>השינויים נשמרו בהצלחה</span>
           </div>
         )}
       </div>
 
-      <form onSubmit={handleSubmit} className="bg-[#111827] border border-white/10 rounded-3xl p-8 shadow-xl space-y-6">
-        {urlError && (
-          <p role="alert" className="text-xs text-red-400 bg-red-500/10 border border-red-500/30 px-4 py-2.5 rounded-xl">
-            {urlError}
-          </p>
-        )}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <form
+        onSubmit={handleSubmit}
+        className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start"
+      >
+        <div className="xl:col-span-8 bg-[#0a0a0a] border border-white/12 p-6 sm:p-8 space-y-5">
+          {urlError && (
+            <p
+              role="alert"
+              className="text-xs text-red-300 bg-[#B22222]/15 border border-[#B22222]/50 px-4 py-3"
+            >
+              {urlError}
+            </p>
+          )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <label className="text-[11px] font-semibold text-neutral-300">שם הסטודיו</label>
+              <input
+                type="text"
+                required
+                value={formData.studioName}
+                onChange={(e) => setFormData({ ...formData, studioName: e.target.value })}
+                className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-[11px] font-semibold text-neutral-300">קישור ללוגו (URL)</label>
+              <input
+                type="text"
+                value={formData.logoUrl}
+                onChange={(e) => setFormData({ ...formData, logoUrl: e.target.value })}
+                placeholder="https://..."
+                className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
+                dir="ltr"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <label className="text-[11px] font-semibold text-neutral-300">שם בעל/ת הסטודיו</label>
+              <input
+                type="text"
+                required
+                value={formData.founderName}
+                onChange={(e) => setFormData({ ...formData, founderName: e.target.value })}
+                className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+              />
+            </div>
+            <div className="space-y-2">
+              <label className="text-[11px] font-semibold text-neutral-300">תפקיד</label>
+              <input
+                type="text"
+                required
+                value={formData.founderTitle}
+                onChange={(e) => setFormData({ ...formData, founderTitle: e.target.value })}
+                className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#D4AF37]"
+              />
+            </div>
+          </div>
+
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-              <Building className="w-4 h-4 text-amber-400" />
-              <span>שם הסטודיו (Studio Name)</span>
-            </label>
+            <label className="text-[11px] font-semibold text-neutral-300">תמונת בעל/ת הסטודיו (URL)</label>
             <input
               type="text"
-              value={formData.studioName}
-              onChange={(e) => setFormData({ ...formData, studioName: e.target.value })}
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 text-right"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-              <Image className="w-4 h-4 text-amber-400" />
-              <span>קישור ללוגו הסטודיו (Logo URL)</span>
-            </label>
-            <input
-              type="url"
-              value={formData.logoUrl}
-              onChange={(e) => setFormData({ ...formData, logoUrl: e.target.value })}
-              placeholder="https://..."
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 text-left"
-              dir="ltr"
-            />
-          </div>
-        </div>
-
-        {/* Studio Owner / Founder details */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-              <User className="w-4 h-4 text-amber-400" />
-              <span>שם בעל/ת הסטודיו (Studio Owner Name)</span>
-            </label>
-            <input
-              type="text"
-              value={formData.founderName}
-              onChange={(e) => setFormData({ ...formData, founderName: e.target.value })}
-              placeholder="לדוגמה: שי דיין"
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 text-right font-medium"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider">תפקיד / טייטל (Owner Title)</label>
-            <input
-              type="text"
-              value={formData.founderTitle}
-              onChange={(e) => setFormData({ ...formData, founderTitle: e.target.value })}
-              placeholder="לדוגמה: מנכ״ל ובעלים"
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 text-right"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-              <Image className="w-4 h-4 text-amber-400" />
-              <span>תמונה אישית של בעל/ת הסטודיו (Personal Pic URL)</span>
-            </label>
-            <input
-              type="url"
               value={formData.founderPhotoUrl}
               onChange={(e) => setFormData({ ...formData, founderPhotoUrl: e.target.value })}
-              placeholder="https://images.unsplash.com/..."
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 text-left"
-              dir="ltr"
-            />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-              <Mail className="w-4 h-4 text-amber-400" />
-              <span>אימייל ליצירת קשר</span>
-            </label>
-            <input
-              type="email"
-              value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 text-left"
+              placeholder="https://..."
+              className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white font-mono placeholder-neutral-600 focus:outline-none focus:border-[#D4AF37] text-left"
               dir="ltr"
             />
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <label className="text-[11px] font-semibold text-neutral-300">אימייל ליצירת קשר</label>
+              <input
+                type="email"
+                required
+                value={formData.email}
+                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-[#D4AF37] text-left"
+                dir="ltr"
+              />
+            </div>
+            <div className="space-y-2">
+              <label className="text-[11px] font-semibold text-neutral-300">טלפון</label>
+              <input
+                type="text"
+                required
+                value={formData.phone}
+                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-[#D4AF37] text-left"
+                dir="ltr"
+              />
+            </div>
+          </div>
+
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-              <Phone className="w-4 h-4 text-amber-400" />
-              <span>מספר טלפון</span>
-            </label>
+            <label className="text-[11px] font-semibold text-neutral-300">סלוגן ראשי</label>
             <input
               type="text"
-              value={formData.phone}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 text-left"
-              dir="ltr"
+              required
+              value={formData.slogan}
+              onChange={(e) => setFormData({ ...formData, slogan: e.target.value })}
+              className="w-full bg-[#050505] border border-white/15 px-4 py-3 text-sm text-[#D4AF37] font-medium focus:outline-none focus:border-[#D4AF37]"
             />
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-[11px] font-semibold text-neutral-300">אודות וביוגרפיה</label>
+            <textarea
+              rows={4}
+              required
+              value={formData.bio}
+              onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
+              className="w-full bg-[#050505] border border-white/15 p-4 text-sm text-white leading-relaxed focus:outline-none focus:border-[#D4AF37] resize-none"
+            />
+          </div>
+
+          <div className="pt-4 border-t border-white/10 flex justify-end">
+            <button
+              type="submit"
+              className="px-8 py-3.5 bg-[#D4AF37] hover:bg-[#e5c455] text-[#050505] font-bold text-xs transition-colors cursor-pointer"
+            >
+              שמור והחל באתר
+            </button>
           </div>
         </div>
 
-        <div className="space-y-2">
-          <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-amber-400" />
-            <span>סלוגן / משפט מפתח (Phrase / Slogan)</span>
-          </label>
-          <input
-            type="text"
-            value={formData.slogan}
-            onChange={(e) => setFormData({ ...formData, slogan: e.target.value })}
-            className="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 text-right font-medium text-amber-300"
-          />
-        </div>
-
-        <div className="space-y-2">
-          <label className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-            <FileText className="w-4 h-4 text-amber-400" />
-            <span>ביוגרפיה / אודות בעל/ת הסטודיו (Bio)</span>
-          </label>
-          <textarea
-            rows={4}
-            value={formData.bio}
-            onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
-            className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-amber-500 resize-none text-right leading-relaxed"
-          />
-        </div>
-
-        <div className="pt-4 border-t border-white/10 flex justify-end">
-          <button
-            type="submit"
-            className="px-8 py-3.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold rounded-xl shadow-lg shadow-amber-500/20 transition-all text-sm"
-          >
-            שמור והחל פרטי בעל/ת הסטודיו באתר
-          </button>
+        {/* Live Identity Preview Card */}
+        <div className="xl:col-span-4 bg-[#0a0a0a] border border-white/12 p-6 space-y-5">
+          <p className="font-mono text-[10px] tracking-[0.2em] text-[#D4AF37] uppercase" dir="ltr">
+            LIVE PREVIEW
+          </p>
+          {previewFounder && (
+            <div className="aspect-[4/5] w-full overflow-hidden border border-white/12 bg-black">
+              <img
+                src={previewFounder}
+                alt={formData.founderName}
+                referrerPolicy="no-referrer"
+                className="w-full h-full object-cover object-top"
+              />
+            </div>
+          )}
+          <div className="space-y-1.5">
+            <h4 className="font-serif-editorial text-2xl font-bold text-white">
+              {formData.founderName}
+            </h4>
+            <p className="text-xs text-[#D4AF37]">{formData.founderTitle}</p>
+            <p className="text-xs text-neutral-400 leading-relaxed pt-2 border-t border-white/10">
+              {formData.slogan}
+            </p>
+          </div>
         </div>
       </form>
     </div>
